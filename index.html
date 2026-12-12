@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>흥부쌤의 교육연극 | 초등 교실을 위한 교육연극 기법 라이브러리</title>
-          <!-- 카카오톡 및 SNS 링크 미리보기(Open Graph) 설정 -->
+        <!-- 카카오톡 및 SNS 링크 미리보기(Open Graph) 설정 -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hbedurama.vercel.app/" />
     <meta property="og:title" content="흥부쌤의 교육연극 클래스" />
@@ -288,6 +288,22 @@
                 <stop offset="0%" stop-color="#E2C4A8"/>
                 <stop offset="60%" stop-color="#BD9776"/>
                 <stop offset="100%" stop-color="#967254"/>
+            </radialGradient>
+            <!-- 부드러운 3D 신체 일부(손·발·귀 등) 파스텔 피부 그라데이션 -->
+            <radialGradient id="claySkin" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFF0E5"/>
+                <stop offset="58%" stop-color="#FFD4BA"/>
+                <stop offset="100%" stop-color="#EBA888"/>
+            </radialGradient>
+            <radialGradient id="claySkinWarm" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFE8D6"/>
+                <stop offset="58%" stop-color="#F7C2A4"/>
+                <stop offset="100%" stop-color="#DF9573"/>
+            </radialGradient>
+            <radialGradient id="clayGold" cx="34%" cy="26%" r="74%">
+                <stop offset="0%" stop-color="#FFF7C2"/>
+                <stop offset="55%" stop-color="#FFCF54"/>
+                <stop offset="100%" stop-color="#DF9B22"/>
             </radialGradient>
 
             <!-- 부드러운 3D 드롭 섀도우 필터 -->
@@ -955,20 +971,7 @@
 
     <script>
         // ==========================================
-        // 0. 안전 아이콘 초기화
-        // ==========================================
-        function safeCreateIcons() {
-            try {
-                if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                    window.lucide.createIcons();
-                }
-            } catch (e) {
-                console.warn('Lucide icons init skipped:', e);
-            }
-        }
-
-        // ==========================================
-        // 1. 솜사탕 3D 직관적 도형 일러스트 엔진 (인물 없음!)
+        // 1. 솜사탕 3D 직관적 도형 + 신체 일부 일러스트 엔진 (106종 완전 고유)
         // ==========================================
         function drawCottonCloud(x, y, s = 1) {
             return `
@@ -1021,12 +1024,80 @@
             `;
         }
 
-        // 반짝이는 3D 클레이 구체 도형 헬퍼
         function drawClayOrb(x, y, r, gradId) {
             return `
                 <g transform="translate(${x},${y})" filter="url(#clayShadow)">
                     <circle cx="0" cy="0" r="${r}" fill="url(#${gradId})"/>
                     <ellipse cx="${-r * 0.3}" cy="${-r * 0.34}" rx="${r * 0.3}" ry="${r * 0.18}" transform="rotate(-28 ${-r * 0.3} ${-r * 0.34})" fill="#FFFFFF" opacity="0.55"/>
+                </g>
+            `;
+        }
+
+        // 3D 클레이 손바닥 (박수·거울·인사·받치기·조각 등)
+        function drawClayHand(x, y, rot = 0, s = 1, flipX = 1, skin = 'claySkin') {
+            return `
+                <g transform="translate(${x},${y}) rotate(${rot}) scale(${s * flipX},${s})" filter="url(#clayShadow)">
+                    <rect x="-12" y="-4" width="24" height="22" rx="10" fill="url(#${skin})"/>
+                    <rect x="-12" y="-17" width="5.2" height="16" rx="2.6" fill="url(#${skin})"/>
+                    <rect x="-6" y="-21" width="5.4" height="20" rx="2.7" fill="url(#${skin})"/>
+                    <rect x="0.4" y="-20" width="5.4" height="19" rx="2.7" fill="url(#${skin})"/>
+                    <rect x="6.6" y="-15" width="5.2" height="15" rx="2.6" fill="url(#${skin})"/>
+                    <rect x="-18" y="0" width="9" height="5.5" rx="2.7" transform="rotate(-28 -14 3)" fill="url(#${skin})"/>
+                    <ellipse cx="-2" cy="7" rx="5.5" ry="3.5" fill="#FF9EB5" opacity="0.24"/>
+                </g>
+            `;
+        }
+
+        // 3D 클레이 주먹 손 (문 두드리기·줄다리기·지팡이 잡기 등)
+        function drawClayFist(x, y, rot = 0, s = 1, flipX = 1, skin = 'claySkin') {
+            return `
+                <g transform="translate(${x},${y}) rotate(${rot}) scale(${s * flipX},${s})" filter="url(#clayShadow)">
+                    <rect x="-13" y="-11" width="26" height="22" rx="10" fill="url(#${skin})"/>
+                    <line x1="-6" y1="-10" x2="-6" y2="-1" stroke="#E09E82" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="0" y1="-10" x2="0" y2="-1" stroke="#E09E82" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="6" y1="-10" x2="6" y2="-1" stroke="#E09E82" stroke-width="1.6" stroke-linecap="round"/>
+                    <rect x="-11" y="1" width="16" height="6.5" rx="3.2" fill="url(#${skin})" stroke="#E5A58A" stroke-width="1"/>
+                </g>
+            `;
+        }
+
+        // 3D 클레이 발자국 / 신발 (걷기·발걸음·줄서기·탐험 등)
+        function drawClayFoot(x, y, rot = 0, s = 1, grad = 'shapeSky') {
+            return `
+                <g transform="translate(${x},${y}) rotate(${rot}) scale(${s})" filter="url(#clayShadow)">
+                    <ellipse cx="0" cy="-6" rx="9" ry="12" fill="url(#${grad})"/>
+                    <ellipse cx="0" cy="11" rx="6.5" ry="7.5" fill="url(#${grad})"/>
+                    <ellipse cx="-2.5" cy="-9" rx="3" ry="2" fill="#FFFFFF" opacity="0.4"/>
+                </g>
+            `;
+        }
+
+        // 3D 클레이 눈 (관찰·눈감기·눈치·시선 등)
+        function drawClayEye(x, y, state = 'open', s = 1) {
+            if (state === 'closed') {
+                return `
+                    <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                        <ellipse cx="0" cy="0" rx="18" ry="12" fill="url(#shapeCream)"/>
+                        <path d="M-11 0 Q0 10 11 0" fill="none" stroke="#6E5048" stroke-width="3.2" stroke-linecap="round"/>
+                    </g>
+                `;
+            }
+            return `
+                <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                    <ellipse cx="0" cy="0" rx="19" ry="13" fill="#FFFFFF" stroke="#F0D8E0" stroke-width="1.5"/>
+                    <circle cx="0" cy="0" r="8" fill="#5A3E36"/>
+                    <circle cx="-2.8" cy="-2.8" r="2.6" fill="#FFFFFF"/>
+                    <circle cx="3" cy="2.5" r="1.3" fill="#FFFFFF" opacity="0.7"/>
+                </g>
+            `;
+        }
+
+        // 3D 클레이 귀 (소리 따라가기·라디오·듣기 등)
+        function drawClayEar(x, y, s = 1, flipX = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${s * flipX},${s})" filter="url(#clayShadow)">
+                    <path d="M-4 -18 C12 -20 18 -6 14 8 C11 18 0 20 -6 14 C-12 8 -10 -16 -4 -18 Z" fill="url(#claySkin)"/>
+                    <path d="M-2 -9 C6 -10 8 -2 5 6 C3 10 -2 10 -4 6" fill="none" stroke="#D99173" stroke-width="2.6" stroke-linecap="round"/>
                 </g>
             `;
         }
@@ -1042,8 +1113,8 @@
             `;
         }
 
-        // 26종 직관적 3D 도형 씬 빌더 (인물 없이 도형만으로 활동 원리를 시각화)
-        function renderCottonScene(scene, pillText, bgKey) {
+        // 106개 활동별 100% 고유한 3D 도형 + 신체 일부 씬 빌더
+        function renderCottonScene(id, pillText, bgKey) {
             const bgMap = {
                 cream: 'bg-cotton', blush: 'bg-cotton', peach: 'bg-peach',
                 sky: 'bg-sky', mint: 'bg-mint', sage: 'bg-mint',
@@ -1061,26 +1132,25 @@
                     <path d="M262 24 A14 14 0 1 0 282 40 A11 11 0 1 1 262 24 Z" fill="#FFE680"/>
                 `
                 : `
-                    ${drawCottonCloud(44, 34, 0.86)}
-                    ${drawCottonCloud(278, 40, 0.78)}
-                    ${drawCottonBubble(268, 126, 8.5)}
-                    ${drawCottonBubble(52, 124, 7)}
-                    ${drawCottonStar(78, 28, 0.68)}
-                    ${drawCottonHeart(244, 28, 0.72)}
-                    ${drawSparkle(292, 86, 0.95, '#FFFFFF')}
-                    ${drawSparkle(28, 78, 0.82, '#FFFFFF')}
+                    ${drawCottonCloud(44, 34, 0.84)}
+                    ${drawCottonCloud(278, 40, 0.76)}
+                    ${drawCottonBubble(268, 126, 8)}
+                    ${drawCottonBubble(52, 124, 6.8)}
+                    ${drawCottonStar(78, 28, 0.65)}
+                    ${drawCottonHeart(244, 28, 0.7)}
+                    ${drawSparkle(292, 86, 0.9, '#FFFFFF')}
+                    ${drawSparkle(28, 78, 0.8, '#FFFFFF')}
                 `;
 
             let body = '';
-            switch (scene) {
-                case 'tableau': // 정지장면: 카메라 프레임 + 스포트라이트 + 높낮이 3D 기하학 조형 + 일시정지 배지
+            switch (id) {
+                // ===== 핵심 12기법 =====
+                case 'tech-1': // 정지장면: 카메라 프레임 + 스포트라이트 + 3D 조형 + 일시정지
                     body = `
                         <polygon points="160,18 92,134 228,134" fill="url(#beamGlow)"/>
-                        <g stroke="#FF8FAB" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85">
-                            <path d="M84 46 L84 34 L98 34"/>
-                            <path d="M236 46 L236 34 L222 34"/>
-                            <path d="M84 126 L84 138 L98 138"/>
-                            <path d="M236 126 L236 138 L222 138"/>
+                        <g stroke="#FF8FAB" stroke-width="3.2" stroke-linecap="round" fill="none">
+                            <path d="M84 46 L84 34 L98 34"/><path d="M236 46 L236 34 L222 34"/>
+                            <path d="M84 126 L84 138 L98 138"/><path d="M236 126 L236 138 L222 138"/>
                         </g>
                         <g filter="url(#clayShadow)">
                             <ellipse cx="160" cy="130" rx="68" ry="13" fill="url(#woodStage)"/>
@@ -1090,11 +1160,9 @@
                             <circle cx="160" cy="40" r="14" fill="#FFFFFF" stroke="#F8DCE4" stroke-width="1.5"/>
                             <rect x="155" y="34" width="3.5" height="12" rx="1.7" fill="#FF6B8B"/>
                             <rect x="161.5" y="34" width="3.5" height="12" rx="1.7" fill="#FF6B8B"/>
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'hotseat': // 핫시팅: 중앙 의자 실루엣 + 빛나는 물음표 말풍선들
+                case 'tech-2': // 핫시팅: 뜨거운 중앙 의자 + 물음표 구체들
                     body = `
                         <ellipse cx="160" cy="132" rx="76" ry="14" fill="#FFFDF8" opacity="0.72"/>
                         <circle cx="160" cy="96" r="42" fill="none" stroke="#FFB8CB" stroke-width="2" stroke-dasharray="5 5"/>
@@ -1103,52 +1171,36 @@
                             <rect x="134" y="98" width="52" height="14" rx="7" fill="url(#shapeYellow)"/>
                             <rect x="142" y="110" width="8" height="20" rx="4" fill="#D5A679"/>
                             <rect x="170" y="110" width="8" height="20" rx="4" fill="#D5A679"/>
-                        </g>
-                        <g filter="url(#clayShadow)">
-                            <circle cx="104" cy="64" r="16" fill="url(#shapeSky)"/>
-                            <text x="104" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
-                            <circle cx="216" cy="64" r="16" fill="url(#shapeMint)"/>
-                            <text x="216" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
-                            <circle cx="204" cy="108" r="12" fill="url(#shapeLilac)"/>
-                            <text x="204" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">?</text>
-                        </g>
-                    `;
+                            <circle cx="104" cy="64" r="16" fill="url(#shapeSky)"/><text x="104" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="216" cy="64" r="16" fill="url(#shapeMint)"/><text x="216" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="204" cy="108" r="12" fill="url(#shapeLilac)"/><text x="204" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">?</text>
+                        </g>`;
                     break;
-
-                case 'teacher': // 교사의 역할극: 탐험가 모자 아이콘 + 빛나는 역할 별 + 둘러싼 도형 노드
+                case 'tech-3': // 의식의 통로: O/X 두 줄 사이로 걷는 발자국 통로
+                    body = `
+                        <path d="M132 138 L148 42 L172 42 L188 138 Z" fill="#FFFDF9" opacity="0.9"/>
+                        ${drawClayFoot(154, 112, -8, 0.72, 'shapeYellow')}
+                        ${drawClayFoot(166, 76, 8, 0.72, 'shapeYellow')}
+                        <g filter="url(#clayShadow)">
+                            <rect x="92" y="56" width="24" height="24" rx="8" fill="url(#shapeMint)"/><text x="104" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">O</text>
+                            <rect x="86" y="92" width="24" height="24" rx="8" fill="url(#shapeMint)"/><text x="98" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">O</text>
+                            <rect x="204" y="56" width="24" height="24" rx="8" fill="url(#shapePink)"/><text x="216" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">X</text>
+                            <rect x="210" y="92" width="24" height="24" rx="8" fill="url(#shapePink)"/><text x="222" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">X</text>
+                        </g>`;
+                    break;
+                case 'tech-4': // 교사의 역할극: 탐험가 모자 + 손에 든 지시봉 + 둘러싼 학생 구체
                     body = `
                         <ellipse cx="160" cy="130" rx="82" ry="15" fill="#FFFDF8" opacity="0.65"/>
-                        <g transform="translate(160,72)" filter="url(#clayShadow)">
+                        <g transform="translate(160,68)" filter="url(#clayShadow)">
                             <ellipse cx="0" cy="12" rx="44" ry="12" fill="#E6CFAF"/>
                             <path d="M-26 10 C-25 -18 25 -18 26 10 Z" fill="url(#woodStage)"/>
                             <path d="M-25 4 Q0 10 25 4" fill="none" stroke="#6DD4AE" stroke-width="5.5" stroke-linecap="round"/>
                         </g>
-                        ${drawClayOrb(102, 114, 11, 'shapeSky')}
-                        ${drawClayOrb(132, 124, 11, 'shapePink')}
-                        ${drawClayOrb(188, 124, 11, 'shapeYellow')}
-                        ${drawClayOrb(218, 114, 11, 'shapeMint')}
-                        ${drawSparkle(160, 36, 1.3, '#FFD859')}
-                    `;
+                        ${drawClayHand(216, 82, 22, 0.72, -1)}
+                        ${drawClayOrb(106, 116, 11, 'shapeSky')}${drawClayOrb(136, 124, 11, 'shapePink')}
+                        ${drawClayOrb(184, 124, 11, 'shapeYellow')}${drawClayOrb(214, 116, 11, 'shapeMint')}`;
                     break;
-
-                case 'alley': // 의식의 통로: 좌(민트 찬성) · 우(핑크 반대) 두 줄 기둥 사이로 이어지는 선택의 길
-                    body = `
-                        <path d="M132 138 L148 44 L172 44 L188 138 Z" fill="#FFFDF9" opacity="0.88"/>
-                        <path d="M160 128 L160 58" stroke="#FFD464" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
-                        <polygon points="160,44 150,60 170,60" fill="url(#shapeYellow)"/>
-                        ${drawClayOrb(160, 96, 14, 'shapeYellow')}
-                        <g filter="url(#clayShadow)">
-                            <rect x="94" y="62" width="22" height="22" rx="8" fill="url(#shapeMint)"/>
-                            <rect x="86" y="92" width="24" height="24" rx="9" fill="url(#shapeMint)"/>
-                            <rect x="204" y="62" width="22" height="22" rx="8" fill="url(#shapePink)"/>
-                            <rect x="210" y="92" width="24" height="24" rx="9" fill="url(#shapePink)"/>
-                        </g>
-                        <text x="105" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">O</text>
-                        <text x="215" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">X</text>
-                    `;
-                    break;
-
-                case 'wall': // 역할 온 더 월: 화이트보드 안팎에 붙은 파스텔 포스트잇 도형
+                case 'tech-5': // 역할 온 더 월: 벽면 보드 실루엣 + 안팎 파스텔 포스트잇
                     body = `
                         <g filter="url(#clayShadow)">
                             <rect x="96" y="36" width="128" height="96" rx="16" fill="#FFFDF9" stroke="#F0D8E0" stroke-width="2"/>
@@ -1159,41 +1211,53 @@
                             <rect x="151" y="92" width="18" height="18" rx="4" fill="url(#shapeSky)"/>
                             <rect x="112" y="96" width="18" height="18" rx="4" fill="url(#shapeMint)"/>
                             <rect x="190" y="94" width="18" height="18" rx="4" fill="url(#shapeLilac)"/>
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'mirror': // 거울 놀이: 중앙 거울 축 기준 완벽한 좌우 대칭 3D 도형
+                case 'tech-6': // 거울 놀이: 중앙 거울 축에 완벽 대칭으로 마주 댄 두 손바닥
                     body = `
-                        <line x1="160" y1="32" x2="160" y2="138" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="6 5"/>
-                        <g filter="url(#clayShadow)">
-                            <rect x="96" y="52" width="44" height="68" rx="22" fill="url(#shapeSky)"/>
-                            <rect x="180" y="52" width="44" height="68" rx="22" fill="url(#shapePink)"/>
-                            <circle cx="118" cy="76" r="10" fill="#FFFFFF" opacity="0.85"/>
-                            <circle cx="202" cy="76" r="10" fill="#FFFFFF" opacity="0.85"/>
-                            <path d="M108 100 Q118 110 128 100" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-                            <path d="M192 100 Q202 110 212 100" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-                        </g>
-                        ${drawSparkle(160, 86, 1.35, '#FFD859')}
-                    `;
+                        <rect x="156" y="32" width="8" height="104" rx="4" fill="#FFFFFF" opacity="0.88" filter="url(#clayShadow)"/>
+                        ${drawClayHand(124, 86, 14, 1.35, 1, 'claySkin')}
+                        ${drawClayHand(196, 86, -14, 1.35, -1, 'claySkinWarm')}
+                        ${drawSparkle(160, 62, 1.2, '#FFD859')}
+                        ${drawSparkle(160, 108, 1.0, '#76C4F7')}`;
                     break;
-
-                case 'thought': // 생각 추적하기: 3D 생각 구름 + 반짝이는 하트 & 이어지는 점선 구체
+                case 'tech-7': // 생각 추적하기: 구름 생각 말풍선 속 하트 + 톡 건드리는 손가락
                     body = `
-                        ${drawClayOrb(112, 118, 16, 'shapeSky')}
-                        ${drawClayOrb(136, 98, 7, 'shapeCream')}
-                        ${drawClayOrb(148, 86, 5, 'shapeCream')}
-                        <g transform="translate(178,64)" filter="url(#clayShadow)">
+                        ${drawClayHand(104, 110, 26, 0.95, 1)}
+                        ${drawClayOrb(132, 96, 6, 'shapeCream')}${drawClayOrb(144, 84, 5, 'shapeCream')}
+                        <g transform="translate(180,66)" filter="url(#clayShadow)">
                             <circle cx="-24" cy="4" r="18" fill="url(#clayCloud)"/>
                             <circle cx="0" cy="-6" r="24" fill="url(#clayCloud)"/>
                             <circle cx="24" cy="4" r="18" fill="url(#clayCloud)"/>
                             <rect x="-26" y="2" width="52" height="20" rx="10" fill="url(#clayCloud)"/>
                             ${drawCottonHeart(0, 3, 1.35)}
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'rumour': // 소문의 마을: 점선으로 연결된 파스텔 말풍선 네트워크
+                case 'tech-8': // 전문가의 망토: 보물 지도 + 3D 돋보기 + 별
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="94" y="44" width="124" height="84" rx="14" fill="#FFFDF7" stroke="#E8CCA8" stroke-width="2.5"/>
+                            <path d="M112 104 Q138 66 164 92 T202 68" fill="none" stroke="#E09A6A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"/>
+                            <circle cx="112" cy="104" r="5" fill="#FF84A6"/>
+                            ${drawCottonStar(200, 66, 0.9)}
+                        </g>
+                        <g transform="translate(184,94) rotate(-25)" filter="url(#clayShadow)">
+                            <rect x="-4" y="16" width="8" height="24" rx="4" fill="#C49A74"/>
+                            <circle cx="0" cy="0" r="20" fill="url(#clayIce)" stroke="#FF84A6" stroke-width="5"/>
+                        </g>`;
+                    break;
+                case 'tech-9': // 조각가와 진흙: 점토 덩어리를 양쪽에서 정성스레 빚는 두 손
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="130" rx="54" ry="12" fill="url(#woodStage)"/>
+                            <rect x="138" y="88" width="44" height="40" rx="16" fill="url(#clayTerra)"/>
+                            <circle cx="160" cy="68" r="20" fill="url(#clayTerra)"/>
+                        </g>
+                        ${drawClayHand(108, 86, 36, 1.05, 1)}
+                        ${drawClayHand(212, 86, -36, 1.05, -1)}
+                        ${drawSparkle(160, 38, 1.2, '#FFD859')}`;
+                    break;
+                case 'tech-10': // 소문의 마을: 점선으로 이어진 파스텔 말풍선 네트워크
                     body = `
                         <path d="M114 78 L164 62 L212 88 L158 114 Z" fill="none" stroke="#F4A8BE" stroke-width="2.6" stroke-dasharray="5 4"/>
                         <g filter="url(#clayShadow)">
@@ -1203,26 +1267,9 @@
                             <rect x="130" y="96" width="52" height="32" rx="16" fill="url(#shapeMint)"/>
                         </g>
                         <circle cx="102" cy="76" r="3" fill="#FFFFFF"/><circle cx="110" cy="76" r="3" fill="#FFFFFF"/><circle cx="118" cy="76" r="3" fill="#FFFFFF"/>
-                        <circle cx="159" cy="58" r="3" fill="#FFFFFF"/><circle cx="167" cy="58" r="3" fill="#FFFFFF"/><circle cx="175" cy="58" r="3" fill="#FFFFFF"/>
-                    `;
+                        <circle cx="159" cy="58" r="3" fill="#FFFFFF"/><circle cx="167" cy="58" r="3" fill="#FFFFFF"/><circle cx="175" cy="58" r="3" fill="#FFFFFF"/>`;
                     break;
-
-                case 'mantle': // 전문가의 망토: 보물 지도 카드 + 3D 돋보기 + 나침반 별
-                    body = `
-                        <g filter="url(#clayShadow)">
-                            <rect x="94" y="46" width="124" height="82" rx="14" fill="#FFFDF7" stroke="#E8CCA8" stroke-width="2.5"/>
-                            <path d="M112 104 Q138 66 164 92 T202 68" fill="none" stroke="#E09A6A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"/>
-                            <circle cx="112" cy="104" r="5" fill="#FF84A6"/>
-                            ${drawCottonStar(200, 66, 0.9)}
-                        </g>
-                        <g transform="translate(182,92) rotate(-25)" filter="url(#clayShadow)">
-                            <rect x="-4" y="16" width="8" height="24" rx="4" fill="#C49A74"/>
-                            <circle cx="0" cy="0" r="20" fill="url(#clayIce)" stroke="#FF84A6" stroke-width="5"/>
-                        </g>
-                    `;
-                    break;
-
-                case 'sound': // 소리 풍경: 동심원 음파 + 파스텔 이퀄라이저 막대 + 음표
+                case 'tech-11': // 소리 풍경: 동심원 음파 + 파스텔 이퀄라이저 막대 + 음표
                     body = `
                         <circle cx="160" cy="86" r="52" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
                         <circle cx="160" cy="86" r="36" fill="none" stroke="#FFB8CB" stroke-width="2.5" stroke-dasharray="6 5"/>
@@ -1233,27 +1280,9 @@
                             <rect x="174" y="62" width="12" height="50" rx="6" fill="url(#shapeYellow)"/>
                             <rect x="194" y="76" width="12" height="32" rx="6" fill="url(#shapeLilac)"/>
                         </g>
-                        ${drawMusicNote(92, 52, '#FF84A6', 0.95)}
-                        ${drawMusicNote(222, 54, '#60A5FA', 0.95)}
-                    `;
+                        ${drawMusicNote(92, 52, '#FF84A6', 0.95)}${drawMusicNote(222, 54, '#60A5FA', 0.95)}`;
                     break;
-
-                case 'clay': // 조각가와 진흙: 3D 점토 받침대 위에 쌓아 올린 기하학 조각 토템
-                    body = `
-                        <g filter="url(#clayShadow)">
-                            <ellipse cx="160" cy="130" rx="54" ry="12" fill="url(#woodStage)"/>
-                            <rect x="132" y="96" width="56" height="32" rx="12" fill="url(#clayTerra)"/>
-                            <circle cx="160" cy="72" r="22" fill="url(#shapeCoral)"/>
-                            <polygon points="160,30 178,56 142,56" fill="url(#shapeYellow)" stroke="url(#shapeYellow)" stroke-width="6" stroke-linejoin="round"/>
-                        </g>
-                        <path d="M108 86 Q116 62 132 58" fill="none" stroke="#FF8FAB" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
-                        <path d="M212 86 Q204 62 188 58" fill="none" stroke="#76C4F7" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
-                        ${drawSparkle(112, 56, 1.1, '#FFD859')}
-                        ${drawSparkle(208, 56, 1.1, '#FFD859')}
-                    `;
-                    break;
-
-                case 'improv': // 1분 즉흥극: 나무 원형 무대 + 귀여운 3D 1분 타이머 + 스파크
+                case 'tech-12': // 1분 즉흥극: 나무 무대 위 3D 1분 알람 타이머
                     body = `
                         <g filter="url(#clayShadow)">
                             <ellipse cx="160" cy="130" rx="74" ry="14" fill="url(#woodStage)"/>
@@ -1265,38 +1294,30 @@
                             <line x1="160" y1="84" x2="160" y2="66" stroke="#5A3E36" stroke-width="3.5" stroke-linecap="round"/>
                             <line x1="160" y1="84" x2="173" y2="90" stroke="#FF6B8B" stroke-width="3.5" stroke-linecap="round"/>
                             <circle cx="160" cy="84" r="4" fill="#5A3E36"/>
-                        </g>
-                        ${drawSparkle(216, 60, 1.2, '#FF84A6')}
-                    `;
+                        </g>`;
                     break;
 
-                case 'cross': // 건너가세요: 중앙 경계선 + 반대편으로 포물선 점프하는 도형
+                // ===== PDF 9기법 =====
+                case 'pdf-1': // 건너가세요: 중앙 밧줄 경계선을 발자국이 폴짝 건너는 장면
                     body = `
                         <line x1="78" y1="126" x2="242" y2="112" stroke="#E0C39E" stroke-width="6.5" stroke-linecap="round"/>
-                        <line x1="78" y1="126" x2="242" y2="112" stroke="#C59F74" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
-                        <path d="M102 104 Q160 30 218 96" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+                        <path d="M102 104 Q160 28 218 96" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
                         <polygon points="222,102 210,94 224,86" fill="#FF84A6"/>
-                        ${drawClayOrb(100, 108, 15, 'shapeSky')}
-                        ${drawClayOrb(160, 62, 18, 'shapeYellow')}
-                        ${drawClayOrb(220, 106, 15, 'shapeMint')}
-                    `;
+                        ${drawClayFoot(102, 108, 22, 0.9, 'shapeSky')}
+                        ${drawClayFoot(160, 62, 15, 1.0, 'shapeYellow')}
+                        ${drawClayFoot(218, 106, 25, 0.9, 'shapeMint')}`;
                     break;
-
-                case 'chair': // 빈방 있어요: 원형으로 배치된 3D 자리 도형 + 비어있는 점선 자리 + 회전 화살표
+                case 'pdf-2': // 빈방 있어요: 원형 의자 자리 중 비어있는 점선 자리
                     body = `
                         <circle cx="160" cy="86" r="40" fill="none" stroke="#F4BFD0" stroke-width="2.5" stroke-dasharray="6 5"/>
-                        ${drawClayOrb(160, 46, 13, 'shapePink')}
-                        ${drawClayOrb(198, 72, 13, 'shapeSky')}
-                        ${drawClayOrb(184, 118, 13, 'shapeYellow')}
-                        ${drawClayOrb(136, 118, 13, 'shapeMint')}
+                        ${drawClayOrb(160, 46, 13, 'shapePink')}${drawClayOrb(198, 72, 13, 'shapeSky')}
+                        ${drawClayOrb(184, 118, 13, 'shapeYellow')}${drawClayOrb(136, 118, 13, 'shapeMint')}
                         <g transform="translate(122,72)">
-                            <circle cx="0" cy="0" r="14" fill="#FFFDF9" stroke="#FF84A6" stroke-width="2.8" stroke-dasharray="4 3"/>
-                            <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#FF6B8B">빈방</text>
-                        </g>
-                    `;
+                            <circle cx="0" cy="0" r="15" fill="#FFFDF9" stroke="#FF84A6" stroke-width="2.8" stroke-dasharray="4 3"/>
+                            <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FF6B8B">빈방</text>
+                        </g>`;
                     break;
-
-                case 'flower': // 연기 꽃이 피었습니다: 3D 초록 나무 + 활짝 핀 꽃 도형 + 발자국 점선
+                case 'pdf-3': // 연기 꽃이 피었습니다: 3D 나무 + 활짝 핀 꽃 도형
                     body = `
                         <g transform="translate(114,84)" filter="url(#clayShadow)">
                             <rect x="-10" y="8" width="20" height="40" rx="7" fill="#B5845D"/>
@@ -1305,78 +1326,55 @@
                             <circle cx="0" cy="-22" r="24" fill="url(#clayTree)"/>
                         </g>
                         <g transform="translate(206,86)" filter="url(#clayShadow)">
-                            <circle cx="0" cy="-16" r="11" fill="url(#shapePink)"/>
-                            <circle cx="15" cy="-5" r="11" fill="url(#shapePink)"/>
-                            <circle cx="9" cy="13" r="11" fill="url(#shapePink)"/>
-                            <circle cx="-9" cy="13" r="11" fill="url(#shapePink)"/>
-                            <circle cx="-15" cy="-5" r="11" fill="url(#shapePink)"/>
-                            <circle cx="0" cy="0" r="11" fill="url(#shapeYellow)"/>
-                        </g>
-                    `;
+                            <circle cx="0" cy="-16" r="11" fill="url(#shapePink)"/><circle cx="15" cy="-5" r="11" fill="url(#shapePink)"/>
+                            <circle cx="9" cy="13" r="11" fill="url(#shapePink)"/><circle cx="-9" cy="13" r="11" fill="url(#shapePink)"/>
+                            <circle cx="-15" cy="-5" r="11" fill="url(#shapePink)"/><circle cx="0" cy="0" r="11" fill="url(#shapeYellow)"/>
+                        </g>`;
                     break;
-
-                case 'clap': // 집중 박수: 중앙으로 모이는 리듬 파동 + 반짝임 별
+                case 'pdf-4': // 집중 박수: 짝! 마주치는 두 손바닥 + 중앙 집중 스파크!
                     body = `
-                        <circle cx="160" cy="84" r="46" fill="none" stroke="#FFD464" stroke-width="2.5" stroke-dasharray="6 5"/>
-                        <circle cx="160" cy="84" r="30" fill="none" stroke="#FF8FAB" stroke-width="3" opacity="0.8"/>
-                        <g filter="url(#clayShadow)">
-                            <ellipse cx="144" cy="88" rx="16" ry="26" transform="rotate(-24 144 88)" fill="url(#shapeYellow)"/>
-                            <ellipse cx="176" cy="88" rx="16" ry="26" transform="rotate(24 176 88)" fill="url(#shapeCoral)"/>
-                        </g>
-                        ${drawSparkle(160, 44, 1.4, '#FFD859')}
-                        ${drawSparkle(120, 56, 1.0, '#FF84A6')}
-                        ${drawSparkle(200, 56, 1.0, '#76C4F7')}
-                    `;
+                        <circle cx="160" cy="84" r="46" fill="none" stroke="#FFD464" stroke-width="2.4" stroke-dasharray="6 5"/>
+                        <circle cx="160" cy="84" r="30" fill="none" stroke="#FF8FAB" stroke-width="2.8" opacity="0.8"/>
+                        ${drawClayHand(134, 92, 26, 1.35, 1, 'claySkin')}
+                        ${drawClayHand(186, 92, -26, 1.35, -1, 'claySkinWarm')}
+                        ${drawSparkle(160, 44, 1.5, '#FFD859')}
+                        ${drawSparkle(120, 52, 1.0, '#FF84A6')}${drawSparkle(200, 52, 1.0, '#76C4F7')}`;
                     break;
-
-                case 'magnet': // 자석 놀이: 서로 끌어당기는 두 개의 3D U자 자석 + 자기장 파동
+                case 'pdf-5': // 자석 놀이: 서로 끌어당기는 두 3D U자 자석
                     body = `
                         <g transform="translate(122,86) rotate(-90)" filter="url(#clayShadow)">
                             <path d="M-20 -18 L-20 8 A20 20 0 0 0 20 8 L20 -18" fill="none" stroke="url(#shapePink)" stroke-width="14" stroke-linecap="round"/>
-                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
-                            <rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/><rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
                         </g>
                         <g transform="translate(198,86) rotate(90)" filter="url(#clayShadow)">
                             <path d="M-20 -18 L-20 8 A20 20 0 0 0 20 8 L20 -18" fill="none" stroke="url(#shapeSky)" stroke-width="14" stroke-linecap="round"/>
-                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
-                            <rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/><rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
                         </g>
-                        ${drawSparkle(160, 72, 1.25, '#FFD859')}
-                        ${drawSparkle(160, 102, 1.05, '#FF84A6')}
-                    `;
+                        ${drawSparkle(160, 72, 1.25, '#FFD859')}${drawSparkle(160, 102, 1.05, '#FF84A6')}`;
                     break;
-
-                case 'freeze': // 얼음-땡-액션: 육각형 얼음 결정 → 화살표 → 재생 삼각형 버튼
+                case 'pdf-6': // 얼음-땡-액션: 육각 얼음 결정 → 재생 버튼
                     body = `
                         <g transform="translate(114,86)" filter="url(#clayShadow)">
-                            <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="url(#clayIce)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-                            <line x1="0" y1="-18" x2="0" y2="18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="-16" y1="-9" x2="16" y2="9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="16" y1="-9" x2="-16" y2="9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <polygon points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15" fill="url(#clayIce)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                            <line x1="0" y1="-16" x2="0" y2="16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="-14" y1="-8" x2="14" y2="8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="14" y1="-8" x2="-14" y2="8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
                         </g>
-                        <path d="M150 86 L170 86" stroke="#FF84A6" stroke-width="4" stroke-linecap="round"/>
-                        <polygon points="176,86 166,79 166,93" fill="#FF84A6"/>
+                        <path d="M148 86 L168 86" stroke="#FF84A6" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="175,86 165,79 165,93" fill="#FF84A6"/>
                         <g transform="translate(210,86)" filter="url(#clayShadow)">
                             <circle cx="0" cy="0" r="28" fill="url(#shapeCoral)"/>
                             <polygon points="-7,-13 15,0 -7,13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'eyes': // 눈감아주세요: 평온하게 감은 곡선 눈 도형 + 고요한 동심원 물결
+                case 'pdf-7': // 눈감아주세요: 평온하게 감은 두 눈 + 잔잔한 물결
                     body = `
-                        <circle cx="160" cy="86" r="48" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
-                        <circle cx="160" cy="86" r="32" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.45"/>
-                        <g filter="url(#clayShadow)">
-                            <rect x="96" y="54" width="128" height="64" rx="32" fill="url(#shapeCream)"/>
-                            <path d="M118 82 Q134 98 150 82" fill="none" stroke="#8B68D8" stroke-width="4.5" stroke-linecap="round"/>
-                            <path d="M170 82 Q186 98 202 82" fill="none" stroke="#8B68D8" stroke-width="4.5" stroke-linecap="round"/>
-                        </g>
-                        ${drawSparkle(160, 42, 1.15, '#FFD859')}
-                    `;
+                        <circle cx="160" cy="86" r="50" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+                        ${drawClayEye(132, 86, 'closed', 1.3)}
+                        ${drawClayEye(188, 86, 'closed', 1.3)}
+                        ${drawSparkle(160, 44, 1.15, '#FFD859')}`;
                     break;
-
-                case 'standup': // 일어나 놀이: 함께 위로 솟아오르는 3D 캡슐 도형 + 상승 화살표
+                case 'pdf-8': // 일어나 놀이: 동시에 위로 솟아오르는 3개 캡슐 + 상승 화살표
                     body = `
                         <ellipse cx="160" cy="130" rx="76" ry="13" fill="#FFFDF9" opacity="0.72"/>
                         <g filter="url(#clayShadow)">
@@ -1386,36 +1384,215 @@
                         </g>
                         <path d="M115 74 L115 56 M109 62 L115 54 L121 62" fill="none" stroke="#4B9ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M160 56 L160 36 M153 43 L160 34 L167 43" fill="none" stroke="#45AD88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M205 74 L205 56 M199 62 L205 54 L211 62" fill="none" stroke="#E05F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    `;
+                        <path d="M205 74 L205 56 M199 62 L205 54 L211 62" fill="none" stroke="#E05F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
                     break;
-
-                case 'huh': // '헐' 소리 게임: 크기와 감정이 다른 3D 파스텔 말풍선 3종
+                case 'pdf-9': // '헐' 소리 게임: 억양이 다른 3색 말풍선
                     body = `
                         <g filter="url(#clayShadow)">
-                            <ellipse cx="110" cy="90" rx="28" ry="22" fill="url(#shapeYellow)"/>
-                            <text x="110" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#5A3E36">헐?</text>
-                            <ellipse cx="164" cy="68" rx="34" ry="26" fill="url(#shapePink)"/>
-                            <text x="164" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">헐!</text>
-                            <ellipse cx="216" cy="96" rx="26" ry="20" fill="url(#shapeSky)"/>
-                            <text x="216" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">헐~</text>
-                        </g>
-                    `;
+                            <ellipse cx="110" cy="90" rx="28" ry="22" fill="url(#shapeYellow)"/><text x="110" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#5A3E36">헐?</text>
+                            <ellipse cx="164" cy="68" rx="34" ry="26" fill="url(#shapePink)"/><text x="164" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">헐!</text>
+                            <ellipse cx="216" cy="96" rx="26" ry="20" fill="url(#shapeSky)"/><text x="216" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">헐~</text>
+                        </g>`;
                     break;
 
-                case 'ball': // 상상 마임 공놀이 / 풍선 띄우기: 포물선 궤적 + 반짝이는 3D 구체
+                // ===== 블로그 4기법 =====
+                case 'blog-1': // 빈 의자 기법: 따뜻한 하트 빛이 머무는 빈 의자
                     body = `
-                        <path d="M98 118 Q160 28 222 118" fill="none" stroke="#FF8FAB" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>
-                        ${drawClayOrb(102, 118, 12, 'shapeSky')}
-                        ${drawClayOrb(218, 118, 12, 'shapeMint')}
-                        <g transform="translate(160,64)" filter="url(#clayShadow)">
-                            <circle cx="0" cy="0" r="24" fill="url(#clayBubble)" stroke="#FFFFFF" stroke-width="2.2"/>
-                            <ellipse cx="-8" cy="-8" rx="7" ry="4" transform="rotate(-32 -8 -8)" fill="#FFFFFF" opacity="0.9"/>
+                        <ellipse cx="160" cy="130" rx="64" ry="13" fill="#FFFDF8" opacity="0.8"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="136" y="64" width="48" height="44" rx="12" fill="url(#woodStage)"/>
+                            <rect x="130" y="100" width="60" height="14" rx="7" fill="url(#shapeCream)"/>
+                            <rect x="138" y="112" width="8" height="18" rx="4" fill="#C89B6C"/>
+                            <rect x="174" y="112" width="8" height="18" rx="4" fill="#C89B6C"/>
                         </g>
-                    `;
+                        ${drawCottonHeart(160, 48, 1.35)}
+                        <path d="M108 86 Q120 76 130 86" fill="none" stroke="#FF8FAB" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M190 86 Q200 76 212 86" fill="none" stroke="#76C4F7" stroke-width="3" stroke-linecap="round"/>`;
+                    break;
+                case 'blog-2': // 상상 마임 공놀이: 양쪽 손 사이로 날아가는 점선 투명 공
+                    body = `
+                        <path d="M104 102 Q160 28 216 102" fill="none" stroke="#76C4F7" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+                        ${drawClayHand(102, 108, 22, 1.05, 1)}
+                        ${drawClayHand(218, 108, -22, 1.05, -1)}
+                        <circle cx="160" cy="64" r="22" fill="url(#clayBubble)" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="5 3" filter="url(#clayShadow)"/>`;
+                    break;
+                case 'blog-3': // 꾸며주는 말 몸짓: 부사 태그 카드('살금살금'·'씩씩하게') + 리듬 발걸음
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="86" y="42" width="68" height="28" rx="14" fill="url(#shapePink)"/>
+                            <text x="120" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">살금살금</text>
+                            <rect x="166" y="42" width="68" height="28" rx="14" fill="url(#shapeSky)"/>
+                            <text x="200" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">씩씩하게</text>
+                        </g>
+                        ${drawClayFoot(114, 104, -12, 0.85, 'shapePink')}
+                        ${drawClayFoot(146, 112, 10, 0.85, 'shapeYellow')}
+                        ${drawClayHand(204, 104, -18, 1.05, -1)}`;
+                    break;
+                case 'blog-4': // 패싱 더 기분 휴지: 하늘하늘 날리는 파스텔 티슈 + 받아내는 손
+                    body = `
+                        <path d="M126 54 Q160 36 196 58 Q186 86 154 88 Q122 84 126 54 Z" fill="url(#shapeCream)" stroke="#F4D0DC" stroke-width="2" filter="url(#clayShadow)"/>
+                        ${drawCottonHeart(160, 66, 0.9)}
+                        ${drawClayHand(160, 118, 0, 1.15, 1)}
+                        <path d="M112 70 Q118 82 112 94" fill="none" stroke="#FFB8CB" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"/>
+                        <path d="M208 70 Q202 82 208 94" fill="none" stroke="#76C4F7" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"/>`;
                     break;
 
-                case 'news': // 긴급 뉴스 속보 / 감정 날씨 예보: LIVE 배지 + 3D 방송 마이크 & 전파
+                // ===== 확장 81기법 (ext-1 ~ ext-81 모두 100% 고유 씬) =====
+                case 'ext-1': // 집 잽 쭙: 지그재그 번개 에너지를 주고받는 3개의 손
+                    body = `
+                        <path d="M112 96 L160 54 L208 96" fill="none" stroke="#FFD464" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        ${drawClayHand(102, 104, 38, 0.95, 1)}${drawClayHand(218, 104, -38, 0.95, -1)}
+                        <polygon points="160,34 150,58 162,58 156,78 172,52 160,52" fill="url(#shapeYellow)" filter="url(#clayShadow)"/>`;
+                    break;
+                case 'ext-2': // 눈치 숫자 세기: 1·2·3 파스텔 숫자 구체 + 살피는 눈
+                    body = `
+                        ${drawClayEye(160, 52, 'open', 0.95)}
+                        <g filter="url(#clayShadow)">
+                            <circle cx="110" cy="102" r="20" fill="url(#shapeSky)"/><text x="110" y="109" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">1</text>
+                            <circle cx="160" cy="102" r="20" fill="url(#shapeMint)"/><text x="160" y="109" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">2</text>
+                            <circle cx="210" cy="102" r="20" fill="url(#shapePink)"/><text x="210" y="109" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">3</text>
+                        </g>`;
+                    break;
+                case 'ext-3': // 0~5 속도로 걷기: 0~5 속도계 게이지 + 바늘
+                    body = `
+                        <g transform="translate(160,112)" filter="url(#clayShadow)">
+                            <path d="M-54 0 A54 54 0 0 1 54 0" fill="none" stroke="url(#spectrumBar)" stroke-width="18" stroke-linecap="round"/>
+                            <line x1="0" y1="0" x2="26" y2="-32" stroke="#5A3E36" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="0" cy="0" r="10" fill="url(#shapeCoral)"/>
+                            <text x="-52" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#45AD88">0</text>
+                            <text x="52" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#E05F86">5</text>
+                        </g>`;
+                    break;
+                case 'ext-4': // 지휘자를 찾아라: 지휘봉 + 돋보기 속 반짝이는 눈
+                    body = `
+                        <line x1="94" y1="114" x2="156" y2="56" stroke="url(#woodStage)" stroke-width="6" stroke-linecap="round" filter="url(#clayShadow)"/>
+                        ${drawSparkle(160, 52, 1.35, '#FFD859')}
+                        <g transform="translate(196,88)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="0" r="28" fill="url(#shapeCream)" stroke="#B696F8" stroke-width="5"/>
+                            ${drawClayEye(0, 0, 'open', 0.9)}
+                        </g>`;
+                    break;
+                case 'ext-5': // 10초 사물 만들기: 10s 배지 + 시계·자전거 도형 조합
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <circle cx="122" cy="100" r="22" fill="none" stroke="url(#shapeSky)" stroke-width="8"/>
+                            <circle cx="198" cy="100" r="22" fill="none" stroke="url(#shapePink)" stroke-width="8"/>
+                            <path d="M122 100 L156 66 L198 100 L156 100 Z" fill="none" stroke="url(#shapeYellow)" stroke-width="6" stroke-linejoin="round"/>
+                            <rect x="136" y="34" width="48" height="22" rx="11" fill="url(#shapeCoral)"/>
+                            <text x="160" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">10초!</text>
+                        </g>`;
+                    break;
+                case 'ext-6': // 인간 기계: 맞물려 돌아가는 파스텔 3D 톱니바퀴 2개
+                    body = `
+                        <g transform="translate(132,90)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="0" r="28" fill="url(#shapeMint)" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="9 6"/>
+                            <circle cx="0" cy="0" r="11" fill="#FFFDF9"/>
+                        </g>
+                        <g transform="translate(188,74)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="0" r="22" fill="url(#shapeSky)" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="8 5"/>
+                            <circle cx="0" cy="0" r="9" fill="#FFFDF9"/>
+                        </g>`;
+                    break;
+                case 'ext-7': // 지금 뭐 해?: 번갈아 바뀌는 말풍선(?)과 동작 스파크
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="86" y="48" width="66" height="44" rx="20" fill="url(#shapeYellow)"/>
+                            <text x="119" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#5A3E36">뭐 해?</text>
+                            <rect x="168" y="82" width="66" height="44" rx="20" fill="url(#shapeCoral)"/>
+                            <text x="201" y="109" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">변신!</text>
+                        </g>
+                        <path d="M158 66 Q182 54 196 74" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>`;
+                    break;
+                case 'ext-8': // 그래, 그리고!: 초록 체크(+)와 이어지는 하트 버블
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <circle cx="122" cy="86" r="28" fill="url(#shapeMint)"/>
+                            <text x="122" y="92" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">YES</text>
+                            <circle cx="160" cy="86" r="14" fill="url(#shapeYellow)"/>
+                            <text x="160" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#5A3E36">+</text>
+                            <circle cx="198" cy="86" r="28" fill="url(#shapePink)"/>
+                            <text x="198" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">AND!</text>
+                        </g>`;
+                    break;
+                case 'ext-9': // 얼음 태그: 얼음 결정에 손바닥이 톡! 태그하는 장면
+                    body = `
+                        <polygon points="122,56 146,70 146,98 122,112 98,98 98,70" fill="url(#clayIce)" stroke="#FFFFFF" stroke-width="2.5" filter="url(#clayShadow)"/>
+                        ${drawClayHand(194, 86, -24, 1.25, -1)}
+                        ${drawSparkle(158, 76, 1.4, '#FFD859')}`;
+                    break;
+                case 'ext-10': // 한 단어 이야기: 연결 고리로 이어진 파스텔 단어 블록 3개
+                    body = `
+                        <line x1="112" y1="86" x2="208" y2="86" stroke="#F4A8BE" stroke-width="5"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="82" y="66" width="44" height="40" rx="12" fill="url(#shapeSky)"/><text x="104" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">옛날</text>
+                            <rect x="138" y="66" width="44" height="40" rx="12" fill="url(#shapeYellow)"/><text x="160" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3E36">숲속</text>
+                            <rect x="194" y="66" width="44" height="40" rx="12" fill="url(#shapePink)"/><text x="216" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">토끼</text>
+                        </g>`;
+                    break;
+                case 'ext-11': // 마법의 상자: 빛과 별이 솟아나는 선물 상자 + 양손
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="122" y="78" width="76" height="50" rx="12" fill="url(#shapeLilac)"/>
+                            <rect x="116" y="66" width="88" height="18" rx="8" fill="url(#shapePink)"/>
+                            <rect x="154" y="66" width="12" height="62" rx="4" fill="url(#shapeYellow)"/>
+                        </g>
+                        ${drawCottonStar(160, 44, 1.25)}${drawSparkle(128, 46, 1.0, '#FFD859')}${drawSparkle(192, 46, 1.0, '#76C4F7')}`;
+                    break;
+                case 'ext-12': // 포럼 연극: "멈춤!" 손바닥 + 갈등 화살표 전환
+                    body = `
+                        <circle cx="160" cy="84" r="42" fill="url(#shapeCoral)" opacity="0.22"/>
+                        ${drawClayHand(160, 88, 0, 1.45, 1)}
+                        <g filter="url(#clayShadow)">
+                            <rect x="184" y="42" width="54" height="24" rx="12" fill="url(#shapeCoral)"/>
+                            <text x="211" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">멈춤!</text>
+                        </g>`;
+                    break;
+                case 'ext-13': // 플래시백·포워드: 과거(⏪) · 현재(●) · 미래(⏩) 타임라인
+                    body = `
+                        <line x1="92" y1="86" x2="228" y2="86" stroke="#D8C1FA" stroke-width="5" stroke-linecap="round"/>
+                        <g filter="url(#clayShadow)">
+                            <circle cx="106" cy="86" r="22" fill="url(#shapeSky)"/><text x="106" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">⏪</text>
+                            <circle cx="160" cy="86" r="16" fill="url(#shapeYellow)"/>
+                            <circle cx="214" cy="86" r="22" fill="url(#shapeLilac)"/><text x="214" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">⏩</text>
+                        </g>`;
+                    break;
+                case 'ext-14': // 스포트라이트: 무대 조명등에서 쏟아지는 황금빛 원뿔
+                    body = `
+                        <polygon points="160,44 96,134 224,134" fill="url(#beamGlow)"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="142" y="28" width="36" height="22" rx="10" fill="url(#shapeCoral)"/>
+                            <ellipse cx="160" cy="128" rx="48" ry="12" fill="url(#shapeYellow)"/>
+                        </g>
+                        ${drawSparkle(160, 102, 1.35, '#FFFFFF')}`;
+                    break;
+                case 'ext-15': // 순간 강조하기: 반짝이는 하이라이트 별 프레임 속 단 하나의 구슬
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="114" y="44" width="92" height="84" rx="22" fill="#FFFDF9" stroke="url(#shapePink)" stroke-width="5"/>
+                            ${drawCottonStar(160, 86, 2.2)}
+                        </g>`;
+                    break;
+                case 'ext-16': // 우쉬! 스토리텔링: 회오리 바람 곡선 + 흩날리는 파스텔 도형
+                    body = `
+                        <path d="M84 102 Q132 48 174 82 T236 62" fill="none" stroke="url(#shapeSky)" stroke-width="8" stroke-linecap="round" filter="url(#clayShadow)"/>
+                        <path d="M96 118 Q148 76 196 106" fill="none" stroke="url(#shapePink)" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+                        ${drawCottonStar(226, 54, 1.1)}${drawSparkle(116, 62, 1.1, '#FFD859')}`;
+                    break;
+                case 'ext-17': // 역할 속 글쓰기: 파스텔 편지지 + 3D 연필
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="106" y="42" width="84" height="90" rx="14" fill="#FFFDF9" stroke="#BEEBD4" stroke-width="2.5"/>
+                            <line x1="122" y1="64" x2="174" y2="64" stroke="#A7E0C4" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="122" y1="82" x2="174" y2="82" stroke="#A7E0C4" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="122" y1="100" x2="156" y2="100" stroke="#A7E0C4" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <g transform="translate(202,88) rotate(32)" filter="url(#clayShadow)">
+                            <rect x="-7" y="-28" width="14" height="48" rx="5" fill="url(#shapeYellow)"/>
+                            <polygon points="-7,20 7,20 0,34" fill="url(#claySkin)"/>
+                            <rect x="-7" y="-34" width="14" height="10" rx="4" fill="url(#shapePink)"/>
+                        </g>`;
+                    break;
+                case 'ext-18': // 긴급 뉴스 속보: LIVE 방송 화면 + 3D 마이크
                     body = `
                         <g filter="url(#clayShadow)">
                             <rect x="94" y="42" width="132" height="84" rx="18" fill="#FFFDF9" stroke="#F4D0DC" stroke-width="2"/>
@@ -1424,26 +1601,19 @@
                             <rect x="148" y="64" width="24" height="36" rx="12" fill="url(#shapeSky)"/>
                             <path d="M138 88 A22 22 0 0 0 182 88" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>
                             <line x1="160" y1="110" x2="160" y2="118" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'spectrum': // 의견 스펙트럼 / 감정 온도계: 그라데이션 바 + O · △ · X 마커
+                case 'ext-19': // 의견 스펙트럼: O - △ - X 그라데이션 슬라이더
                     body = `
                         <g filter="url(#clayShadow)">
-                            <rect x="78" y="88" width="164" height="16" rx="8" fill="url(#spectrumBar)" stroke="#FFFFFF" stroke-width="2"/>
-                            <circle cx="98" cy="64" r="16" fill="url(#shapeMint)"/>
-                            <text x="98" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">O</text>
-                            <circle cx="160" cy="64" r="16" fill="url(#shapeYellow)"/>
-                            <text x="160" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3E36">△</text>
-                            <circle cx="222" cy="64" r="16" fill="url(#shapePink)"/>
-                            <text x="222" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">X</text>
-                            <circle cx="160" cy="96" r="11" fill="#FFFFFF" stroke="#FF84A6" stroke-width="3.5"/>
-                        </g>
-                    `;
+                            <rect x="78" y="92" width="164" height="16" rx="8" fill="url(#spectrumBar)" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="98" cy="64" r="16" fill="url(#shapeMint)"/><text x="98" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">O</text>
+                            <circle cx="160" cy="64" r="16" fill="url(#shapeYellow)"/><text x="160" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3E36">△</text>
+                            <circle cx="222" cy="64" r="16" fill="url(#shapePink)"/><text x="222" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">X</text>
+                            <circle cx="160" cy="100" r="11" fill="#FFFFFF" stroke="#FF84A6" stroke-width="3.5"/>
+                        </g>`;
                     break;
-
-                case 'justice': // 모의재판 / 동화 속 법정: 황금빛 3D 균형 저울
+                case 'ext-20': // 모의재판: 황금빛 3D 균형 저울
                     body = `
                         <g transform="translate(160,88)" filter="url(#clayShadow)">
                             <rect x="-26" y="32" width="52" height="10" rx="5" fill="url(#woodStage)"/>
@@ -1454,29 +1624,552 @@
                             <path d="M-66 8 A20 16 0 0 0 -26 8 Z" fill="url(#shapeSky)"/>
                             <path d="M26 8 A20 16 0 0 0 66 8 Z" fill="url(#shapePink)"/>
                             <circle cx="0" cy="-34" r="8" fill="url(#shapeCoral)"/>
-                        </g>
-                    `;
+                        </g>`;
                     break;
-
-                case 'night': // 그림자 극장 / 꿈꾸는 방 / 우주 무중력: 달빛 행성 & 빛나는 도형
+                case 'ext-21': // 천사와 악마: 천사 후광 구체 vs 꼬마 뿔 구체
                     body = `
-                        <circle cx="160" cy="84" r="34" fill="url(#shapeLilac)" filter="url(#clayShadow)"/>
-                        <ellipse cx="160" cy="84" rx="58" ry="14" transform="rotate(-18 160 84)" fill="none" stroke="#FFE680" stroke-width="4.5" opacity="0.9"/>
-                        ${drawClayOrb(110, 62, 10, 'shapeSky')}
-                        ${drawClayOrb(214, 106, 9, 'shapePink')}
-                        ${drawSparkle(160, 38, 1.2, '#FFFFFF')}
-                    `;
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="116" cy="54" rx="18" ry="6" fill="none" stroke="#FFD859" stroke-width="4"/>
+                            <circle cx="116" cy="92" r="24" fill="url(#shapeSky)"/>
+                            <polygon points="186,66 196,46 202,68" fill="url(#shapeCoral)"/>
+                            <polygon points="222,66 212,46 206,68" fill="url(#shapeCoral)"/>
+                            <circle cx="204" cy="92" r="24" fill="url(#shapePink)"/>
+                        </g>
+                        ${drawSparkle(160, 86, 1.25, '#FFD859')}`;
+                    break;
+                case 'ext-22': // 감정 온도계: 눈금이 있는 3D 유리 온도계
+                    body = `
+                        <g transform="translate(160,84)" filter="url(#clayShadow)">
+                            <rect x="-14" y="-44" width="28" height="72" rx="14" fill="#FFFDF9" stroke="#F4D0DC" stroke-width="3"/>
+                            <rect x="-7" y="-20" width="14" height="46" rx="7" fill="url(#shapeCoral)"/>
+                            <circle cx="0" cy="30" r="22" fill="url(#shapeCoral)" stroke="#FFFDF9" stroke-width="3"/>
+                            <line x1="20" y1="-28" x2="32" y2="-28" stroke="#FF84A6" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="20" y1="-10" x2="28" y2="-10" stroke="#FFB385" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="20" y1="8" x2="32" y2="8" stroke="#FFD464" stroke-width="3" stroke-linecap="round"/>
+                        </g>`;
+                    break;
+                case 'ext-23': // 감정 빵집: 귀여운 3D 컵케이크 + 하트 토핑
+                    body = `
+                        <g transform="translate(160,94)" filter="url(#clayShadow)">
+                            <path d="M-28 0 L-20 34 L20 34 L28 0 Z" fill="url(#woodStage)"/>
+                            <circle cx="-18" cy="-4" r="18" fill="url(#shapePink)"/>
+                            <circle cx="18" cy="-4" r="18" fill="url(#shapePink)"/>
+                            <circle cx="0" cy="-18" r="22" fill="url(#shapeCream)"/>
+                            ${drawCottonHeart(0, -34, 1.1)}
+                        </g>`;
+                    break;
+                case 'ext-24': // 그림자 극장: 손전등 빛 + 그림자 손짓 실루엣
+                    body = `
+                        <polygon points="104,88 228,42 228,132" fill="url(#beamGlow)"/>
+                        <g transform="translate(96,88) rotate(-10)" filter="url(#clayShadow)">
+                            <rect x="-18" y="-10" width="28" height="20" rx="6" fill="url(#shapeYellow)"/>
+                            <polygon points="10,-14 22,-18 22,18 10,14" fill="url(#shapeCoral)"/>
+                        </g>
+                        ${drawClayHand(184, 88, -18, 1.1, 1, 'shapeLilac')}`;
+                    break;
+                case 'ext-25': // 박물관의 밤: 액자 속 전시품 + 살피는 손전등
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="114" y="40" width="92" height="90" rx="14" fill="url(#woodStage)" stroke="#FFE680" stroke-width="3"/>
+                            <rect x="124" y="50" width="72" height="70" rx="8" fill="#5A4F88"/>
+                            ${drawClayEye(160, 84, 'open', 1.1)}
+                        </g>`;
+                    break;
+                case 'ext-26': // 협력의 풍선 띄우기: 아래 두 손이 떠받치는 3D 풍선
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="64" rx="26" ry="30" fill="url(#shapePink)"/>
+                            <path d="M160 94 Q156 106 164 114" fill="none" stroke="#F4A8BE" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                        ${drawClayHand(124, 114, 24, 1.0, 1)}
+                        ${drawClayHand(196, 114, -24, 1.0, -1)}`;
+                    break;
+                case 'ext-27': // 비밀 우편함: 핑크 우체통 + 날아드는 하트 편지봉투
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="112" y="56" width="96" height="66" rx="14" fill="url(#shapeCream)" stroke="#F4BFD0" stroke-width="2.5"/>
+                            <path d="M114 60 L160 94 L206 60" fill="none" stroke="#FF8FAB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            ${drawCottonHeart(160, 92, 1.1)}
+                        </g>`;
+                    break;
+                case 'ext-28': // 소리 따라가기: 3D 귀 + 작은 종에서 오는 음파
+                    body = `
+                        ${drawClayEar(116, 86, 1.35, 1)}
+                        <path d="M144 74 Q156 86 144 98" fill="none" stroke="#6DD4AE" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M158 64 Q176 86 158 108" fill="none" stroke="#6DD4AE" stroke-width="3.5" stroke-linecap="round"/>
+                        <g transform="translate(204,86)" filter="url(#clayShadow)">
+                            <path d="M-16 12 C-16 -14 16 -14 16 12 L22 18 L-22 18 Z" fill="url(#shapeYellow)"/>
+                            <circle cx="0" cy="20" r="6" fill="url(#shapeCoral)"/>
+                        </g>`;
+                    break;
+                case 'ext-29': // 동상 갤러리: 미술관 받침대 위 3D 트로피형 기하학 조각 + 액자
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="128" y="96" width="64" height="34" rx="8" fill="url(#shapeCream)" stroke="#E6D2D8" stroke-width="2"/>
+                            <polygon points="160,42 182,94 138,94" fill="url(#shapeSky)" stroke="url(#shapeSky)" stroke-width="6" stroke-linejoin="round"/>
+                            <circle cx="160" cy="40" r="12" fill="url(#shapeYellow)"/>
+                        </g>`;
+                    break;
+                case 'ext-30': // 인물 인터뷰 쇼: 무대 소파 + 양쪽 스탠드 마이크
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="84" width="128" height="40" rx="18" fill="url(#shapeSky)"/>
+                            <rect x="108" y="64" width="104" height="28" rx="12" fill="url(#shapePink)"/>
+                            <circle cx="118" cy="54" r="10" fill="url(#shapeYellow)"/>
+                            <circle cx="202" cy="54" r="10" fill="url(#shapeMint)"/>
+                        </g>`;
+                    break;
+                case 'ext-31': // 시간 멈춤 리모컨: ⏪ ⏸ ▶ ⏩ 버튼 3D 리모컨
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="122" y="34" width="76" height="102" rx="22" fill="url(#shapeCream)" stroke="#F4BFD0" stroke-width="2.5"/>
+                            <circle cx="160" cy="58" r="13" fill="url(#shapeCoral)"/>
+                            <rect x="136" y="80" width="20" height="18" rx="6" fill="url(#shapeSky)"/>
+                            <rect x="164" y="80" width="20" height="18" rx="6" fill="url(#shapeMint)"/>
+                            <rect x="136" y="106" width="48" height="16" rx="8" fill="url(#shapeYellow)"/>
+                        </g>`;
+                    break;
+                case 'ext-32': // 무성 영화: 클래퍼보드(슬레이트) + 쉿! 손가락
+                    body = `
+                        <g transform="translate(160,88)" filter="url(#clayShadow)">
+                            <rect x="-46" y="-22" width="92" height="58" rx="12" fill="#5A4B6B"/>
+                            <rect x="-46" y="-36" width="92" height="18" rx="6" transform="rotate(-8 -46 -28)" fill="url(#shapeCream)"/>
+                            <line x1="-26" y1="-34" x2="-16" y2="-20" stroke="#5A4B6B" stroke-width="5"/>
+                            <line x1="2" y1="-36" x2="12" y2="-22" stroke="#5A4B6B" stroke-width="5"/>
+                            <line x1="28" y1="-38" x2="38" y2="-24" stroke="#5A4B6B" stroke-width="5"/>
+                            <circle cx="0" cy="8" r="12" fill="url(#shapeYellow)"/>
+                        </g>`;
+                    break;
+                case 'ext-33': // 더빙 극장: 파스텔 헤드셋 + 말풍선 음파
+                    body = `
+                        <g transform="translate(160,86)" filter="url(#clayShadow)">
+                            <path d="M-36 10 A36 36 0 0 1 36 10" fill="none" stroke="url(#shapeMint)" stroke-width="11" stroke-linecap="round"/>
+                            <rect x="-46" y="2" width="18" height="32" rx="9" fill="url(#shapePink)"/>
+                            <rect x="28" y="2" width="18" height="32" rx="9" fill="url(#shapePink)"/>
+                            <circle cx="0" cy="6" r="14" fill="url(#shapeYellow)"/>
+                        </g>`;
+                    break;
+                case 'ext-34': // 동화 속 법정: 펼친 동화책 위 3D 판사봉
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M96 114 Q128 98 160 112 Q192 98 224 114 L224 128 Q192 114 160 126 Q128 114 96 128 Z" fill="url(#shapeCream)" stroke="#D8C1FA" stroke-width="2"/>
+                            <g transform="translate(160,72) rotate(-25)">
+                                <rect x="-26" y="-14" width="52" height="26" rx="10" fill="url(#woodStage)"/>
+                                <rect x="-5" y="10" width="10" height="34" rx="5" fill="url(#shapeLilac)"/>
+                            </g>
+                        </g>`;
+                    break;
+                case 'ext-35': // 마음의 지도: 3단 접이식 지도 + 핑크 위치 핀
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <polygon points="94,54 138,44 138,122 94,132" fill="#E8FAF2"/>
+                            <polygon points="138,44 182,54 182,132 138,122" fill="#FFFDF7"/>
+                            <polygon points="182,54 226,44 226,122 182,132" fill="#E8FAF2"/>
+                            <path d="M160 54 C146 54 140 66 160 92 C180 66 174 54 160 54 Z" fill="url(#shapePink)"/>
+                            <circle cx="160" cy="66" r="5" fill="#FFFFFF"/>
+                        </g>`;
+                    break;
+                case 'ext-36': // 감정 색깔 걷기: 빨·노·파·초 무지개 발자국 행렬
+                    body = `
+                        ${drawClayFoot(100, 96, 12, 0.85, 'shapeCoral')}
+                        ${drawClayFoot(140, 74, -8, 0.85, 'shapeYellow')}
+                        ${drawClayFoot(180, 98, 12, 0.85, 'shapeSky')}
+                        ${drawClayFoot(220, 76, -8, 0.85, 'shapeMint')}`;
+                    break;
+                case 'ext-37': // 동물원 탈출: 귀여운 3D 곰돌이 발바닥 젤리
+                    body = `
+                        <g transform="translate(160,90)" filter="url(#clayShadow)">
+                            <ellipse cx="0" cy="14" rx="28" ry="22" fill="url(#shapeMint)"/>
+                            <circle cx="-26" cy="-12" r="11" fill="url(#shapeYellow)"/>
+                            <circle cx="-9" cy="-24" r="11" fill="url(#shapePink)"/>
+                            <circle cx="9" cy="-24" r="11" fill="url(#shapeSky)"/>
+                            <circle cx="26" cy="-12" r="11" fill="url(#shapeCoral)"/>
+                        </g>`;
+                    break;
+                case 'ext-38': // 마법의 지팡이: 별빛 지팡이 + 반짝이는 변신 별들
+                    body = `
+                        <g transform="translate(160,88) rotate(-32)" filter="url(#clayShadow)">
+                            <rect x="-5" y="-6" width="10" height="58" rx="5" fill="url(#shapePink)"/>
+                            ${drawCottonStar(0, -18, 2.2)}
+                        </g>
+                        ${drawSparkle(114, 62, 1.2, '#FFD859')}${drawSparkle(212, 74, 1.1, '#76C4F7')}`;
+                    break;
+                case 'ext-39': // 우리 반 타임캡슐: 반짝이는 파스텔 타임캡슐
+                    body = `
+                        <g transform="translate(160,86) rotate(-20)" filter="url(#clayShadow)">
+                            <rect x="-46" y="-22" width="92" height="44" rx="22" fill="url(#shapeSky)"/>
+                            <path d="M0 -22 L24 -22 A22 22 0 0 1 24 22 L0 22 Z" fill="url(#shapePink)"/>
+                            <rect x="-4" y="-23" width="8" height="46" rx="3" fill="url(#shapeYellow)"/>
+                        </g>`;
+                    break;
+                case 'ext-40': // 갈등 되감기: 민트 원형 되감기(↺) 화살표 + 하트
+                    body = `
+                        <g transform="translate(160,86)" filter="url(#clayShadow)">
+                            <path d="M28 -18 A34 34 0 1 0 32 14" fill="none" stroke="url(#shapeMint)" stroke-width="11" stroke-linecap="round"/>
+                            <polygon points="36,-28 14,-24 32,-6" fill="url(#shapeMint)"/>
+                            ${drawCottonHeart(0, 2, 1.4)}
+                        </g>`;
+                    break;
+                case 'ext-41': // 칭찬 샤워 통로: 무지개 터널 아래 쏟아지는 하트·별 샤워
+                    body = `
+                        <path d="M98 124 A62 62 0 0 1 222 124" fill="none" stroke="url(#shapePink)" stroke-width="14" stroke-linecap="round" filter="url(#clayShadow)"/>
+                        <path d="M114 124 A46 46 0 0 1 206 124" fill="none" stroke="url(#shapeYellow)" stroke-width="11" stroke-linecap="round"/>
+                        ${drawCottonHeart(160, 96, 1.2)}${drawCottonStar(136, 114, 0.9)}${drawCottonStar(184, 114, 0.9)}`;
+                    break;
+                case 'ext-42': // 소리 맞추기 짝꿍: 같은 짝을 찾아 연결되는 2개의 음표 버블
+                    body = `
+                        <path d="M126 86 L194 86" stroke="#FFB8CB" stroke-width="4" stroke-dasharray="5 4"/>
+                        <g filter="url(#clayShadow)">
+                            <circle cx="116" cy="86" r="28" fill="url(#shapeYellow)"/>
+                            <circle cx="204" cy="86" r="28" fill="url(#shapeYellow)"/>
+                        </g>
+                        ${drawMusicNote(110, 86, '#FF6B8B', 1.15)}${drawMusicNote(198, 86, '#FF6B8B', 1.15)}`;
+                    break;
+                case 'ext-43': // 보이지 않는 줄다리기: 양쪽 주먹 손이 당기는 점선 밧줄 + 중앙 리본
+                    body = `
+                        <line x1="94" y1="86" x2="226" y2="86" stroke="#D5A679" stroke-width="6" stroke-dasharray="8 5" stroke-linecap="round"/>
+                        ${drawClayFist(112, 86, 0, 1.15, 1)}
+                        ${drawClayFist(208, 86, 0, 1.15, -1)}
+                        <polygon points="160,72 152,102 168,102" fill="url(#shapePink)" filter="url(#clayShadow)"/>`;
+                    break;
+                case 'ext-44': // 모둠 사진첩: 폴라로이드 사진 3장이 부채꼴로 펼쳐진 앨범
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="94" y="54" width="52" height="64" rx="8" transform="rotate(-14 120 86)" fill="#FFFDF9" stroke="#F0D8E0" stroke-width="2"/>
+                            <rect x="102" y="62" width="36" height="36" rx="5" transform="rotate(-14 120 86)" fill="url(#shapeSky)"/>
+                            <rect x="174" y="54" width="52" height="64" rx="8" transform="rotate(14 200 86)" fill="#FFFDF9" stroke="#F0D8E0" stroke-width="2"/>
+                            <rect x="182" y="62" width="36" height="36" rx="5" transform="rotate(14 200 86)" fill="url(#shapeMint)"/>
+                            <rect x="134" y="48" width="52" height="66" rx="8" fill="#FFFDF9" stroke="#F4BFD0" stroke-width="2.5"/>
+                            <rect x="142" y="56" width="36" height="38" rx="5" fill="url(#shapePink)"/>
+                        </g>`;
+                    break;
+                case 'ext-45': // 수상한 가방: 3D 여행가방 + 물음표 스티커
+                    body = `
+                        <g transform="translate(160,92)" filter="url(#clayShadow)">
+                            <path d="M-18 -30 L-18 -40 A8 8 0 0 1 18 -40 L18 -30" fill="none" stroke="#C89B6C" stroke-width="6"/>
+                            <rect x="-46" y="-30" width="92" height="64" rx="16" fill="url(#shapeCoral)"/>
+                            <rect x="-26" y="-30" width="10" height="64" fill="url(#shapeYellow)"/>
+                            <rect x="16" y="-30" width="10" height="64" fill="url(#shapeYellow)"/>
+                            <circle cx="0" cy="2" r="15" fill="#FFFDF9"/>
+                            <text x="0" y="8" text-anchor="middle" font-size="16" font-weight="800" fill="#E05F86">?</text>
+                        </g>`;
+                    break;
+                case 'ext-46': // 이야기 라디오: 레트로 파스텔 3D 라디오 + 음표
+                    body = `
+                        <g transform="translate(160,92)" filter="url(#clayShadow)">
+                            <line x1="-26" y1="-26" x2="26" y2="-48" stroke="#6DD4AE" stroke-width="4.5" stroke-linecap="round"/>
+                            <rect x="-48" y="-26" width="96" height="58" rx="16" fill="url(#shapeMint)"/>
+                            <circle cx="-20" cy="4" r="16" fill="#FFFDF9"/>
+                            <rect x="8" y="-12" width="28" height="14" rx="5" fill="url(#shapeYellow)"/>
+                            <circle cx="14" cy="14" r="6" fill="url(#shapePink)"/><circle cx="30" cy="14" r="6" fill="url(#shapeSky)"/>
+                        </g>`;
+                    break;
+                case 'ext-47': // 거인의 발걸음: 아주 큰 발자국 + 꼬마 발자국 대비
+                    body = `
+                        ${drawClayFoot(134, 84, -10, 1.85, 'shapeSky')}
+                        ${drawClayFoot(204, 108, 12, 0.72, 'shapePink')}`;
+                    break;
+                case 'ext-48': // 감정 마스크: 웃는 가면 + 놀란 가면 겹침
+                    body = `
+                        <g transform="translate(136,84) rotate(-10)" filter="url(#clayShadow)">
+                            <rect x="-24" y="-26" width="48" height="52" rx="22" fill="url(#shapeYellow)"/>
+                            <path d="M-11 -4 Q-6 -10 -1 -4" fill="none" stroke="#5A3E36" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M1 -4 Q6 -10 11 -4" fill="none" stroke="#5A3E36" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M-10 8 Q0 18 10 8" fill="none" stroke="#E05F86" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                        <g transform="translate(186,90) rotate(10)" filter="url(#clayShadow)">
+                            <rect x="-24" y="-26" width="48" height="52" rx="22" fill="url(#shapeSky)"/>
+                            <circle cx="-8" cy="-5" r="3.5" fill="#5A3E36"/><circle cx="8" cy="-5" r="3.5" fill="#5A3E36"/>
+                            <circle cx="0" cy="11" r="6.5" fill="#FFFFFF"/>
+                        </g>`;
+                    break;
+                case 'ext-49': // 교실 마을 회의: 파스텔 지붕 집 + 원탁 테이블
+                    body = `
+                        <g transform="translate(160,86)" filter="url(#clayShadow)">
+                            <polygon points="0,-42 46,-10 -46,-10" fill="url(#shapeCoral)" stroke="url(#shapeCoral)" stroke-width="8" stroke-linejoin="round"/>
+                            <rect x="-34" y="-10" width="68" height="48" rx="10" fill="url(#shapeCream)"/>
+                            <rect x="-12" y="10" width="24" height="28" rx="10" fill="url(#shapeMint)"/>
+                        </g>`;
+                    break;
+                case 'ext-50': // 역할 바꾸기: 서로 자리를 바꾸는 두 3D 곡선 화살표
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M116 66 Q160 36 204 66" fill="none" stroke="url(#shapePink)" stroke-width="9" stroke-linecap="round"/>
+                            <polygon points="212,72 194,70 206,54" fill="url(#shapePink)"/>
+                            <path d="M204 106 Q160 136 116 106" fill="none" stroke="url(#shapeSky)" stroke-width="9" stroke-linecap="round"/>
+                            <polygon points="108,100 126,102 114,118" fill="url(#shapeSky)"/>
+                        </g>`;
+                    break;
+                case 'ext-51': // 인물에게 보내는 편지: 날개 달린 편지 + 하트 실링
+                    body = `
+                        <g transform="translate(160,86)" filter="url(#clayShadow)">
+                            <ellipse cx="-44" cy="-4" rx="18" ry="10" transform="rotate(-18 -44 -4)" fill="url(#shapeCream)"/>
+                            <ellipse cx="44" cy="-4" rx="18" ry="10" transform="rotate(18 44 -4)" fill="url(#shapeCream)"/>
+                            <rect x="-36" y="-24" width="72" height="48" rx="12" fill="url(#shapePink)"/>
+                            <path d="M-34 -20 L0 6 L34 -20" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>`;
+                    break;
+                case 'ext-52': // 꿈꾸는 방: 밤하늘 초승달 요람 + 구름 베개
+                    body = `
+                        <g transform="translate(160,84)" filter="url(#clayShadow)">
+                            <path d="M-12 -36 A38 38 0 1 0 36 20 A28 28 0 1 1 -12 -36 Z" fill="url(#shapeYellow)"/>
+                            ${drawCottonCloud(16, 16, 0.9)}
+                        </g>`;
+                    break;
+                case 'ext-53': // 기차 연결하기: 꼬리를 물고 달리는 3칸 파스텔 3D 기차
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="86" y="72" width="44" height="36" rx="10" fill="url(#shapePink)"/>
+                            <rect x="138" y="72" width="44" height="36" rx="10" fill="url(#shapeYellow)"/>
+                            <rect x="190" y="64" width="44" height="44" rx="10" fill="url(#shapeSky)"/>
+                            <circle cx="100" cy="114" r="9" fill="#6E5048"/><circle cx="152" cy="114" r="9" fill="#6E5048"/><circle cx="216" cy="114" r="9" fill="#6E5048"/>
+                        </g>`;
+                    break;
+                case 'ext-54': // 그림책 속으로 풍덩: 열린 그림책에서 튀어나오는 별과 물보라
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M98 110 Q130 92 160 108 Q190 92 222 110 L216 128 Q188 114 160 126 Q132 114 104 128 Z" fill="url(#shapeCream)" stroke="#F4BFD0" stroke-width="2.5"/>
+                            ${drawClayOrb(160, 74, 18, 'shapeSky')}
+                            ${drawCottonStar(132, 54, 0.95)}${drawCottonStar(188, 54, 0.95)}
+                        </g>`;
+                    break;
+                case 'ext-55': // 3컷 만화 연극: 1·2·3 번호가 붙은 3컷 파스텔 프레임
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="82" y="52" width="46" height="68" rx="10" fill="url(#shapeSky)" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="105" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">1</text>
+                            <rect x="137" y="52" width="46" height="68" rx="10" fill="url(#shapeYellow)" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="160" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#5A3E36">2</text>
+                            <rect x="192" y="52" width="46" height="68" rx="10" fill="url(#shapePink)" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="215" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">3</text>
+                        </g>`;
+                    break;
+                case 'ext-56': // 마법의 거울 방: 3면 거울 프레임 속 똑같이 움직이는 3개의 손
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="84" y="42" width="46" height="84" rx="14" fill="#FFFDF9" stroke="#D8C1FA" stroke-width="3"/>
+                            <rect x="137" y="36" width="46" height="92" rx="14" fill="#FFFDF9" stroke="#FF8FAB" stroke-width="3"/>
+                            <rect x="190" y="42" width="46" height="84" rx="14" fill="#FFFDF9" stroke="#D8C1FA" stroke-width="3"/>
+                        </g>
+                        ${drawClayHand(107, 88, 0, 0.78, 1)}${drawClayHand(160, 86, 0, 0.85, 1)}${drawClayHand(213, 88, 0, 0.78, 1)}`;
+                    break;
+                case 'ext-57': // 소원 나무: 초록 나무에 주렁주렁 걸린 별과 하트 리본
+                    body = `
+                        <g transform="translate(160,84)" filter="url(#clayShadow)">
+                            <rect x="-11" y="10" width="22" height="40" rx="8" fill="#B5845D"/>
+                            <circle cx="-24" cy="-6" r="24" fill="url(#clayTree)"/>
+                            <circle cx="24" cy="-6" r="24" fill="url(#clayTree)"/>
+                            <circle cx="0" cy="-24" r="28" fill="url(#clayTree)"/>
+                            ${drawCottonStar(-18, -10, 0.85)}${drawCottonHeart(18, -6, 0.9)}${drawCottonStar(0, -28, 0.85)}
+                        </g>`;
+                    break;
+                case 'ext-58': // 역사 속 현장 리포터: 모래시계 + 3D 인터뷰 마이크
+                    body = `
+                        <g transform="translate(132,86)" filter="url(#clayShadow)">
+                            <polygon points="-20,-28 20,-28 0,0" fill="url(#shapeYellow)"/>
+                            <polygon points="-20,28 20,28 0,0" fill="url(#shapeCoral)"/>
+                            <rect x="-24" y="-34" width="48" height="8" rx="4" fill="url(#woodStage)"/>
+                            <rect x="-24" y="26" width="48" height="8" rx="4" fill="url(#woodStage)"/>
+                        </g>
+                        <g transform="translate(198,88) rotate(-18)" filter="url(#clayShadow)">
+                            <rect x="-5" y="4" width="10" height="32" rx="5" fill="#6E5048"/>
+                            <circle cx="0" cy="-6" r="16" fill="url(#shapeSky)"/>
+                        </g>`;
+                    break;
+                case 'ext-59': // 사물의 비밀 일기: 말풍선을 단 귀여운 3D 연필·지우개
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="108" y="68" width="46" height="54" rx="12" fill="url(#shapePink)"/>
+                            <rect x="108" y="96" width="46" height="26" rx="8" fill="url(#shapeSky)"/>
+                            <ellipse cx="192" cy="64" rx="30" ry="20" fill="#FFFDF9" stroke="#F4BFD0" stroke-width="2"/>
+                            ${drawCottonHeart(192, 65, 1.0)}
+                        </g>`;
+                    break;
+                case 'ext-60': // 박수 리듬 릴레이: 3개의 리듬 화살표로 이어지는 박수 손
+                    body = `
+                        ${drawClayHand(102, 88, 16, 0.85, 1)}${drawClayHand(160, 88, -16, 0.85, -1)}${drawClayHand(218, 88, 16, 0.85, 1)}
+                        <path d="M124 58 Q142 42 158 58 T196 58" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>
+                        ${drawMusicNote(132, 46, '#FFB347', 0.85)}${drawMusicNote(188, 46, '#76C4F7', 0.85)}`;
+                    break;
+                case 'ext-61': // 우리 반 광고 만들기: 파스텔 확성기 + 튀어나오는 별과 하트
+                    body = `
+                        <g transform="translate(142,88) rotate(-14)" filter="url(#clayShadow)">
+                            <polygon points="-24,-10 26,-30 26,30 -24,10" fill="url(#shapePink)"/>
+                            <rect x="-18" y="8" width="12" height="24" rx="5" fill="url(#shapeYellow)"/>
+                        </g>
+                        ${drawCottonStar(198, 62, 1.15)}${drawCottonHeart(214, 96, 1.05)}`;
+                    break;
+                case 'ext-62': // 보물섬 지도 탐험: 야자수 섬 + 보물상자 + 점선 경로
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="118" rx="68" ry="18" fill="url(#shapeYellow)"/>
+                            <rect x="132" y="72" width="56" height="38" rx="10" fill="url(#woodStage)"/>
+                            <rect x="132" y="86" width="56" height="8" fill="url(#shapeGold)"/>
+                            <circle cx="160" cy="90" r="6" fill="#FFFDF9"/>
+                        </g>
+                        ${drawSparkle(160, 52, 1.3, '#FFD859')}`;
+                    break;
+                case 'ext-63': // 한 줄 독백: 하나의 따옴표 말풍선 + 커지는 음파
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="92" y="54" width="136" height="62" rx="22" fill="url(#shapeLilac)"/>
+                            <line x1="118" y1="85" x2="202" y2="85" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="110" cy="54" r="14" fill="url(#shapeYellow)"/>
+                            <text x="110" y="61" text-anchor="middle" font-size="18" font-weight="800" fill="#5A3E36">“</text>
+                        </g>`;
+                    break;
+                case 'ext-64': // 감정 날씨 예보: 해 + 몽글 구름 + 빗방울
+                    body = `
+                        <circle cx="134" cy="70" r="24" fill="url(#shapeYellow)" filter="url(#clayShadow)"/>
+                        ${drawCottonCloud(174, 84, 1.45)}
+                        <circle cx="158" cy="116" r="5" fill="url(#shapeSky)"/><circle cx="176" cy="120" r="5" fill="url(#shapeSky)"/><circle cx="194" cy="116" r="5" fill="url(#shapeSky)"/>`;
+                    break;
+                case 'ext-65': // 그림자 따라 걷기: 밝은 민트 발자국 뒤를 따르는 연보라 그림자 발자국
+                    body = `
+                        ${drawClayFoot(190, 74, 16, 1.05, 'shapeMint')}
+                        ${drawClayFoot(164, 96, 16, 1.05, 'shapeLilac')}
+                        ${drawClayFoot(132, 108, 16, 0.9, 'shapeSky')}`;
+                    break;
+                case 'ext-66': // 만약에 극장: Y자 갈림길 화살표(A / B 선택)
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M160 128 L160 88 L116 54" fill="none" stroke="url(#shapeMint)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M160 88 L204 54" fill="none" stroke="url(#shapePink)" stroke-width="11" stroke-linecap="round"/>
+                            <circle cx="112" cy="50" r="14" fill="url(#shapeMint)"/><text x="112" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">A</text>
+                            <circle cx="208" cy="50" r="14" fill="url(#shapePink)"/><text x="208" y="55" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">B</text>
+                        </g>`;
+                    break;
+                case 'ext-67': // 침묵의 협동 줄서기: 키 순서대로 나란히 선 4개 3D 기둥
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="96" width="24" height="34" rx="12" fill="url(#shapePink)"/>
+                            <rect x="130" y="80" width="24" height="50" rx="12" fill="url(#shapeYellow)"/>
+                            <rect x="164" y="64" width="24" height="66" rx="12" fill="url(#shapeMint)"/>
+                            <rect x="198" y="48" width="24" height="82" rx="12" fill="url(#shapeSky)"/>
+                        </g>`;
+                    break;
+                case 'ext-68': // 소리 없는 대화: 마주 보며 수화/손짓하는 두 손 + 하트
+                    body = `
+                        ${drawClayHand(118, 92, 22, 1.15, 1)}
+                        ${drawClayHand(202, 92, -22, 1.15, -1)}
+                        ${drawCottonHeart(160, 62, 1.3)}`;
+                    break;
+                case 'ext-69': // 작은 영웅 시상식: 황금빛 3D 트로피 + 별빛
+                    body = `
+                        <g transform="translate(160,86)" filter="url(#clayShadow)">
+                            <path d="M-26 -30 L26 -30 L20 6 A20 20 0 0 1 -20 6 Z" fill="url(#clayGold)"/>
+                            <rect x="-6" y="18" width="12" height="16" fill="url(#clayGold)"/>
+                            <rect x="-24" y="32" width="48" height="10" rx="5" fill="url(#woodStage)"/>
+                            ${drawCottonStar(0, -12, 1.1)}
+                        </g>`;
+                    break;
+                case 'ext-70': // 마음의 문 두드리기: 파스텔 아치 문 + 똑똑 두드리는 주먹 손
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M116 130 L116 74 A44 44 0 0 1 204 74 L204 130 Z" fill="url(#shapeLilac)"/>
+                            <circle cx="186" cy="96" r="5" fill="url(#shapeYellow)"/>
+                        </g>
+                        ${drawClayFist(152, 86, 18, 1.1, 1)}
+                        ${drawSparkle(172, 70, 1.15, '#FFD859')}`;
+                    break;
+                case 'ext-71': // 움직이는 조각 공원: 음표와 함께 살아 움직이는 3D 조각 블록
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="116" y="76" width="34" height="46" rx="12" transform="rotate(-12 133 99)" fill="url(#shapeSky)"/>
+                            <circle cx="184" cy="86" r="24" fill="url(#shapeCoral)"/>
+                        </g>
+                        ${drawMusicNote(158, 48, '#FF84A6', 1.1)}`;
+                    break;
+                case 'ext-72': // 비밀 요원 임무: 열쇠 + 자물쇠 암호 배지
+                    body = `
+                        <g transform="translate(160,92)" filter="url(#clayShadow)">
+                            <path d="M-18 -14 L-18 -26 A18 18 0 0 1 18 -26 L18 -14" fill="none" stroke="url(#shapeYellow)" stroke-width="8"/>
+                            <rect x="-32" y="-14" width="64" height="48" rx="14" fill="url(#shapeSky)"/>
+                            <circle cx="0" cy="6" r="7" fill="#FFFDF9"/>
+                            <rect x="-3" y="10" width="6" height="12" rx="3" fill="#FFFDF9"/>
+                        </g>`;
+                    break;
+                case 'ext-73': // 나만의 시그니처 인사: 반갑게 흔드는 3D 손바닥 + 무지개 호
+                    body = `
+                        ${drawClayHand(160, 92, -12, 1.45, 1)}
+                        <path d="M112 60 Q120 44 134 46" fill="none" stroke="#FF84A6" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M196 52 Q212 58 214 74" fill="none" stroke="#76C4F7" stroke-width="4" stroke-linecap="round"/>`;
+                    break;
+                case 'ext-74': // 풍경 속 한 점: 파도·산·태양이 어우러진 미니어처 풍경 프레임
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="42" width="128" height="86" rx="18" fill="#FFFDF9" stroke="#BEEBD4" stroke-width="3"/>
+                            <circle cx="192" cy="66" r="12" fill="url(#shapeYellow)"/>
+                            <polygon points="104,120 144,68 184,120" fill="url(#shapeMint)"/>
+                            <polygon points="148,120 184,80 216,120" fill="url(#shapeSky)"/>
+                        </g>`;
+                    break;
+                case 'ext-75': // 질문 폭탄 릴레이: 3개의 물음표가 연쇄로 터지는 장면
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <circle cx="114" cy="92" r="22" fill="url(#shapeSky)"/><text x="114" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="160" cy="70" r="26" fill="url(#shapePink)"/><text x="160" y="79" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="208" cy="96" r="20" fill="url(#shapeYellow)"/><text x="208" y="103" text-anchor="middle" font-size="20" font-weight="800" fill="#5A3E36">?</text>
+                        </g>`;
+                    break;
+                case 'ext-76': // 느린 동작 스포츠: 잔상을 남기며 천천히 날아가는 3D 축구공
+                    body = `
+                        <circle cx="110" cy="92" r="16" fill="url(#shapeCoral)" opacity="0.28"/>
+                        <circle cx="144" cy="86" r="20" fill="url(#shapeCoral)" opacity="0.55"/>
+                        <circle cx="186" cy="80" r="26" fill="url(#shapeCream)" stroke="#5A3E36" stroke-width="3" filter="url(#clayShadow)"/>
+                        <polygon points="186,68 196,76 192,88 180,88 176,76" fill="#5A3E36"/>`;
+                    break;
+                case 'ext-77': // 감정 조각 맞추기: 맞물리는 파스텔 3D 퍼즐 조각 2개
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="108" y="56" width="48" height="58" rx="12" fill="url(#shapeLilac)"/>
+                            <circle cx="158" cy="85" r="12" fill="url(#shapeLilac)"/>
+                            <rect x="162" y="56" width="48" height="58" rx="12" fill="url(#shapePink)"/>
+                            <circle cx="162" cy="85" r="10" fill="url(#shapeLilac)"/>
+                        </g>`;
+                    break;
+                case 'ext-78': // 우주 무중력 산책: 토성 행성 고리 + 둥실 떠 있는 발자국
+                    body = `
+                        <circle cx="160" cy="84" r="30" fill="url(#shapeLilac)" filter="url(#clayShadow)"/>
+                        <ellipse cx="160" cy="84" rx="56" ry="13" transform="rotate(-18 160 84)" fill="none" stroke="#FFE680" stroke-width="4.5"/>
+                        ${drawClayFoot(108, 66, -28, 0.75, 'shapeSky')}
+                        ${drawClayFoot(212, 102, 24, 0.75, 'shapePink')}`;
+                    break;
+                case 'ext-79': // 책 표지 살아나기: 입체 책 표지 + 반짝이는 재생 버튼
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="116" y="40" width="88" height="92" rx="14" fill="url(#shapeYellow)"/>
+                            <rect x="116" y="40" width="16" height="92" rx="6" fill="url(#shapeCoral)"/>
+                            <circle cx="166" cy="86" r="20" fill="#FFFDF9"/>
+                            <polygon points="161,77 177,86 161,95" fill="url(#shapePink)"/>
+                        </g>`;
+                    break;
+                case 'ext-80': // 오늘의 한 컷 성찰: 필름 1컷 프레임 + 하트
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="46" width="128" height="80" rx="16" fill="url(#shapeMint)"/>
+                            <rect x="116" y="56" width="88" height="60" rx="10" fill="#FFFDF9"/>
+                            ${drawCottonHeart(160, 88, 1.5)}
+                        </g>`;
+                    break;
+                case 'ext-81': // 우리 반 커튼콜: 양옆으로 열리는 핑크 무대 커튼 + 박수 빛
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M84 36 L146 36 Q128 84 94 128 L84 128 Z" fill="url(#shapePink)"/>
+                            <path d="M236 36 L174 36 Q192 84 226 128 L236 128 Z" fill="url(#shapePink)"/>
+                            <rect x="82" y="32" width="156" height="14" rx="7" fill="url(#shapeCoral)"/>
+                        </g>
+                        ${drawCottonStar(160, 82, 1.5)}${drawSparkle(160, 114, 1.1, '#FFD859')}`;
                     break;
 
-                default: // story / circle: 조화롭게 어우러지는 솜사탕 3D 도형 아치 & 별
+                default: // 사용자 추가 커스텀 기법 기본 도형 아치
                     body = `
                         <g filter="url(#clayShadow)">
                             <path d="M104 124 A56 56 0 0 1 216 124" fill="none" stroke="url(#shapePink)" stroke-width="18" stroke-linecap="round"/>
                             <path d="M124 124 A36 36 0 0 1 196 124" fill="none" stroke="url(#shapeYellow)" stroke-width="16" stroke-linecap="round"/>
                             ${drawClayOrb(160, 114, 15, 'shapeSky')}
                         </g>
-                        ${drawCottonStar(160, 44, 1.15)}
-                    `;
+                        ${drawCottonStar(160, 44, 1.15)}`;
                     break;
             }
 
@@ -1661,7 +2354,7 @@
 
         function buildStorybookSvg(id, customTitle) {
             const recipe = SCENE_RECIPES[id] || { bg: 'blush', scene: 'story', pill: customTitle || '교육연극' };
-            return renderCottonScene(recipe.scene, customTitle || recipe.pill, recipe.bg);
+            return renderCottonScene(id, customTitle || recipe.pill, recipe.bg);
         }
 
         // ==========================================
