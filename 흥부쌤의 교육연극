@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>흥부쌤의 교육연극 | 초등 교실을 위한 교육연극 기법 라이브러리</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Jua -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        display: ['"Jua"', '"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        cocoa: {
+                            50: '#FDF8F6',
+                            100: '#F7ECE8',
+                            400: '#9A7B73',
+                            600: '#6E5048',
+                            800: '#4A332D',
+                            900: '#36231E',
+                        },
+                        cotton: {
+                            pink: '#FF8FAB',
+                            pinkLight: '#FFE6EE',
+                            peach: '#FFB385',
+                            cream: '#FFF7E4',
+                            mint: '#6AD5B0',
+                            sky: '#7CC8F8',
+                            lavender: '#B89CF7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 솜사탕 파스텔 & 소프트 3D 클레이 테마 */
+        body {
+            background: linear-gradient(135deg, #FDE8EE 0%, #FFF1E8 48%, #FFF8E3 100%);
+            background-attachment: fixed;
+            color: #4A332D;
+        }
+        /* 3D 클레이 플로팅 카드 */
+        .card-hover {
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow:
+                0 12px 26px -10px rgba(186, 128, 142, 0.22),
+                0 4px 0 0 rgba(244, 211, 219, 0.85),
+                inset 0 2px 3px rgba(255, 255, 255, 0.96);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow:
+                0 22px 38px -12px rgba(186, 128, 142, 0.32),
+                0 7px 0 0 rgba(242, 194, 208, 0.92),
+                inset 0 2px 4px rgba(255, 255, 255, 0.98);
+        }
+        .card-hover:active {
+            transform: translateY(-1px) scale(0.996);
+        }
+        /* 촉감형 3D 솜사탕 필 버튼 */
+        .cat-btn, .grade-btn, .sel-btn, .ib-btn, #videoOnlyBtn, #blogOnlyBtn {
+            box-shadow:
+                0 3px 0 rgba(164, 114, 128, 0.14),
+                0 4px 10px -3px rgba(164, 114, 128, 0.12),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.82);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+        }
+        .cat-btn:hover, .grade-btn:hover, .sel-btn:hover, .ib-btn:hover, #videoOnlyBtn:hover, #blogOnlyBtn:hover {
+            transform: translateY(-1.5px);
+            box-shadow:
+                0 4.5px 0 rgba(164, 114, 128, 0.18),
+                0 7px 14px -4px rgba(164, 114, 128, 0.18),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+        }
+        .cat-btn:active, .grade-btn:active, .sel-btn:active, .ib-btn:active, #videoOnlyBtn:active, #blogOnlyBtn:active {
+            transform: translateY(1.5px);
+            box-shadow:
+                0 1px 0 rgba(164, 114, 128, 0.16),
+                inset 0 2px 4px rgba(164, 114, 128, 0.12);
+        }
+        /* 솜사탕 히어로 배너 */
+        .hero-cotton {
+            background: linear-gradient(125deg, #FFD8E4 0%, #FFEBD4 48%, #DFF2FF 100%);
+            box-shadow:
+                0 18px 34px -14px rgba(196, 130, 152, 0.34),
+                0 5px 0 0 rgba(244, 198, 212, 0.85),
+                inset 0 2px 4px rgba(255, 255, 255, 0.88);
+        }
+        /* 3D 클레이 패널 컨테이너 */
+        .clay-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 14px 30px -14px rgba(186, 128, 142, 0.22),
+                0 4px 0 0 rgba(246, 215, 224, 0.85),
+                inset 0 2px 3px rgba(255, 255, 255, 0.95);
+        }
+        .clay-action-btn {
+            box-shadow:
+                0 4px 0 rgba(154, 92, 112, 0.22),
+                0 8px 16px -6px rgba(154, 92, 112, 0.22),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .clay-action-btn:hover {
+            transform: translateY(-1.5px);
+        }
+        .clay-action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1.5px 0 rgba(154, 92, 112, 0.24);
+        }
+        /* 3D 성찰 토큰 버튼 */
+        .reflect-btn {
+            box-shadow:
+                0 5px 0 rgba(164, 114, 128, 0.15),
+                0 8px 16px -6px rgba(164, 114, 128, 0.16),
+                inset 0 2px 2px rgba(255, 255, 255, 0.9);
+        }
+        .reflect-btn:hover {
+            transform: translateY(-2.5px);
+        }
+        .reflect-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(164, 114, 128, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+        /* 모달 스크롤바 스타일링 */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FFF3F6;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #F4BFD0;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #EA9AB4;
+        }
+        .step-checked {
+            background-color: #FFF4F7 !important;
+            border-color: #F7B5C8 !important;
+        }
+        /* 3D 무지개 솜사탕 타이틀 텍스트 */
+        .cotton-title-shadow {
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.95), 0 4px 10px rgba(196, 130, 152, 0.22);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-pink-200 selection:text-cocoa-900">
+
+    <!-- 공용 솜사탕 3D 도형 SVG 그라데이션 & 필터 정의 -->
+    <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+        <defs id="cottonCandyDefs">
+            <!-- 솜사탕 배경 그라데이션 6종 -->
+            <linearGradient id="bg-cotton" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE3EB"/>
+                <stop offset="52%" stop-color="#FFF2E7"/>
+                <stop offset="100%" stop-color="#FFF8DF"/>
+            </linearGradient>
+            <linearGradient id="bg-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E4F4FF"/>
+                <stop offset="55%" stop-color="#F5F3FF"/>
+                <stop offset="100%" stop-color="#FFF3EC"/>
+            </linearGradient>
+            <linearGradient id="bg-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E2FAF1"/>
+                <stop offset="55%" stop-color="#F6FCE8"/>
+                <stop offset="100%" stop-color="#FFF4E6"/>
+            </linearGradient>
+            <linearGradient id="bg-peach" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE8DE"/>
+                <stop offset="55%" stop-color="#FFF3E0"/>
+                <stop offset="100%" stop-color="#FDE8F2"/>
+            </linearGradient>
+            <linearGradient id="bg-lavender" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2E8FF"/>
+                <stop offset="55%" stop-color="#FCEAF4"/>
+                <stop offset="100%" stop-color="#FFF6E6"/>
+            </linearGradient>
+            <linearGradient id="bg-night" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4A4578"/>
+                <stop offset="55%" stop-color="#6A5C99"/>
+                <stop offset="100%" stop-color="#9A7FB5"/>
+            </linearGradient>
+
+            <!-- 3D 파스텔 도형 그라데이션 -->
+            <radialGradient id="shapePink" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFC2D4"/>
+                <stop offset="60%" stop-color="#FF86A8"/>
+                <stop offset="100%" stop-color="#E05F86"/>
+            </radialGradient>
+            <radialGradient id="shapeSky" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#BCE8FF"/>
+                <stop offset="60%" stop-color="#76C4F7"/>
+                <stop offset="100%" stop-color="#4B9ED8"/>
+            </radialGradient>
+            <radialGradient id="shapeYellow" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFF2B0"/>
+                <stop offset="60%" stop-color="#FFD464"/>
+                <stop offset="100%" stop-color="#E8AC35"/>
+            </radialGradient>
+            <radialGradient id="shapeMint" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#B8F6DE"/>
+                <stop offset="60%" stop-color="#6DD4AE"/>
+                <stop offset="100%" stop-color="#45AD88"/>
+            </radialGradient>
+            <radialGradient id="shapeCoral" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFC6B2"/>
+                <stop offset="60%" stop-color="#FA8B6F"/>
+                <stop offset="100%" stop-color="#DA6147"/>
+            </radialGradient>
+            <radialGradient id="shapeLilac" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#E4D6FF"/>
+                <stop offset="60%" stop-color="#B696F8"/>
+                <stop offset="100%" stop-color="#8B68D8"/>
+            </radialGradient>
+            <radialGradient id="shapeCream" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="65%" stop-color="#FFF7F2"/>
+                <stop offset="100%" stop-color="#F0D8DF"/>
+            </radialGradient>
+            <linearGradient id="woodStage" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F7DFC0"/>
+                <stop offset="60%" stop-color="#E5BE90"/>
+                <stop offset="100%" stop-color="#C89B6C"/>
+            </linearGradient>
+            <linearGradient id="spectrumBar" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6DD4AE"/>
+                <stop offset="50%" stop-color="#FFD464"/>
+                <stop offset="100%" stop-color="#FF86A8"/>
+            </linearGradient>
+            <linearGradient id="beamGlow" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3A8" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#FFF3A8" stop-opacity="0.04"/>
+            </linearGradient>
+            <radialGradient id="clayCloud" cx="40%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="72%" stop-color="#FFF5F7"/>
+                <stop offset="100%" stop-color="#F4DCE2"/>
+            </radialGradient>
+            <radialGradient id="clayBubble" cx="32%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="35%" stop-color="#DDF4FF" stop-opacity="0.52"/>
+                <stop offset="70%" stop-color="#FFD9EC" stop-opacity="0.46"/>
+                <stop offset="100%" stop-color="#C9B8FF" stop-opacity="0.72"/>
+            </radialGradient>
+            <radialGradient id="clayStar" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFF7B8"/>
+                <stop offset="62%" stop-color="#FFD859"/>
+                <stop offset="100%" stop-color="#F2B233"/>
+            </radialGradient>
+            <radialGradient id="clayHeart" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFB3C6"/>
+                <stop offset="60%" stop-color="#FF7495"/>
+                <stop offset="100%" stop-color="#E04D70"/>
+            </radialGradient>
+            <radialGradient id="clayTree" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#B5EA8F"/>
+                <stop offset="60%" stop-color="#79C767"/>
+                <stop offset="100%" stop-color="#539D46"/>
+            </radialGradient>
+            <radialGradient id="clayIce" cx="35%" cy="25%" r="75%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="52%" stop-color="#B9E9FF" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#6AC3F2" stop-opacity="0.94"/>
+            </radialGradient>
+            <radialGradient id="clayTerra" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#E2C4A8"/>
+                <stop offset="60%" stop-color="#BD9776"/>
+                <stop offset="100%" stop-color="#967254"/>
+            </radialGradient>
+
+            <!-- 부드러운 3D 드롭 섀도우 필터 -->
+            <filter id="clayShadow" x="-20%" y="-20%" width="145%" height="145%">
+                <feDropShadow dx="0" dy="3.5" stdDeviation="2.8" flood-color="#8A5A64" flood-opacity="0.18"/>
+            </filter>
+            <filter id="pillShadow" x="-15%" y="-20%" width="130%" height="160%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#9A6874" flood-opacity="0.22"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- 상단 헤더 영역 -->
+    <header class="bg-white/85 backdrop-blur-md border-b border-pink-100 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- 브랜드 타이틀 -->
+                <button onclick="goHomeView()" class="flex items-center gap-3 text-left cursor-pointer group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF8FAB] via-[#FFB385] to-[#7CC8F8] text-white flex items-center justify-center clay-action-btn group-hover:scale-105 transition-transform shrink-0">
+                        <i data-lucide="drama" class="w-6 h-6 drop-shadow-xs"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold text-[#D9688A] tracking-wide">초등 교실 수업놀이터</span>
+                            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0F5] text-[#C85378] border border-pink-200/70">
+                                솜사탕 도형 에디션
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-cocoa-800 tracking-tight leading-tight">흥부쌤의 교육연극</h1>
+                    </div>
+                </button>
+
+                <!-- 우측 액션 버튼 그룹 -->
+                <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+                    <button onclick="openTreasureModal()" class="clay-action-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFF7DF] hover:bg-[#FFEFBF] text-[#8A5A12] border border-amber-200 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                        <span>🏆</span>
+                        <span class="hidden sm:inline">연극 보물상자</span>
+                        <span id="headerLevelBadge" class="px-2 py-0.5 rounded-full bg-[#FF9E5E] text-white text-[11px] font-extrabold shadow-2xs">Lv.1</span>
+                    </button>
+                    <button onclick="openAddModal()" class="clay-action-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-[#FF84A6] to-[#FF9B82] hover:from-[#F47298] hover:to-[#F68B70] text-white font-bold px-4 py-2 rounded-full transition-colors text-xs sm:text-sm cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>새 기법 추가</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main id="mainListView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        
+        <!-- 1. 영역별로 찾아보기 (솜사탕 파스텔 필터 패널) -->
+        <section class="clay-panel rounded-3xl p-5 sm:p-6 border border-pink-100/90 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-cocoa-800 tracking-tight">영역별로 찾아보기</h2>
+                    <p class="text-xs sm:text-sm text-cocoa-400 mt-1">수업 목표와 학년에 맞는 교육연극 놀이 기법을 한눈에 골라 보세요.</p>
+                </div>
+
+                <!-- 키워드 검색창 -->
+                <div class="w-full md:w-96 relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#E07A9A]">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="기법명, 교과(국어·사회), 태그(#공감) 검색..." 
+                        class="w-full pl-10 pr-10 py-2.5 bg-[#FFF7F9] border border-pink-200/80 rounded-full text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition-all placeholder:text-cocoa-400/70">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-cocoa-400 hover:text-cocoa-800 cursor-pointer">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 카테고리 솜사탕 필 버튼 -->
+            <div id="categoryFilters" class="flex flex-wrap items-center gap-2">
+                <button data-category="전체" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FF84A6] text-white border border-[#F57298] transition-all cursor-pointer">
+                    ✨ 전체 보기
+                </button>
+                <button data-category="몸풀기/관계형성" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFF3DD] text-[#9A5B13] hover:bg-[#FFE8BF] border border-[#FADAA0] transition-all cursor-pointer">
+                    🤝 몸풀기 · 관계형성
+                </button>
+                <button data-category="공간/신체표현" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#E5F4FF] text-[#1D5E91] hover:bg-[#D2ECFF] border border-[#B9DFFA] transition-all cursor-pointer">
+                    🕺 공간 · 신체표현
+                </button>
+                <button data-category="역할/상상탐구" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#F3EAFF] text-[#60399E] hover:bg-[#E8D8FF] border border-[#D8C1FA] transition-all cursor-pointer">
+                    🎭 역할 · 상상탐구
+                </button>
+                <button data-category="성찰/갈등해결" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#E4F9EF] text-[#1F6B4E] hover:bg-[#CFF4E3] border border-[#B4E8D0] transition-all cursor-pointer">
+                    💡 성찰 · 갈등해결
+                </button>
+                <button id="videoOnlyBtn" onclick="toggleVideoFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFEBF1] text-[#C8436B] hover:bg-[#FFD9E5] border border-[#F9C2D3] transition-all cursor-pointer">
+                    <i data-lucide="play-circle" class="w-4 h-4 text-[#E6557E]"></i> 시범 영상
+                </button>
+                <button id="blogOnlyBtn" onclick="toggleBlogFilter()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFF5DF] text-[#9E6012] hover:bg-[#FFEAC0] border border-[#F7D794] transition-all cursor-pointer">
+                    <i data-lucide="book-open" class="w-4 h-4 text-[#D9881E]"></i> 수업 기록
+                </button>
+            </div>
+
+            <!-- 추천 학년 & 상세 역량 필터 토글 영역 -->
+            <div class="pt-4 border-t border-pink-100/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- 추천 학년 -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-cocoa-600 flex items-center gap-1">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#E07A9A]"></i> 학년:
+                        </span>
+                        <div id="gradeFilters" class="flex flex-wrap gap-1.5">
+                            <button data-grade="전체" class="grade-btn active px-3 py-1.5 rounded-full text-xs font-bold bg-cocoa-800 text-white transition-colors cursor-pointer">전체 학년</button>
+                            <button data-grade="저학년" class="grade-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7F9] text-cocoa-600 hover:bg-[#FFEBF1] border border-pink-200/70 transition-colors cursor-pointer">저학년 (1~2)</button>
+                            <button data-grade="중학년" class="grade-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7F9] text-cocoa-600 hover:bg-[#FFEBF1] border border-pink-200/70 transition-colors cursor-pointer">중학년 (3~4)</button>
+                            <button data-grade="고학년" class="grade-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FFF7F9] text-cocoa-600 hover:bg-[#FFEBF1] border border-pink-200/70 transition-colors cursor-pointer">고학년 (5~6)</button>
+                        </div>
+                    </div>
+
+                    <!-- SEL / IB 필터 접기/펼치기 버튼 -->
+                    <button id="toggleAdvancedFilterBtn" onclick="toggleAdvancedFilters()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF5F8] hover:bg-[#FFE7EF] text-[#C85378] border border-pink-200 text-xs font-bold transition-colors cursor-pointer">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                        <span>SEL · IB 학습자상 필터</span>
+                        <i id="advancedFilterChevron" data-lucide="chevron-up" class="w-3.5 h-3.5 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- 사회정서역량(SEL) & IB 학습자상(10) 필터 패널 -->
+                <div id="advancedFiltersBox" class="space-y-3 pt-2">
+                    <!-- 사회정서역량(SEL) 5대 역량 필터 바 -->
+                    <div class="flex items-start sm:items-center flex-wrap gap-2">
+                        <span class="text-xs font-bold text-cocoa-600 mr-1 flex items-center gap-1 shrink-0 mt-1 sm:mt-0">
+                            <i data-lucide="heart-handshake" class="w-4 h-4 text-[#F0658E]"></i> 사회정서역량(SEL):
+                        </span>
+                        <div id="selFilters" class="flex flex-wrap gap-1.5">
+                            <button data-sel="전체" class="sel-btn active px-3 py-1 rounded-full text-xs font-bold bg-[#F0658E] text-white transition-colors cursor-pointer">전체 역량</button>
+                            <button data-sel="자기인식" class="sel-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#FFEBF1] text-[#C2416A] hover:bg-[#FFD8E4] border border-pink-200/80 transition-colors cursor-pointer">🌱 자기인식</button>
+                            <button data-sel="자기관리" class="sel-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF4DC] text-[#9A5B13] hover:bg-[#FFE7B8] border border-amber-200/80 transition-colors cursor-pointer">🧘 자기관리</button>
+                            <button data-sel="사회적 인식" class="sel-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#E5F4FF] text-[#1D5E91] hover:bg-[#CFEAFF] border border-sky-200/80 transition-colors cursor-pointer">👀 사회적 인식</button>
+                            <button data-sel="관계기술" class="sel-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#E4F9EF] text-[#1F6B4E] hover:bg-[#CBF4E0] border border-emerald-200/80 transition-colors cursor-pointer">🤝 관계기술</button>
+                            <button data-sel="책임 있는 의사결정" class="sel-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#F3EAFF] text-[#60399E] hover:bg-[#E5D4FF] border border-purple-200/80 transition-colors cursor-pointer">⚖️ 책임 있는 의사결정</button>
+                        </div>
+                    </div>
+
+                    <!-- IB 학습자상 10가지 필터 바 -->
+                    <div class="flex items-start sm:items-center flex-wrap gap-2">
+                        <span class="text-xs font-bold text-cocoa-600 mr-1 flex items-center gap-1 shrink-0 mt-1 sm:mt-0">
+                            <i data-lucide="globe-2" class="w-4 h-4 text-[#8B6AD9]"></i> IB 학습자상(10):
+                        </span>
+                        <div id="ibFilters" class="flex flex-wrap gap-1.5">
+                            <button data-ib="전체" class="ib-btn active px-3 py-1 rounded-full text-xs font-bold bg-[#9B7CF0] text-white transition-colors cursor-pointer">전체 학습자상</button>
+                            <button data-ib="탐구하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/80 transition-colors cursor-pointer">🔍 탐구하는 사람</button>
+                            <button data-ib="지식이 풍부한 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/80 transition-colors cursor-pointer">📚 지식이 풍부한 사람</button>
+                            <button data-ib="사고하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200/80 transition-colors cursor-pointer">🧠 사고하는 사람</button>
+                            <button data-ib="소통하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-800 hover:bg-cyan-100 border border-cyan-200/80 transition-colors cursor-pointer">💬 소통하는 사람</button>
+                            <button data-ib="원칙을 지키는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300/80 transition-colors cursor-pointer">🛡️ 원칙을 지키는 사람</button>
+                            <button data-ib="열린 마음을 지닌 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200/80 transition-colors cursor-pointer">🌈 열린 마음을 지닌 사람</button>
+                            <button data-ib="배려하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-50 text-pink-700 hover:bg-pink-100 border border-pink-200/80 transition-colors cursor-pointer">💗 배려하는 사람</button>
+                            <button data-ib="도전하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-700 hover:bg-orange-100 border border-orange-200/80 transition-colors cursor-pointer">🚀 도전하는 사람</button>
+                            <button data-ib="균형 잡힌 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-lime-50 text-lime-800 hover:bg-lime-100 border border-lime-200/80 transition-colors cursor-pointer">⚖️ 균형 잡힌 사람</button>
+                            <button data-ib="성찰하는 사람" class="ib-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200/80 transition-colors cursor-pointer">🪞 성찰하는 사람</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 오늘의 추천 기법 히어로 배너 (솜사탕 포스터 감성) -->
+        <section id="featuredBanner" class="hero-cotton rounded-3xl p-6 sm:p-8 text-cocoa-800 overflow-hidden relative border-2 border-white/80">
+            <div aria-hidden="true" class="pointer-events-none absolute -top-10 -right-8 w-44 h-44 rounded-full bg-white/45 blur-2xl"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute -bottom-14 left-1/4 w-52 h-52 rounded-full bg-pink-200/35 blur-2xl"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-3.5">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 text-xs font-extrabold text-[#D95B82] border border-pink-200/80 shadow-xs">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#F59E0B]"></i>
+                        <span>오늘의 추천 교육연극 놀이 기법</span>
+                    </div>
+                    <h2 id="featuredTitle" class="font-display text-2xl sm:text-4xl text-cocoa-800 tracking-tight leading-snug cotton-title-shadow">정지장면 (스틸 이미지)</h2>
+                    <p id="featuredDesc" class="text-sm sm:text-base text-cocoa-600 leading-relaxed max-w-2xl font-medium">
+                        이야기의 결정적 순간이나 특정 주제를 말이나 움직임 없이 몸짓과 표정만으로 사진처럼 멈춰 표현하는 기법입니다.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <button id="featuredOpenBtn" onclick="openFeaturedTechnique()" class="clay-action-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF84A6] to-[#FF9B82] hover:from-[#F47298] hover:to-[#F68B70] text-white font-extrabold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                            <span>활동 바로 열기</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="pickRandomFeatured()" class="clay-action-btn px-5 py-2.5 rounded-full bg-white/90 hover:bg-white text-cocoa-800 border border-pink-200/90 font-bold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-[#E07A9A]"></i>
+                            <span>다른 기법 추천받기</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div onclick="openFeaturedTechnique()" class="w-full max-w-[340px] aspect-[16/9] rounded-2xl overflow-hidden bg-white shadow-xl border-4 border-white cursor-pointer hover:scale-[1.03] hover:-translate-y-1 transition-all duration-300">
+                        <div id="featuredSvg" class="w-full h-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 활동 모음 섹션 헤더 -->
+        <div class="flex items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2.5">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-cocoa-800 tracking-tight">한눈에 알아보는 활동 모음</h2>
+                <span class="px-3 py-1 rounded-full bg-white/90 text-[#C85378] border border-pink-200 text-xs font-extrabold shadow-2xs">
+                    총 <strong id="resultCount">0</strong>개 활동
+                </span>
+            </div>
+            <button id="resetFilterLink" onclick="resetFilters()" class="hidden text-xs font-bold text-[#C85378] hover:text-cocoa-900 underline underline-offset-4 cursor-pointer">
+                필터 초기화
+            </button>
+        </div>
+
+        <!-- 4. 기법 카드 그리드 뷰 -->
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- 자바스크립트로 카드가 동적 렌더링 됩니다 -->
+        </section>
+
+        <!-- 검색 결과 없음 안내 -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white/90 rounded-3xl border-2 border-dashed border-pink-200">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FFF0F5] text-[#E07A9A] mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cocoa-800">조건에 맞는 교육연극 기법이 없습니다</h3>
+            <p class="text-sm text-cocoa-400 mt-1 mb-4">다른 검색어나 필터를 선택하시거나, 새로운 기법을 직접 추가해 보세요!</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-[#FF84A6] text-white text-xs font-bold rounded-full hover:bg-[#F47298] transition-colors cursor-pointer">
+                필터 전체 초기화
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 1. 기법 상세 페이지 뷰 (Detail Page View)  -->
+    <!-- ========================================== -->
+    <section id="detailPageView" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="clay-panel bg-white rounded-3xl border border-pink-100 overflow-hidden">
+            <!-- 상세 페이지 상단 일러스트 배너 + 닫기 버튼 -->
+            <div class="relative w-full h-[200px] sm:h-[250px] bg-[#FFF2F5] border-b border-pink-100 overflow-hidden">
+                <div id="detailHeroSvg" class="w-full h-full"></div>
+                <button onclick="closeDetailModal()" aria-label="목록으로 돌아가기" class="absolute top-4 right-4 p-2.5 rounded-full bg-white/95 text-cocoa-600 hover:text-cocoa-900 hover:bg-white border border-pink-200 transition-colors cursor-pointer shadow-sm">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 flex flex-wrap items-center gap-2">
+                    <span id="modalCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold shadow-2xs backdrop-blur-xs">카테고리</span>
+                    <span id="modalGradeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-cocoa-800 border border-pink-200/80 shadow-2xs">추천 학년</span>
+                    <span id="modalCustomBadge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-[#6AD5B0] text-white shadow-2xs">내가 추가한 기법</span>
+                </div>
+            </div>
+
+            <!-- 상세 페이지 제목 및 역량 배지 헤더 -->
+            <div id="detailModalHeader" class="px-6 sm:px-8 py-5 border-b border-pink-100/80 bg-white">
+                <h2 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-cocoa-800 tracking-tight">기법 제목</h2>
+                <p id="modalEngTitle" class="text-sm sm:text-base font-medium text-cocoa-400 mt-0.5">English Title</p>
+                <div id="modalSelBadges" class="flex flex-wrap items-center gap-1.5 mt-3"></div>
+                <div id="modalIbBadges" class="flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+            </div>
+
+            <!-- 상세 페이지 본문 -->
+            <div class="p-6 sm:p-8 space-y-6 text-cocoa-600">
+                
+                <!-- 기법 소개 및 교육적 효과 -->
+                <div class="bg-[#FFF6F8] border border-pink-200/70 rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-sm sm:text-base font-bold text-[#C85378] flex items-center gap-1.5 mb-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#FF84A6]"></i> 기법 소개 및 교육적 효과
+                    </h3>
+                    <p id="modalDescription" class="text-sm sm:text-base leading-relaxed text-cocoa-800"></p>
+                </div>
+
+                <!-- 준비물 및 소요 시간 요약 바 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-[#FFFBF2] border border-amber-200/70">
+                        <div class="p-2.5 rounded-xl bg-white text-[#E89B2D] shadow-2xs border border-amber-100">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-cocoa-400">권장 소요 시간</div>
+                            <div id="modalDuration" class="text-sm sm:text-base font-bold text-cocoa-800">15~20분</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-[#F3FAFF] border border-sky-200/70">
+                        <div class="p-2.5 rounded-xl bg-white text-[#4DA3E0] shadow-2xs border border-sky-100">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-cocoa-400">필요 준비물</div>
+                            <div id="modalMaterials" class="text-sm sm:text-base font-bold text-cocoa-800">없음 (교실 공간)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 단계별 수업 진행 체크리스트 -->
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3.5">
+                        <h3 class="text-base sm:text-lg font-extrabold text-cocoa-800 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-[#FF84A6] text-white text-xs flex items-center justify-center">
+                                <i data-lucide="check-square" class="w-4 h-4"></i>
+                            </span>
+                            단계별 수업 진행 체크리스트
+                        </h3>
+                        <span class="text-xs font-semibold text-[#D9688A]">클릭해서 진행 단계를 체크하세요</span>
+                    </div>
+                    <ol id="modalSteps" class="space-y-2.5"></ol>
+                </div>
+
+                <!-- 선생님을 위한 지도 팁 (Tip) & 유의점 -->
+                <div class="bg-[#EEF7FF] border border-[#C6E3FA] rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-sm sm:text-base font-bold text-[#1D5B8A] flex items-center gap-1.5 mb-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-[#3A8BC8]"></i> 선생님을 위한 지도 팁 (Tip) & 유의점
+                    </h3>
+                    <p id="modalTips" class="text-sm sm:text-base leading-relaxed text-[#244A68] whitespace-pre-line"></p>
+                </div>
+
+                <!-- 초등 교과 수업 적용 예시 -->
+                <div class="bg-[#ECFBF3] border border-[#BEEBD4] rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-sm sm:text-base font-bold text-[#1F6B4E] flex items-center gap-1.5 mb-2.5">
+                        <i data-lucide="book-open-check" class="w-4 h-4 text-[#2F9A70]"></i> 초등 교과 수업 적용 예시
+                    </h3>
+                    <ul id="modalExamples" class="space-y-2 text-sm sm:text-base text-[#235441]"></ul>
+                </div>
+
+                <!-- 흥부쌤의 유튜브 시범 영상 섹션 -->
+                <div id="modalYoutubeSection" class="hidden bg-rose-50/80 border border-rose-200/90 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-rose-950 flex items-center gap-1.5">
+                                <i data-lucide="youtube" class="w-5 h-5 text-rose-500"></i> 흥부쌤의 교육연극 시범 영상
+                            </h3>
+                            <p id="modalYoutubeTitle" class="text-xs sm:text-sm text-rose-800/80 mt-0.5 font-medium"></p>
+                        </div>
+                        <a id="modalYoutubeExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-2xs transition-colors">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> YouTube에서 바로 보기
+                        </a>
+                    </div>
+                    <a id="modalYoutubeThumbLink" href="#" target="_blank" rel="noopener noreferrer" class="group relative block w-full aspect-video rounded-2xl overflow-hidden bg-cocoa-900 border border-rose-200/80 shadow-sm">
+                        <img id="modalYoutubeThumbImg" src="" alt="흥부쌤의 교육연극 시범 영상 썸네일" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='https://placehold.co/640x360/FF8FAB/FFFFFF?text=YouTube+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col items-center justify-center p-4 transition-opacity">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-500 group-hover:bg-rose-400 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-8 h-8 sm:w-9 sm:h-9 fill-current ml-1"></i>
+                            </div>
+                            <span class="mt-3 px-4 py-1.5 rounded-full bg-black/70 text-white text-xs sm:text-sm font-bold tracking-tight backdrop-blur-xs border border-white/15">
+                                클릭하면 YouTube 사이트로 이동하여 시청합니다
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 흥부쌤의 교육LAB 블로그 수업 기록 섹션 -->
+                <div id="modalBlogSection" class="hidden bg-amber-50/80 border border-amber-200/90 rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-1.5">
+                                <i data-lucide="book-open" class="w-5 h-5 text-amber-600"></i> 흥부쌤의 교육LAB 블로그 수업 기록
+                            </h3>
+                            <p id="modalBlogTitle" class="text-xs sm:text-sm text-amber-900/80 mt-0.5 font-medium"></p>
+                        </div>
+                        <a id="modalBlogExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-2xs transition-colors">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> 블로그 글 바로 보기
+                        </a>
+                    </div>
+                    <a id="modalBlogThumbLink" href="#" target="_blank" rel="noopener noreferrer" class="group relative block w-full h-[180px] rounded-2xl overflow-hidden bg-[#FFF6EC] border border-amber-200/80 shadow-xs">
+                        <div id="modalBlogThumbSvg" class="w-full h-full group-hover:scale-105 transition-transform duration-300"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-cocoa-900/65 via-cocoa-900/15 to-transparent flex flex-col items-center justify-center p-4">
+                            <span class="px-4 py-1.5 rounded-full bg-cocoa-900/80 text-white text-xs sm:text-sm font-bold tracking-tight backdrop-blur-xs border border-white/15">
+                                클릭하면 흥부쌤의 교육LAB 티스토리 글로 이동합니다
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 연결된 사회정서역량(SEL) & IB 학습자상 핵심 포인트 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="bg-[#FFF4F7] border border-pink-200/80 rounded-2xl p-4 sm:p-5">
+                        <h3 class="text-sm font-bold text-[#B83B64] flex items-center gap-1.5 mb-2">
+                            <i data-lucide="heart-handshake" class="w-4 h-4 text-[#F0658E]"></i> 사회정서역량(SEL) 연결 포인트
+                        </h3>
+                        <p id="modalSelReason" class="text-sm leading-relaxed text-cocoa-800"></p>
+                    </div>
+                    <div class="bg-[#F5F0FF] border border-purple-200/80 rounded-2xl p-4 sm:p-5">
+                        <h3 class="text-sm font-bold text-[#60399E] flex items-center gap-1.5 mb-2">
+                            <i data-lucide="globe-2" class="w-4 h-4 text-[#8B6AD9]"></i> IB 학습자상 연결 포인트
+                        </h3>
+                        <p id="modalIbReason" class="text-sm leading-relaxed text-cocoa-800"></p>
+                    </div>
+                </div>
+
+                <!-- 활동 성찰 카드: 오늘 활동은 어땠나요? -->
+                <div class="bg-[#FFF9FA] border border-pink-200/80 rounded-3xl p-5 sm:p-6 text-center space-y-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFE7EF] text-[#C85378] text-[11px] font-bold">활동 마무리 성찰</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-cocoa-800 mt-1.5">오늘 활동은 어땠나요?</h3>
+                        <p class="text-xs text-cocoa-400 mt-0.5">아이들과 활동을 마친 뒤 느낌을 선택하면 ‘나의 연극 보물상자’에 기록됩니다!</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="recordReflection('joy')" data-reflect="joy" class="reflect-btn flex flex-col items-center gap-1.5 px-5 py-3 rounded-2xl bg-[#ECFBF0] hover:bg-[#DBF5E2] border-2 border-[#B3E5C2] text-[#226639] transition-all cursor-pointer min-w-[104px]">
+                            <span class="text-2xl">😊</span>
+                            <span class="text-xs font-extrabold">즐거웠어요</span>
+                        </button>
+                        <button onclick="recordReflection('challenge')" data-reflect="challenge" class="reflect-btn flex flex-col items-center gap-1.5 px-5 py-3 rounded-2xl bg-[#FFF4E4] hover:bg-[#FFE6C4] border-2 border-[#F8CCA0] text-[#9A4E12] transition-all cursor-pointer min-w-[104px]">
+                            <span class="text-2xl">🤔</span>
+                            <span class="text-xs font-extrabold">도전적이었어요</span>
+                        </button>
+                        <button onclick="recordReflection('together')" data-reflect="together" class="reflect-btn flex flex-col items-center gap-1.5 px-5 py-3 rounded-2xl bg-[#EAF5FF] hover:bg-[#D4ECFF] border-2 border-[#B3DAFA] text-[#1D5482] transition-all cursor-pointer min-w-[104px]">
+                            <span class="text-2xl">🤝</span>
+                            <span class="text-xs font-extrabold">함께해서 좋아요</span>
+                        </button>
+                    </div>
+                    <div id="reflectionFeedbackBanner" class="hidden rounded-2xl bg-[#FFF7DF] border border-amber-200 px-4 py-3 text-xs sm:text-sm font-bold text-[#8A5A12]"></div>
+                </div>
+
+                <!-- 태그 목록 -->
+                <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+            </div>
+
+            <!-- 상세 페이지 하단 네비게이션 및 닫기 버튼 -->
+            <div class="px-6 sm:px-8 py-4 bg-[#FFF7F9] border-t border-pink-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="prevTechBtn" onclick="navigateTechnique(-1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pink-200 bg-white text-cocoa-800 hover:bg-[#FFF0F5] text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i> 이전 활동
+                    </button>
+                    <button id="nextTechBtn" onclick="navigateTechnique(1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-pink-200 bg-white text-cocoa-800 hover:bg-[#FFF0F5] text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                        다음 활동 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button id="deleteCustomBtn" onclick="deleteCurrentCustomTechnique()" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-full hover:bg-rose-50 transition-colors cursor-pointer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> 삭제
+                    </button>
+                </div>
+                <div class="ml-auto">
+                    <button onclick="closeDetailModal()" class="clay-action-btn px-6 py-2.5 bg-gradient-to-r from-[#FF84A6] to-[#FF9B82] hover:from-[#F47298] hover:to-[#F68B70] text-white text-sm font-bold rounded-full transition-colors cursor-pointer">
+                        목록으로
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-white/80 backdrop-blur-xs border-t border-pink-100 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cocoa-400">
+            <p>🎭 <strong class="text-cocoa-800">흥부쌤의 교육연극</strong> · 초등 교실 수업 및 교육연극 연구를 위한 솜사탕 라이브러리</p>
+            <p>추가한 기법과 활동 성찰 기록은 현재 브라우저에 자동 저장됩니다.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 2. 나의 연극 보물상자 모달 (Treasure Box)  -->
+    <!-- ========================================== -->
+    <div id="treasureModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-cocoa-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🏆</span>
+                    <h2 class="text-lg font-extrabold text-cocoa-800">나의 연극 보물상자</h2>
+                </div>
+                <button onclick="closeTreasureModal()" class="p-2 rounded-full text-cocoa-400 hover:text-cocoa-800 hover:bg-[#FFF0F5] cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#FFF6F8] rounded-2xl p-5 border border-pink-200/80 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-[#D9688A]">우리 반 교육연극 탐험 레벨</div>
+                        <div id="treasureLevelText" class="text-2xl font-extrabold text-cocoa-800 mt-0.5">레벨 1 · 새싹 배우</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-semibold text-cocoa-400">완료한 활동</div>
+                        <div class="text-xl font-extrabold text-[#C85378]"><span id="treasureCount">0</span>개</div>
+                    </div>
+                </div>
+                <!-- 경험치 바 -->
+                <div>
+                    <div class="w-full h-3 rounded-full bg-white border border-pink-200 overflow-hidden">
+                        <div id="treasureProgressBar" class="h-full bg-gradient-to-r from-[#FF8FAB] via-[#FFB385] to-[#7CC8F8] rounded-full transition-all duration-500" style="width: 10%"></div>
+                    </div>
+                    <p id="treasureNextMsg" class="text-xs text-cocoa-400 mt-1.5 font-medium">활동 상세 페이지에서 ‘오늘 활동은 어땠나요?’를 기록하면 배지가 열립니다!</p>
+                </div>
+            </div>
+
+            <!-- 획득 배지 목록 -->
+            <div>
+                <h3 class="text-xs font-bold text-cocoa-400 mb-2.5">획득한 교육연극 배지</h3>
+                <div id="treasureBadgesGrid" class="grid grid-cols-3 gap-2.5 text-center"></div>
+            </div>
+
+            <button onclick="closeTreasureModal()" class="clay-action-btn w-full py-2.5 rounded-full bg-gradient-to-r from-[#FF84A6] to-[#FF9B82] text-white text-sm font-bold transition-colors cursor-pointer">
+                계속 탐험하기
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. 새 기법 추가하기 모달 (Add Form Modal)  -->
+    <!-- ========================================== -->
+    <div id="addModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-cocoa-900/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-pink-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-pink-100 flex items-center justify-between bg-[#FFF5F8]">
+                <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl bg-gradient-to-br from-[#FF84A6] to-[#FF9B82] text-white">
+                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-cocoa-800">새 교육연극 기법 추가</h2>
+                        <p class="text-xs text-cocoa-400">선생님만의 수업 노하우나 변형 기법을 라이브러리에 등록하세요.</p>
+                    </div>
+                </div>
+                <button onclick="closeAddModal()" class="p-2 rounded-full text-cocoa-400 hover:text-cocoa-800 hover:bg-white transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="addTechniqueForm" onsubmit="handleAddTechnique(event)" class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">기법 이름 (한글) <span class="text-rose-500">*</span></label>
+                        <input type="text" id="inputTitle" required placeholder="예: 감정 온도계" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">영문 명칭 (선택)</label>
+                        <input type="text" id="inputEngTitle" placeholder="예: Emotion Thermometer" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">활동 목적 (한 줄 요약) <span class="text-rose-500">*</span></label>
+                    <input type="text" id="inputPurpose" required placeholder="예: 내 생각과 감정의 크기를 공간으로 표현하기" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">카테고리 <span class="text-rose-500">*</span></label>
+                        <select id="inputCategory" required class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-pink-300">
+                            <option value="몸풀기/관계형성">🤝 몸풀기/관계형성</option>
+                            <option value="공간/신체표현">🕺 공간/신체표현</option>
+                            <option value="역할/상상탐구">🎭 역할/상상탐구</option>
+                            <option value="성찰/갈등해결">💡 성찰/갈등해결</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">추천 학년군 <span class="text-rose-500">*</span></label>
+                        <select id="inputGrade" required class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-pink-300">
+                            <option value="전학년">전학년 (1~6학년)</option>
+                            <option value="저학년">저학년 (1~2학년)</option>
+                            <option value="중학년">중학년 (3~4학년)</option>
+                            <option value="고학년">고학년 (5~6학년)</option>
+                            <option value="중·고학년">중·고학년 (3~6학년)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 사회정서역량(SEL) 다중 선택 체크박스 -->
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1.5">연결된 사회정서역량 (복수 선택 가능)</label>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-pink-200 bg-[#FFF7F9] hover:bg-[#FFEBF1] cursor-pointer text-xs font-semibold text-cocoa-800">
+                            <input type="checkbox" name="inputSel" value="자기인식" class="accent-pink-500 rounded"> 🌱 자기인식
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-200 bg-[#FFFBF0] hover:bg-[#FFF2D4] cursor-pointer text-xs font-semibold text-cocoa-800">
+                            <input type="checkbox" name="inputSel" value="자기관리" class="accent-amber-500 rounded"> 🧘 자기관리
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-sky-200 bg-[#F2FAFF] hover:bg-[#E0F3FF] cursor-pointer text-xs font-semibold text-cocoa-800">
+                            <input type="checkbox" name="inputSel" value="사회적 인식" class="accent-sky-500 rounded"> 👀 사회적 인식
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-emerald-200 bg-[#F0FDF6] hover:bg-[#DCFAE9] cursor-pointer text-xs font-semibold text-cocoa-800">
+                            <input type="checkbox" name="inputSel" value="관계기술" class="accent-emerald-500 rounded"> 🤝 관계기술
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-purple-200 bg-[#F8F3FF] hover:bg-[#EEE3FF] cursor-pointer text-xs font-semibold text-cocoa-800">
+                            <input type="checkbox" name="inputSel" value="책임 있는 의사결정" class="accent-purple-500 rounded"> ⚖️ 책임 있는 의사결정
+                        </label>
+                    </div>
+                </div>
+
+                <!-- IB 학습자상 10가지 다중 선택 체크박스 -->
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1.5">연결된 IB 학습자상 (복수 선택 가능)</label>
+                    <div class="flex flex-wrap gap-1.5">
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-indigo-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="탐구하는 사람" class="accent-indigo-500 rounded"> 🔍 탐구하는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-sky-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="지식이 풍부한 사람" class="accent-sky-500 rounded"> 📚 지식이 풍부한 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-violet-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="사고하는 사람" class="accent-violet-500 rounded"> 🧠 사고하는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-cyan-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="소통하는 사람" class="accent-cyan-500 rounded"> 💬 소통하는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-slate-100 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="원칙을 지키는 사람" class="accent-slate-500 rounded"> 🛡️ 원칙을 지키는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-teal-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="열린 마음을 지닌 사람" class="accent-teal-500 rounded"> 🌈 열린 마음을 지닌 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-pink-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="배려하는 사람" class="accent-pink-500 rounded"> 💗 배려하는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-orange-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="도전하는 사람" class="accent-orange-500 rounded"> 🚀 도전하는 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-lime-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="균형 잡힌 사람" class="accent-lime-500 rounded"> ⚖️ 균형 잡힌 사람</label>
+                        <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-pink-100 bg-white hover:bg-amber-50 cursor-pointer text-xs font-semibold text-cocoa-800"><input type="checkbox" name="inputIb" value="성찰하는 사람" class="accent-amber-500 rounded"> 🪞 성찰하는 사람</label>
+                    </div>
+                </div>
+
+                <!-- 시각적 3D 도형 썸네일 선택기 -->
+                <div class="bg-[#FFF6F8] p-4 rounded-2xl border border-pink-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block font-bold text-cocoa-800">솜사탕 3D 도형 썸네일 선택 <span class="text-rose-500">*</span></label>
+                        <span id="selectedIllustrationLabel" class="text-xs font-bold text-[#C85378] bg-[#FFE4EC] px-2.5 py-0.5 rounded-full">정지장면</span>
+                    </div>
+                    <input type="hidden" id="inputIllustration" value="tech-1">
+
+                    <!-- 선택된 일러스트 큰 미리보기 배너 -->
+                    <div class="w-full h-[180px] rounded-2xl overflow-hidden border border-pink-200 bg-white shadow-2xs">
+                        <div id="illustrationLivePreview" class="w-full h-full"></div>
+                    </div>
+
+                    <!-- 미니 일러스트 그리드 -->
+                    <div id="illustrationGalleryGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1 max-h-52 overflow-y-auto custom-scrollbar pr-1"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">권장 소요 시간</label>
+                        <input type="text" id="inputDuration" placeholder="예: 10~15분" value="15~20분" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">필요 준비물</label>
+                        <input type="text" id="inputMaterials" placeholder="예: 마스킹 테이프, 이름표" value="없음 (교실 공간)" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">기법 소개 및 교육적 효과 <span class="text-rose-500">*</span></label>
+                    <textarea id="inputDescription" rows="2" required placeholder="이 기법이 어떤 활동인지, 아이들에게 어떤 교육적 효과가 있는지 간단히 적어주세요." class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">단계별 진행 방법 (줄바꿈으로 단계 구분) <span class="text-rose-500">*</span></label>
+                    <textarea id="inputSteps" rows="4" required placeholder="교실 한쪽 끝을 0도, 반대쪽 끝을 100도로 설정합니다.&#10;선생님이 특정 상황이나 질문을 제시합니다." class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">교사를 위한 지도 팁 (Tip)</label>
+                    <textarea id="inputTips" rows="2" placeholder="수업 운영 시 주의할 점이나 학생 참여를 이끌어내는 노하우를 적어주세요." class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">교과 수업 적용 예시 (줄바꿈으로 여러 개 입력 가능)</label>
+                    <textarea id="inputExamples" rows="2" placeholder="[도덕] 갈등 상황에서 내 마음의 화난 정도 표현하기" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">유튜브 시범 영상 링크 (선택)</label>
+                        <input type="url" id="inputYoutubeUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-cocoa-800 mb-1">블로그 수업 기록 링크 (선택)</label>
+                        <input type="url" id="inputBlogUrl" placeholder="https://hbedulab.tistory.com/..." class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-cocoa-800 mb-1">검색 태그 (쉼표로 구분)</label>
+                    <input type="text" id="inputTags" placeholder="예: #감정표현, #모둠협력, #도덕수업" class="w-full px-3.5 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300">
+                </div>
+
+                <div class="pt-3 border-t border-pink-100 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-full bg-pink-50 hover:bg-pink-100 text-cocoa-600 font-bold text-sm transition-colors cursor-pointer">
+                        취소
+                    </button>
+                    <button type="submit" class="clay-action-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FF84A6] to-[#FF9B82] text-white font-bold text-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>기법 저장하기</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 배너 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-cocoa-800 text-white text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#FF9BB8]"></i>
+        <span id="toastMessage">알림 메시지</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. 안전 아이콘 초기화
+        // ==========================================
+        function safeCreateIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn('Lucide icons init skipped:', e);
+            }
+        }
+
+        // ==========================================
+        // 1. 솜사탕 3D 직관적 도형 일러스트 엔진 (인물 없음!)
+        // ==========================================
+        function drawCottonCloud(x, y, s = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                    <circle cx="-13" cy="3" r="9.5" fill="url(#clayCloud)"/>
+                    <circle cx="0" cy="-3" r="12.5" fill="url(#clayCloud)"/>
+                    <circle cx="14" cy="3" r="9.5" fill="url(#clayCloud)"/>
+                    <rect x="-15" y="1" width="30" height="11" rx="5.5" fill="url(#clayCloud)"/>
+                </g>
+            `;
+        }
+
+        function drawCottonBubble(x, y, r = 9) {
+            return `
+                <g transform="translate(${x},${y})">
+                    <circle cx="0" cy="0" r="${r}" fill="url(#clayBubble)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+                    <ellipse cx="${-r * 0.34}" cy="${-r * 0.34}" rx="${r * 0.28}" ry="${r * 0.16}" transform="rotate(-35)" fill="#FFFFFF" opacity="0.9"/>
+                </g>
+            `;
+        }
+
+        function drawCottonStar(x, y, s = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                    <path d="M0 -9 L2.7 -3.2 L9 -2.5 L4.2 1.8 L5.6 8 L0 4.8 L-5.6 8 L-4.2 1.8 L-9 -2.5 L-2.7 -3.2 Z" fill="url(#clayStar)" stroke="#FFF9D6" stroke-width="0.8" stroke-linejoin="round"/>
+                </g>
+            `;
+        }
+
+        function drawCottonHeart(x, y, s = 1) {
+            return `
+                <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                    <path d="M0 7 C-8 2 -11 -4 -6 -8 C-3 -10 0 -7 0 -4 C0 -7 3 -10 6 -8 C11 -4 8 2 0 7 Z" fill="url(#clayHeart)"/>
+                    <ellipse cx="-3.5" cy="-4.5" rx="2.2" ry="1.2" transform="rotate(-25 -3.5 -4.5)" fill="#FFFFFF" opacity="0.55"/>
+                </g>
+            `;
+        }
+
+        function drawSparkle(x, y, s = 1, color = '#FFFFFF') {
+            return `<path d="M${x} ${y - 6 * s} Q${x} ${y} ${x + 6 * s} ${y} Q${x} ${y} ${x} ${y + 6 * s} Q${x} ${y} ${x - 6 * s} ${y} Q${x} ${y} ${x} ${y - 6 * s} Z" fill="${color}" opacity="0.92"/>`;
+        }
+
+        function drawMusicNote(x, y, color = '#FF84A6', s = 0.9) {
+            return `
+                <g transform="translate(${x},${y}) scale(${s})" filter="url(#clayShadow)">
+                    <path d="M2 8 L2 -7 L12 -10 L12 4" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <ellipse cx="-1" cy="8.5" rx="4.2" ry="3.1" fill="${color}"/>
+                    <ellipse cx="9" cy="4.5" rx="4.2" ry="3.1" fill="${color}"/>
+                </g>
+            `;
+        }
+
+        // 반짝이는 3D 클레이 구체 도형 헬퍼
+        function drawClayOrb(x, y, r, gradId) {
+            return `
+                <g transform="translate(${x},${y})" filter="url(#clayShadow)">
+                    <circle cx="0" cy="0" r="${r}" fill="url(#${gradId})"/>
+                    <ellipse cx="${-r * 0.3}" cy="${-r * 0.34}" rx="${r * 0.3}" ry="${r * 0.18}" transform="rotate(-28 ${-r * 0.3} ${-r * 0.34})" fill="#FFFFFF" opacity="0.55"/>
+                </g>
+            `;
+        }
+
+        function drawCottonPill(text, x = 160, y = 161) {
+            const safe = (text || '').slice(0, 11);
+            const w = Math.max(82, safe.length * 10.5 + 26);
+            return `
+                <g transform="translate(${x},${y})" filter="url(#pillShadow)">
+                    <rect x="${-w / 2}" y="-11.5" width="${w}" height="23" rx="11.5" fill="#FFFDF9" stroke="#F8DCE4" stroke-width="1.2"/>
+                    <text x="0" y="4" text-anchor="middle" font-family="'Noto Sans KR', sans-serif" font-size="10.5" font-weight="800" fill="#5A3E36">${safe}</text>
+                </g>
+            `;
+        }
+
+        // 26종 직관적 3D 도형 씬 빌더 (인물 없이 도형만으로 활동 원리를 시각화)
+        function renderCottonScene(scene, pillText, bgKey) {
+            const bgMap = {
+                cream: 'bg-cotton', blush: 'bg-cotton', peach: 'bg-peach',
+                sky: 'bg-sky', mint: 'bg-mint', sage: 'bg-mint',
+                lavender: 'bg-lavender', night: 'bg-night'
+            };
+            const bgId = bgMap[bgKey] || 'bg-cotton';
+            const isNight = bgId === 'bg-night';
+
+            const decor = isNight
+                ? `
+                    ${drawCottonStar(46, 36, 0.85)}
+                    ${drawCottonStar(274, 42, 0.78)}
+                    ${drawSparkle(90, 26, 1.05, '#FFF6B8')}
+                    ${drawSparkle(235, 30, 0.9, '#FFE3F0')}
+                    <path d="M262 24 A14 14 0 1 0 282 40 A11 11 0 1 1 262 24 Z" fill="#FFE680"/>
+                `
+                : `
+                    ${drawCottonCloud(44, 34, 0.86)}
+                    ${drawCottonCloud(278, 40, 0.78)}
+                    ${drawCottonBubble(268, 126, 8.5)}
+                    ${drawCottonBubble(52, 124, 7)}
+                    ${drawCottonStar(78, 28, 0.68)}
+                    ${drawCottonHeart(244, 28, 0.72)}
+                    ${drawSparkle(292, 86, 0.95, '#FFFFFF')}
+                    ${drawSparkle(28, 78, 0.82, '#FFFFFF')}
+                `;
+
+            let body = '';
+            switch (scene) {
+                case 'tableau': // 정지장면: 카메라 프레임 + 스포트라이트 + 높낮이 3D 기하학 조형 + 일시정지 배지
+                    body = `
+                        <polygon points="160,18 92,134 228,134" fill="url(#beamGlow)"/>
+                        <g stroke="#FF8FAB" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85">
+                            <path d="M84 46 L84 34 L98 34"/>
+                            <path d="M236 46 L236 34 L222 34"/>
+                            <path d="M84 126 L84 138 L98 138"/>
+                            <path d="M236 126 L236 138 L222 138"/>
+                        </g>
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="130" rx="68" ry="13" fill="url(#woodStage)"/>
+                            <rect x="106" y="92" width="28" height="36" rx="10" fill="url(#shapeSky)"/>
+                            <polygon points="160,54 184,124 136,124" fill="url(#shapeCoral)" stroke="url(#shapeCoral)" stroke-width="8" stroke-linejoin="round"/>
+                            <rect x="186" y="84" width="28" height="44" rx="14" fill="url(#shapeYellow)"/>
+                            <circle cx="160" cy="40" r="14" fill="#FFFFFF" stroke="#F8DCE4" stroke-width="1.5"/>
+                            <rect x="155" y="34" width="3.5" height="12" rx="1.7" fill="#FF6B8B"/>
+                            <rect x="161.5" y="34" width="3.5" height="12" rx="1.7" fill="#FF6B8B"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'hotseat': // 핫시팅: 중앙 의자 실루엣 + 빛나는 물음표 말풍선들
+                    body = `
+                        <ellipse cx="160" cy="132" rx="76" ry="14" fill="#FFFDF8" opacity="0.72"/>
+                        <circle cx="160" cy="96" r="42" fill="none" stroke="#FFB8CB" stroke-width="2" stroke-dasharray="5 5"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="140" y="64" width="40" height="42" rx="12" fill="url(#shapeCoral)"/>
+                            <rect x="134" y="98" width="52" height="14" rx="7" fill="url(#shapeYellow)"/>
+                            <rect x="142" y="110" width="8" height="20" rx="4" fill="#D5A679"/>
+                            <rect x="170" y="110" width="8" height="20" rx="4" fill="#D5A679"/>
+                        </g>
+                        <g filter="url(#clayShadow)">
+                            <circle cx="104" cy="64" r="16" fill="url(#shapeSky)"/>
+                            <text x="104" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="216" cy="64" r="16" fill="url(#shapeMint)"/>
+                            <text x="216" y="70" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">?</text>
+                            <circle cx="204" cy="108" r="12" fill="url(#shapeLilac)"/>
+                            <text x="204" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">?</text>
+                        </g>
+                    `;
+                    break;
+
+                case 'teacher': // 교사의 역할극: 탐험가 모자 아이콘 + 빛나는 역할 별 + 둘러싼 도형 노드
+                    body = `
+                        <ellipse cx="160" cy="130" rx="82" ry="15" fill="#FFFDF8" opacity="0.65"/>
+                        <g transform="translate(160,72)" filter="url(#clayShadow)">
+                            <ellipse cx="0" cy="12" rx="44" ry="12" fill="#E6CFAF"/>
+                            <path d="M-26 10 C-25 -18 25 -18 26 10 Z" fill="url(#woodStage)"/>
+                            <path d="M-25 4 Q0 10 25 4" fill="none" stroke="#6DD4AE" stroke-width="5.5" stroke-linecap="round"/>
+                        </g>
+                        ${drawClayOrb(102, 114, 11, 'shapeSky')}
+                        ${drawClayOrb(132, 124, 11, 'shapePink')}
+                        ${drawClayOrb(188, 124, 11, 'shapeYellow')}
+                        ${drawClayOrb(218, 114, 11, 'shapeMint')}
+                        ${drawSparkle(160, 36, 1.3, '#FFD859')}
+                    `;
+                    break;
+
+                case 'alley': // 의식의 통로: 좌(민트 찬성) · 우(핑크 반대) 두 줄 기둥 사이로 이어지는 선택의 길
+                    body = `
+                        <path d="M132 138 L148 44 L172 44 L188 138 Z" fill="#FFFDF9" opacity="0.88"/>
+                        <path d="M160 128 L160 58" stroke="#FFD464" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
+                        <polygon points="160,44 150,60 170,60" fill="url(#shapeYellow)"/>
+                        ${drawClayOrb(160, 96, 14, 'shapeYellow')}
+                        <g filter="url(#clayShadow)">
+                            <rect x="94" y="62" width="22" height="22" rx="8" fill="url(#shapeMint)"/>
+                            <rect x="86" y="92" width="24" height="24" rx="9" fill="url(#shapeMint)"/>
+                            <rect x="204" y="62" width="22" height="22" rx="8" fill="url(#shapePink)"/>
+                            <rect x="210" y="92" width="24" height="24" rx="9" fill="url(#shapePink)"/>
+                        </g>
+                        <text x="105" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">O</text>
+                        <text x="215" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">X</text>
+                    `;
+                    break;
+
+                case 'wall': // 역할 온 더 월: 화이트보드 안팎에 붙은 파스텔 포스트잇 도형
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="36" width="128" height="96" rx="16" fill="#FFFDF9" stroke="#F0D8E0" stroke-width="2"/>
+                            <circle cx="160" cy="64" r="14" fill="none" stroke="#D2B6C0" stroke-width="3"/>
+                            <path d="M138 118 C138 92 182 92 182 118" fill="none" stroke="#D2B6C0" stroke-width="3" stroke-linecap="round"/>
+                            <rect x="110" y="48" width="18" height="18" rx="4" fill="url(#shapePink)"/>
+                            <rect x="192" y="48" width="18" height="18" rx="4" fill="url(#shapeYellow)"/>
+                            <rect x="151" y="92" width="18" height="18" rx="4" fill="url(#shapeSky)"/>
+                            <rect x="112" y="96" width="18" height="18" rx="4" fill="url(#shapeMint)"/>
+                            <rect x="190" y="94" width="18" height="18" rx="4" fill="url(#shapeLilac)"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'mirror': // 거울 놀이: 중앙 거울 축 기준 완벽한 좌우 대칭 3D 도형
+                    body = `
+                        <line x1="160" y1="32" x2="160" y2="138" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="6 5"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="52" width="44" height="68" rx="22" fill="url(#shapeSky)"/>
+                            <rect x="180" y="52" width="44" height="68" rx="22" fill="url(#shapePink)"/>
+                            <circle cx="118" cy="76" r="10" fill="#FFFFFF" opacity="0.85"/>
+                            <circle cx="202" cy="76" r="10" fill="#FFFFFF" opacity="0.85"/>
+                            <path d="M108 100 Q118 110 128 100" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M192 100 Q202 110 212 100" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                        ${drawSparkle(160, 86, 1.35, '#FFD859')}
+                    `;
+                    break;
+
+                case 'thought': // 생각 추적하기: 3D 생각 구름 + 반짝이는 하트 & 이어지는 점선 구체
+                    body = `
+                        ${drawClayOrb(112, 118, 16, 'shapeSky')}
+                        ${drawClayOrb(136, 98, 7, 'shapeCream')}
+                        ${drawClayOrb(148, 86, 5, 'shapeCream')}
+                        <g transform="translate(178,64)" filter="url(#clayShadow)">
+                            <circle cx="-24" cy="4" r="18" fill="url(#clayCloud)"/>
+                            <circle cx="0" cy="-6" r="24" fill="url(#clayCloud)"/>
+                            <circle cx="24" cy="4" r="18" fill="url(#clayCloud)"/>
+                            <rect x="-26" y="2" width="52" height="20" rx="10" fill="url(#clayCloud)"/>
+                            ${drawCottonHeart(0, 3, 1.35)}
+                        </g>
+                    `;
+                    break;
+
+                case 'rumour': // 소문의 마을: 점선으로 연결된 파스텔 말풍선 네트워크
+                    body = `
+                        <path d="M114 78 L164 62 L212 88 L158 114 Z" fill="none" stroke="#F4A8BE" stroke-width="2.6" stroke-dasharray="5 4"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="86" y="60" width="48" height="32" rx="16" fill="url(#shapeSky)"/>
+                            <rect x="142" y="42" width="50" height="32" rx="16" fill="url(#shapeYellow)"/>
+                            <rect x="184" y="72" width="48" height="32" rx="16" fill="url(#shapePink)"/>
+                            <rect x="130" y="96" width="52" height="32" rx="16" fill="url(#shapeMint)"/>
+                        </g>
+                        <circle cx="102" cy="76" r="3" fill="#FFFFFF"/><circle cx="110" cy="76" r="3" fill="#FFFFFF"/><circle cx="118" cy="76" r="3" fill="#FFFFFF"/>
+                        <circle cx="159" cy="58" r="3" fill="#FFFFFF"/><circle cx="167" cy="58" r="3" fill="#FFFFFF"/><circle cx="175" cy="58" r="3" fill="#FFFFFF"/>
+                    `;
+                    break;
+
+                case 'mantle': // 전문가의 망토: 보물 지도 카드 + 3D 돋보기 + 나침반 별
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="94" y="46" width="124" height="82" rx="14" fill="#FFFDF7" stroke="#E8CCA8" stroke-width="2.5"/>
+                            <path d="M112 104 Q138 66 164 92 T202 68" fill="none" stroke="#E09A6A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"/>
+                            <circle cx="112" cy="104" r="5" fill="#FF84A6"/>
+                            ${drawCottonStar(200, 66, 0.9)}
+                        </g>
+                        <g transform="translate(182,92) rotate(-25)" filter="url(#clayShadow)">
+                            <rect x="-4" y="16" width="8" height="24" rx="4" fill="#C49A74"/>
+                            <circle cx="0" cy="0" r="20" fill="url(#clayIce)" stroke="#FF84A6" stroke-width="5"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'sound': // 소리 풍경: 동심원 음파 + 파스텔 이퀄라이저 막대 + 음표
+                    body = `
+                        <circle cx="160" cy="86" r="52" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.7"/>
+                        <circle cx="160" cy="86" r="36" fill="none" stroke="#FFB8CB" stroke-width="2.5" stroke-dasharray="6 5"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="114" y="76" width="12" height="32" rx="6" fill="url(#shapeSky)"/>
+                            <rect x="134" y="60" width="12" height="54" rx="6" fill="url(#shapeMint)"/>
+                            <rect x="154" y="48" width="12" height="72" rx="6" fill="url(#shapePink)"/>
+                            <rect x="174" y="62" width="12" height="50" rx="6" fill="url(#shapeYellow)"/>
+                            <rect x="194" y="76" width="12" height="32" rx="6" fill="url(#shapeLilac)"/>
+                        </g>
+                        ${drawMusicNote(92, 52, '#FF84A6', 0.95)}
+                        ${drawMusicNote(222, 54, '#60A5FA', 0.95)}
+                    `;
+                    break;
+
+                case 'clay': // 조각가와 진흙: 3D 점토 받침대 위에 쌓아 올린 기하학 조각 토템
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="130" rx="54" ry="12" fill="url(#woodStage)"/>
+                            <rect x="132" y="96" width="56" height="32" rx="12" fill="url(#clayTerra)"/>
+                            <circle cx="160" cy="72" r="22" fill="url(#shapeCoral)"/>
+                            <polygon points="160,30 178,56 142,56" fill="url(#shapeYellow)" stroke="url(#shapeYellow)" stroke-width="6" stroke-linejoin="round"/>
+                        </g>
+                        <path d="M108 86 Q116 62 132 58" fill="none" stroke="#FF8FAB" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+                        <path d="M212 86 Q204 62 188 58" fill="none" stroke="#76C4F7" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>
+                        ${drawSparkle(112, 56, 1.1, '#FFD859')}
+                        ${drawSparkle(208, 56, 1.1, '#FFD859')}
+                    `;
+                    break;
+
+                case 'improv': // 1분 즉흥극: 나무 원형 무대 + 귀여운 3D 1분 타이머 + 스파크
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="160" cy="130" rx="74" ry="14" fill="url(#woodStage)"/>
+                            <circle cx="136" cy="52" r="11" fill="url(#shapeCoral)"/>
+                            <circle cx="184" cy="52" r="11" fill="url(#shapeCoral)"/>
+                            <circle cx="160" cy="84" r="36" fill="url(#shapeYellow)"/>
+                            <circle cx="160" cy="84" r="27" fill="#FFFDF9"/>
+                            <path d="M160 84 L160 64 A20 20 0 0 1 178 92 Z" fill="#FFE0EA"/>
+                            <line x1="160" y1="84" x2="160" y2="66" stroke="#5A3E36" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="160" y1="84" x2="173" y2="90" stroke="#FF6B8B" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="160" cy="84" r="4" fill="#5A3E36"/>
+                        </g>
+                        ${drawSparkle(216, 60, 1.2, '#FF84A6')}
+                    `;
+                    break;
+
+                case 'cross': // 건너가세요: 중앙 경계선 + 반대편으로 포물선 점프하는 도형
+                    body = `
+                        <line x1="78" y1="126" x2="242" y2="112" stroke="#E0C39E" stroke-width="6.5" stroke-linecap="round"/>
+                        <line x1="78" y1="126" x2="242" y2="112" stroke="#C59F74" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+                        <path d="M102 104 Q160 30 218 96" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+                        <polygon points="222,102 210,94 224,86" fill="#FF84A6"/>
+                        ${drawClayOrb(100, 108, 15, 'shapeSky')}
+                        ${drawClayOrb(160, 62, 18, 'shapeYellow')}
+                        ${drawClayOrb(220, 106, 15, 'shapeMint')}
+                    `;
+                    break;
+
+                case 'chair': // 빈방 있어요: 원형으로 배치된 3D 자리 도형 + 비어있는 점선 자리 + 회전 화살표
+                    body = `
+                        <circle cx="160" cy="86" r="40" fill="none" stroke="#F4BFD0" stroke-width="2.5" stroke-dasharray="6 5"/>
+                        ${drawClayOrb(160, 46, 13, 'shapePink')}
+                        ${drawClayOrb(198, 72, 13, 'shapeSky')}
+                        ${drawClayOrb(184, 118, 13, 'shapeYellow')}
+                        ${drawClayOrb(136, 118, 13, 'shapeMint')}
+                        <g transform="translate(122,72)">
+                            <circle cx="0" cy="0" r="14" fill="#FFFDF9" stroke="#FF84A6" stroke-width="2.8" stroke-dasharray="4 3"/>
+                            <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="#FF6B8B">빈방</text>
+                        </g>
+                    `;
+                    break;
+
+                case 'flower': // 연기 꽃이 피었습니다: 3D 초록 나무 + 활짝 핀 꽃 도형 + 발자국 점선
+                    body = `
+                        <g transform="translate(114,84)" filter="url(#clayShadow)">
+                            <rect x="-10" y="8" width="20" height="40" rx="7" fill="#B5845D"/>
+                            <circle cx="-18" cy="-6" r="20" fill="url(#clayTree)"/>
+                            <circle cx="18" cy="-4" r="18" fill="url(#clayTree)"/>
+                            <circle cx="0" cy="-22" r="24" fill="url(#clayTree)"/>
+                        </g>
+                        <g transform="translate(206,86)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="-16" r="11" fill="url(#shapePink)"/>
+                            <circle cx="15" cy="-5" r="11" fill="url(#shapePink)"/>
+                            <circle cx="9" cy="13" r="11" fill="url(#shapePink)"/>
+                            <circle cx="-9" cy="13" r="11" fill="url(#shapePink)"/>
+                            <circle cx="-15" cy="-5" r="11" fill="url(#shapePink)"/>
+                            <circle cx="0" cy="0" r="11" fill="url(#shapeYellow)"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'clap': // 집중 박수: 중앙으로 모이는 리듬 파동 + 반짝임 별
+                    body = `
+                        <circle cx="160" cy="84" r="46" fill="none" stroke="#FFD464" stroke-width="2.5" stroke-dasharray="6 5"/>
+                        <circle cx="160" cy="84" r="30" fill="none" stroke="#FF8FAB" stroke-width="3" opacity="0.8"/>
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="144" cy="88" rx="16" ry="26" transform="rotate(-24 144 88)" fill="url(#shapeYellow)"/>
+                            <ellipse cx="176" cy="88" rx="16" ry="26" transform="rotate(24 176 88)" fill="url(#shapeCoral)"/>
+                        </g>
+                        ${drawSparkle(160, 44, 1.4, '#FFD859')}
+                        ${drawSparkle(120, 56, 1.0, '#FF84A6')}
+                        ${drawSparkle(200, 56, 1.0, '#76C4F7')}
+                    `;
+                    break;
+
+                case 'magnet': // 자석 놀이: 서로 끌어당기는 두 개의 3D U자 자석 + 자기장 파동
+                    body = `
+                        <g transform="translate(122,86) rotate(-90)" filter="url(#clayShadow)">
+                            <path d="M-20 -18 L-20 8 A20 20 0 0 0 20 8 L20 -18" fill="none" stroke="url(#shapePink)" stroke-width="14" stroke-linecap="round"/>
+                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                            <rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                        </g>
+                        <g transform="translate(198,86) rotate(90)" filter="url(#clayShadow)">
+                            <path d="M-20 -18 L-20 8 A20 20 0 0 0 20 8 L20 -18" fill="none" stroke="url(#shapeSky)" stroke-width="14" stroke-linecap="round"/>
+                            <rect x="-27" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                            <rect x="13" y="-26" width="14" height="11" rx="3" fill="#FFFDF9"/>
+                        </g>
+                        ${drawSparkle(160, 72, 1.25, '#FFD859')}
+                        ${drawSparkle(160, 102, 1.05, '#FF84A6')}
+                    `;
+                    break;
+
+                case 'freeze': // 얼음-땡-액션: 육각형 얼음 결정 → 화살표 → 재생 삼각형 버튼
+                    body = `
+                        <g transform="translate(114,86)" filter="url(#clayShadow)">
+                            <polygon points="0,-32 28,-16 28,16 0,32 -28,16 -28,-16" fill="url(#clayIce)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                            <line x1="0" y1="-18" x2="0" y2="18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="-16" y1="-9" x2="16" y2="9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="16" y1="-9" x2="-16" y2="9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                        <path d="M150 86 L170 86" stroke="#FF84A6" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="176,86 166,79 166,93" fill="#FF84A6"/>
+                        <g transform="translate(210,86)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="0" r="28" fill="url(#shapeCoral)"/>
+                            <polygon points="-7,-13 15,0 -7,13" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'eyes': // 눈감아주세요: 평온하게 감은 곡선 눈 도형 + 고요한 동심원 물결
+                    body = `
+                        <circle cx="160" cy="86" r="48" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+                        <circle cx="160" cy="86" r="32" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.45"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="96" y="54" width="128" height="64" rx="32" fill="url(#shapeCream)"/>
+                            <path d="M118 82 Q134 98 150 82" fill="none" stroke="#8B68D8" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M170 82 Q186 98 202 82" fill="none" stroke="#8B68D8" stroke-width="4.5" stroke-linecap="round"/>
+                        </g>
+                        ${drawSparkle(160, 42, 1.15, '#FFD859')}
+                    `;
+                    break;
+
+                case 'standup': // 일어나 놀이: 함께 위로 솟아오르는 3D 캡슐 도형 + 상승 화살표
+                    body = `
+                        <ellipse cx="160" cy="130" rx="76" ry="13" fill="#FFFDF9" opacity="0.72"/>
+                        <g filter="url(#clayShadow)">
+                            <rect x="102" y="84" width="26" height="44" rx="13" fill="url(#shapeSky)"/>
+                            <rect x="147" y="66" width="26" height="62" rx="13" fill="url(#shapeMint)"/>
+                            <rect x="192" y="84" width="26" height="44" rx="13" fill="url(#shapePink)"/>
+                        </g>
+                        <path d="M115 74 L115 56 M109 62 L115 54 L121 62" fill="none" stroke="#4B9ED8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M160 56 L160 36 M153 43 L160 34 L167 43" fill="none" stroke="#45AD88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M205 74 L205 56 M199 62 L205 54 L211 62" fill="none" stroke="#E05F86" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    `;
+                    break;
+
+                case 'huh': // '헐' 소리 게임: 크기와 감정이 다른 3D 파스텔 말풍선 3종
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <ellipse cx="110" cy="90" rx="28" ry="22" fill="url(#shapeYellow)"/>
+                            <text x="110" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#5A3E36">헐?</text>
+                            <ellipse cx="164" cy="68" rx="34" ry="26" fill="url(#shapePink)"/>
+                            <text x="164" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">헐!</text>
+                            <ellipse cx="216" cy="96" rx="26" ry="20" fill="url(#shapeSky)"/>
+                            <text x="216" y="102" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">헐~</text>
+                        </g>
+                    `;
+                    break;
+
+                case 'ball': // 상상 마임 공놀이 / 풍선 띄우기: 포물선 궤적 + 반짝이는 3D 구체
+                    body = `
+                        <path d="M98 118 Q160 28 222 118" fill="none" stroke="#FF8FAB" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+                        ${drawClayOrb(102, 118, 12, 'shapeSky')}
+                        ${drawClayOrb(218, 118, 12, 'shapeMint')}
+                        <g transform="translate(160,64)" filter="url(#clayShadow)">
+                            <circle cx="0" cy="0" r="24" fill="url(#clayBubble)" stroke="#FFFFFF" stroke-width="2.2"/>
+                            <ellipse cx="-8" cy="-8" rx="7" ry="4" transform="rotate(-32 -8 -8)" fill="#FFFFFF" opacity="0.9"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'news': // 긴급 뉴스 속보 / 감정 날씨 예보: LIVE 배지 + 3D 방송 마이크 & 전파
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="94" y="42" width="132" height="84" rx="18" fill="#FFFDF9" stroke="#F4D0DC" stroke-width="2"/>
+                            <rect x="108" y="54" width="44" height="18" rx="9" fill="#FF6B8B"/>
+                            <text x="130" y="66.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">LIVE</text>
+                            <rect x="148" y="64" width="24" height="36" rx="12" fill="url(#shapeSky)"/>
+                            <path d="M138 88 A22 22 0 0 0 182 88" fill="none" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="160" y1="110" x2="160" y2="118" stroke="#FF84A6" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'spectrum': // 의견 스펙트럼 / 감정 온도계: 그라데이션 바 + O · △ · X 마커
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <rect x="78" y="88" width="164" height="16" rx="8" fill="url(#spectrumBar)" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="98" cy="64" r="16" fill="url(#shapeMint)"/>
+                            <text x="98" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">O</text>
+                            <circle cx="160" cy="64" r="16" fill="url(#shapeYellow)"/>
+                            <text x="160" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#5A3E36">△</text>
+                            <circle cx="222" cy="64" r="16" fill="url(#shapePink)"/>
+                            <text x="222" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">X</text>
+                            <circle cx="160" cy="96" r="11" fill="#FFFFFF" stroke="#FF84A6" stroke-width="3.5"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'justice': // 모의재판 / 동화 속 법정: 황금빛 3D 균형 저울
+                    body = `
+                        <g transform="translate(160,88)" filter="url(#clayShadow)">
+                            <rect x="-26" y="32" width="52" height="10" rx="5" fill="url(#woodStage)"/>
+                            <rect x="-4" y="-34" width="8" height="68" rx="4" fill="url(#shapeYellow)"/>
+                            <rect x="-54" y="-26" width="108" height="7" rx="3.5" fill="url(#shapeYellow)"/>
+                            <line x1="-46" y1="-22" x2="-46" y2="8" stroke="#E8AC35" stroke-width="2.5"/>
+                            <line x1="46" y1="-22" x2="46" y2="8" stroke="#E8AC35" stroke-width="2.5"/>
+                            <path d="M-66 8 A20 16 0 0 0 -26 8 Z" fill="url(#shapeSky)"/>
+                            <path d="M26 8 A20 16 0 0 0 66 8 Z" fill="url(#shapePink)"/>
+                            <circle cx="0" cy="-34" r="8" fill="url(#shapeCoral)"/>
+                        </g>
+                    `;
+                    break;
+
+                case 'night': // 그림자 극장 / 꿈꾸는 방 / 우주 무중력: 달빛 행성 & 빛나는 도형
+                    body = `
+                        <circle cx="160" cy="84" r="34" fill="url(#shapeLilac)" filter="url(#clayShadow)"/>
+                        <ellipse cx="160" cy="84" rx="58" ry="14" transform="rotate(-18 160 84)" fill="none" stroke="#FFE680" stroke-width="4.5" opacity="0.9"/>
+                        ${drawClayOrb(110, 62, 10, 'shapeSky')}
+                        ${drawClayOrb(214, 106, 9, 'shapePink')}
+                        ${drawSparkle(160, 38, 1.2, '#FFFFFF')}
+                    `;
+                    break;
+
+                default: // story / circle: 조화롭게 어우러지는 솜사탕 3D 도형 아치 & 별
+                    body = `
+                        <g filter="url(#clayShadow)">
+                            <path d="M104 124 A56 56 0 0 1 216 124" fill="none" stroke="url(#shapePink)" stroke-width="18" stroke-linecap="round"/>
+                            <path d="M124 124 A36 36 0 0 1 196 124" fill="none" stroke="url(#shapeYellow)" stroke-width="16" stroke-linecap="round"/>
+                            ${drawClayOrb(160, 114, 15, 'shapeSky')}
+                        </g>
+                        ${drawCottonStar(160, 44, 1.15)}
+                    `;
+                    break;
+            }
+
+            return `
+                <svg viewBox="0 0 320 180" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="320" height="180" fill="url(#${bgId})"/>
+                    ${decor}
+                    ${body}
+                    ${drawCottonPill(pillText)}
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // 2. 106가지 교육연극 기법 마스터 데이터 구축
+        // ==========================================
+        const YOUTUBE_MAPPING = {
+            'tech-1': { title: '정지장면(스틸 이미지) 초등 수업 시범 영상', url: 'https://www.youtube.com/results?search_query=%ED%9D%A5%EB%B6%80%EC%8C%A4+%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B7%B9+%EC%A0%95%EC%A7%80%EC%9E%A5%EB%A9%B4', thumb: 'https://placehold.co/640x360/FF8FAB/FFFFFF?text=%EC%A0%95%EC%A7%80%EC%9E%A5%EB%A9%B4+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81' },
+            'tech-2': { title: '핫시팅(뜨거운 의자) 인터뷰 수업 실제 적용', url: 'https://www.youtube.com/results?search_query=%ED%9D%A5%EB%B6%80%EC%8C%A4+%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B7%B9+%ED%95%AB%EC%8B%9C%ED%8C%85', thumb: 'https://placehold.co/640x360/7CC8F8/FFFFFF?text=%ED%95%AB%EC%8B%9C%ED%8C%85+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81' },
+            'tech-6': { title: '거울 놀이(미러링) 집중력과 공감 키우기', url: 'https://www.youtube.com/results?search_query=%ED%9D%A5%EB%B6%80%EC%8C%A4+%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B7%B9+%EA%B1%B0%EC%9A%B8%EB%86%80%EC%9D%B4', thumb: 'https://placehold.co/640x360/B89CF7/FFFFFF?text=%EA%B1%B0%EC%9A%B8%EB%86%80%EC%9D%B4+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81' },
+            'pdf-1':  { title: '건너가세요! 교실 몸풀기 교육연극 놀이', url: 'https://www.youtube.com/results?search_query=%ED%9D%A5%EB%B6%80%EC%8C%A4+%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B7%B9+%EA%B1%B4%EB%84%88%EA%B0%80%EC%84%B8%EC%9A%94', thumb: 'https://placehold.co/640x360/6AD5B0/FFFFFF?text=%EA%B1%B4%EB%84%88%EA%B0%80%EC%84%B8%EC%9A%94+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81' },
+            'pdf-6':  { title: '얼음-땡-액션 순발력 신체표현 활동', url: 'https://www.youtube.com/results?search_query=%ED%9D%A5%EB%B6%80%EC%8C%A4+%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B7%B9+%EC%96%BC%EC%9D%8C%EB%95%A1', thumb: 'https://placehold.co/640x360/7CC8F8/FFFFFF?text=%EC%96%BC%EC%9D%8C%EB%95%A1%EC%95%A1%EC%85%98+%EC%8B%9C%EB%B2%94+%EC%98%81%EC%83%81' }
+        };
+
+        const BLOG_MAPPING = {
+            'tech-1': { title: '국어·사회 수업에 바로 쓰는 정지장면 수업 기록', url: 'https://hbedulab.tistory.com/' },
+            'tech-3': { title: '주인공의 내적 갈등을 경험하는 의식의 통로 실천기', url: 'https://hbedulab.tistory.com/' },
+            'blog-1': { title: '빈 의자 기법으로 갈등 상황 속마음 나누기', url: 'https://hbedulab.tistory.com/' },
+            'blog-2': { title: '상상 마임 공놀이로 아침 교실 열기', url: 'https://hbedulab.tistory.com/' },
+            'blog-3': { title: '꾸며주는 말 몸짓 표현 국어 연계 수업', url: 'https://hbedulab.tistory.com/' },
+            'blog-4': { title: '패싱 더 기분 휴지 감정 표현 놀이 후기', url: 'https://hbedulab.tistory.com/' }
+        };
+
+        const CORE_TECHNIQUES = [
+            { id: 'tech-1', title: '정지장면 (스틸 이미지)', engTitle: 'Still Image / Tableau', purpose: '이야기의 핵심 순간과 인물 관계를 몸짓으로 시각화', category: '공간/신체표현', grade: '전학년', duration: '15~20분', materials: '없음 (교실 공간)', bg: 'cream', scene: 'tableau', pill: '정지장면', sel: ['사회적 인식', '관계기술'], ib: ['소통하는 사람', '사고하는 사람'], description: '이야기의 결정적 순간이나 특정 주제를 말이나 움직임 없이 몸짓과 표정만으로 사진처럼 멈춰 표현하는 기법입니다.', steps: ['모둠별로 표현할 이야기 장면이나 주제를 정합니다.', '인물들의 높낮이, 시선 방향, 표정을 의논해 역할을 나눕니다.', '선생님의 "하나, 둘, 셋, 정지!" 신호에 맞춰 5초간 멈춥니다.', '관객 모둠은 정지장면을 관찰하며 어떤 상황인지 추측하고 나눕니다.'], tips: '배경 소품이나 나무·문 같은 사물 역할도 함께 배치하면 모든 학생이 소외 없이 참여할 수 있습니다.', examples: ['[국어] 동화 속 갈등이 가장 고조된 장면 표현하기', '[사회] 역사적 사건의 한 장면을 박물관 전시처럼 만들기'], tags: ['#정지장면', '#스틸이미지', '#신체표현', '#모둠협력'] },
+            { id: 'tech-2', title: '핫시팅 (뜨거운 의자)', engTitle: 'Hot Seating', purpose: '질문과 인터뷰로 인물의 숨겨진 속마음과 동기 탐구', category: '역할/상상탐구', grade: '중·고학년', duration: '20~25분', materials: '의자 1개', bg: 'peach', scene: 'hotseat', pill: '핫시팅', sel: ['사회적 인식', '자기인식'], ib: ['탐구하는 사람', '소통하는 사람'], description: '한 학생(또는 교사)이 이야기 속 인물이 되어 의자에 앉고, 나머지 학생들이 기자나 마을 사람이 되어 자유롭게 질문하는 인터뷰 기법입니다.', steps: ['교실 앞 중앙에 ‘뜨거운 의자’를 하나 놓습니다.', '인물 역할을 맡은 학생이 의자에 앉아 역할에 몰입합니다.', '나머지 학생들은 인물의 행동 이유나 속마음에 대해 질문합니다.', '질문과 답변이 끝난 뒤, 인물에서 빠져나와 새롭게 알게 된 점을 나눕니다.'], tips: '처음에는 교사가 먼저 의자에 앉아 시범을 보이면 학생들이 질문하는 방식을 자연스럽게 익힐 수 있습니다.', examples: ['[국어] 흥부전의 놀부에게 왜 제비 다리를 부러뜨렸는지 묻기', '[사회] 역사 인물에게 당시의 선택과 고민을 인터뷰하기'], tags: ['#핫시팅', '#인터뷰', '#인물탐구', '#공감'] },
+            { id: 'tech-3', title: '의식의 통로 (양심의 거리)', engTitle: 'Conscience Alley', purpose: '주인공의 내적 갈등을 경험하고 합리적 의사결정하기', category: '성찰/갈등해결', grade: '중·고학년', duration: '15~20분', materials: '없음', bg: 'cream', scene: 'alley', pill: '의식의 통로', sel: ['책임 있는 의사결정', '사회적 인식'], ib: ['원칙을 지키는 사람', '성찰하는 사람'], description: '학생들이 두 줄로 마주 서서 통로를 만들고, 주인공이 그 사이를 천천히 걸어갈 때 양쪽에서 서로 다른 선택을 권유하는 속삭임을 들려주는 기법입니다.', steps: ['주인공이 마주한 딜레마(찬성 vs 반대) 상황을 공유합니다.', '학생들이 두 줄로 마주 서서 한쪽은 찬성, 다른 쪽은 반대 입장을 맡습니다.', '주인공이 통로 사이를 천천히 걸어가면 양쪽 친구들이 한 마디씩 조언을 들려줍니다.', '통로 끝에 도착한 주인공은 최종 선택과 그 이유를 발표합니다.'], tips: '한 번에 너무 시끄럽지 않도록 주인공이 자신의 앞을 지나갈 때 한 명씩 또렷하게 말하도록 약속합니다.', examples: ['[도덕] 친구의 잘못을 선생님께 말해야 할지 고민하는 순간', '[국어] 이야기 주인공이 모험을 떠날지 남을지 결정하기'], tags: ['#의식의통로', '#양심의거리', '#딜레마', '#의사결정'] },
+            { id: 'tech-4', title: '교사의 역할극 (TiR)', engTitle: 'Teacher in Role', purpose: '교사가 극중 인물이 되어 학생들의 능동적 문제해결 유도', category: '역할/상상탐구', grade: '전학년', duration: '20~30분', materials: '모자, 스카프 등 간단한 소품 1개', bg: 'peach', scene: 'teacher', pill: '교사의 역할극', sel: ['관계기술', '책임 있는 의사결정'], ib: ['탐구하는 사람', '도전하는 사람'], description: '교사가 모자나 스카프 같은 작은 소품을 착용하고 극중 인물로 변신해, 학생들에게 도움을 요청하거나 과제를 던져 몰입을 이끄는 기법입니다.', steps: ['교사가 소품을 착용하면 극중 인물, 벗으면 다시 선생님임을 약속합니다.', '교사가 곤란한 상황에 처한 마을 이장, 탐험가 등으로 등장해 도움을 청합니다.', '학생들은 전문가나 해결사 역할을 맡아 질문을 던지고 해결책을 찾습니다.', '소품을 벗고 원래 교실로 돌아와 활동 중 느낀 점을 성찰합니다.'], tips: '교사가 권위적인 역할보다 조금 어설프거나 도움이 필요한 역할을 맡으면 학생들의 참여도가 훨씬 높아집니다.', examples: ['[과학] 환경오염으로 아픈 숲의 요정이 되어 해결 방법 묻기', '[사회] 옛날 마을 이장이 되어 새로운 규칙을 함께 의논하기'], tags: ['#교사역할극', '#TiR', '#문제해결', '#몰입수업'] },
+            { id: 'tech-5', title: '역할 온 더 월 (벽 위의 인물)', engTitle: 'Role on the Wall', purpose: '인물의 겉모습(외부)과 속마음(내면)을 한눈에 비교 분석', category: '성찰/갈등해결', grade: '전학년', duration: '15~20분', materials: '전지, 포스트잇, 사인펜', bg: 'cream', scene: 'wall', pill: '역할 온 더 월', sel: ['자기인식', '사회적 인식'], ib: ['사고하는 사람', '열린 마음을 지닌 사람'], description: '큰 종이에 인물의 실루엣을 그린 뒤, 실루엣 안쪽에는 인물의 속마음과 감정을, 바깥쪽에는 겉모습이나 주변의 시선을 적어 분석하는 기법입니다.', steps: ['칠판이나 전지에 주인공의 큰 사람 실루엣을 그립니다.', '포스트잇에 인물이 겉으로 보이는 특징이나 타인의 평가를 적어 바깥쪽에 붙입니다.', '다른 색 포스트잇에 인물의 진짜 속마음과 고민을 적어 안쪽에 붙입니다.', '안과 밖의 차이를 함께 읽으며 인물을 깊이 이해합니다.'], tips: '이야기 초반과 후반의 변화를 서로 다른 색깔 포스트잇으로 덧붙이면 인물의 성장이 시각적으로 잘 드러납니다.', examples: ['[국어] 겉으로는 심술궂지만 속으로는 외로운 인물 분석하기', '[도덕] 갈등 상황에서 친구의 겉말과 속마음 구분하기'], tags: ['#역할온더월', '#인물분석', '#속마음', '#포스트잇'] },
+            { id: 'tech-6', title: '거울 놀이 (미러링)', engTitle: 'Mirroring', purpose: '상대의 움직임을 세밀히 관찰하며 집중력과 유대감 형성', category: '몸풀기/관계형성', grade: '전학년', duration: '10~15분', materials: '잔잔한 배경음악(선택)', bg: 'blush', scene: 'mirror', pill: '거울 놀이', sel: ['관계기술', '자기관리'], ib: ['배려하는 사람', '균형 잡힌 사람'], description: '두 학생이 마주 서서 한 명은 거울 앞 사람, 다른 한 명은 거울 속 모습이 되어 천천히 동작과 표정을 똑같이 따라 하는 활동입니다.', steps: ['짝과 마주 서서 리더와 거울 역할을 정합니다.', '리더는 짝이 잘 따라올 수 있도록 아주 천천히 팔과 표정을 움직입니다.', '신호에 맞춰 리더와 거울 역할을 자연스럽게 바꿉니다.', '익숙해지면 누가 리더인지 모르게 함께 호흡을 맞추며 움직여 봅니다.'], tips: '상대를 속이려고 빠르게 움직이는 것이 아니라, 짝이 잘 따라올 수 있게 배려하며 천천히 움직이는 것이 핵심입니다.', examples: ['[창체] 새 학기 어색한 친구와 친해지는 관계 형성 활동', '[체육] 음악에 맞춰 천천히 균형 잡으며 신체 조절하기'], tags: ['#거울놀이', '#미러링', '#집중력', '#배려'] },
+            { id: 'tech-7', title: '생각 추적하기 (속마음 듣기)', engTitle: 'Thought Tracking', purpose: '정지장면 속 인물의 숨겨진 속마음을 한 문장으로 표현', category: '역할/상상탐구', grade: '전학년', duration: '15분', materials: '없음', bg: 'blush', scene: 'thought', pill: '생각 추적하기', sel: ['자기인식', '사회적 인식'], ib: ['소통하는 사람', '성찰하는 사람'], description: '정지장면으로 멈춰 있는 학생의 어깨를 교사가 가볍게 짚으면, 그 순간 인물이 속으로 하고 있는 생각을 한 문장으로 소리 내어 말하는 기법입니다.', steps: ['모둠별로 특정 장면의 정지장면을 만듭니다.', '교사가 정지장면 속 인물들의 어깨를 차례로 가볍게 짚습니다.', '어깨를 짚힌 학생은 인물의 입장에서 지금 떠오르는 속마음을 한 문장으로 말합니다.', '모든 인물의 속마음을 들은 뒤 장면의 숨은 의미를 나눕니다.'], tips: '말하기가 부끄러운 학생에게는 "지금 어떤 감정인지 한 단어로 말해볼까?"라고 부담을 낮춰줄 수 있습니다.', examples: ['[국어] 그림책 속 대사가 없는 장면에서 인물의 속마음 상상하기', '[도덕] 다툼 직후 두 친구의 진짜 속마음 들어보기'], tags: ['#생각추적하기', '#속마음', '#정지장면확장'] },
+            { id: 'tech-8', title: '전문가의 망토', engTitle: 'Mantle of the Expert', purpose: '학생들이 전문가가 되어 실제적 문제를 협력해 해결', category: '역할/상상탐구', grade: '중·고학년', duration: '30~40분', materials: '명찰 또는 활동지', bg: 'cream', scene: 'mantle', pill: '전문가의 망토', sel: ['책임 있는 의사결정', '관계기술'], ib: ['지식이 풍부한 사람', '탐구하는 사람'], description: '학생들에게 건축가, 고고학자, 동물 구조대 같은 전문가 팀 역할을 부여하고 가상의 의뢰를 해결하며 교과 지식을 깊이 탐구하는 프로젝트형 기법입니다.', steps: ['학생들이 맡을 전문가 팀의 이름과 역할을 함께 정합니다.', '의뢰인(교사)이 긴급 편지나 영상으로 해결해야 할 과제를 전달합니다.', '모둠별로 자료를 조사하고 설계도나 해결 방안을 만듭니다.', '의뢰인 앞에서 전문가답게 결과를 발표하고 피드백을 나눕니다.'], tips: '학생들을 부를 때 "○○ 박사님", "건축 팀장님"처럼 전문가 호칭을 사용하면 책임감과 몰입이 크게 올라갑니다.', examples: ['[과학] 생태 복원 전문가 팀이 되어 멸종위기 동물 서식지 설계하기', '[사회] 박물관 큐레이터가 되어 우리 고장 문화유산 전시 기획하기'], tags: ['#전문가의망토', '#프로젝트수업', '#문제해결'] },
+            { id: 'tech-9', title: '조각가와 진흙', engTitle: 'Sculptor and Clay', purpose: '친구의 몸을 조심스럽게 빚으며 비언어적 소통과 신뢰 쌓기', category: '공간/신체표현', grade: '전학년', duration: '15분', materials: '없음', bg: 'peach', scene: 'clay', pill: '조각가와 진흙', sel: ['관계기술', '사회적 인식'], ib: ['배려하는 사람', '소통하는 사람'], description: '한 명은 조각가, 다른 한 명은 부드러운 진흙이 되어 주어진 주제(감정·직업·인물)에 맞는 조각상을 함께 빚어내는 활동입니다.', steps: ['2인 1조로 조각가와 진흙 역할을 정합니다.', '선생님이 주제(예: 용기, 기쁨, 슬픈 거인)를 제시합니다.', '조각가는 말 대신 손짓이나 부드러운 안내로 진흙의 자세와 표정을 빚습니다.', '완성된 조각상들을 미술관처럼 둘러보며 감상한 뒤 역할을 바꿉니다.'], tips: '신체 접촉이 불편한 경우에는 직접 만지지 않고 보이지 않는 실로 당기듯 시늉하는 ‘마법의 손 조각’으로 진행하세요.', examples: ['[도덕] 배려·존중 같은 추상적 가치를 조각상으로 표현하기', '[국어] 시에 나타난 분위기를 몸으로 조각하기'], tags: ['#조각가와진흙', '#비언어소통', '#미술관산책'] },
+            { id: 'tech-10', title: '소문의 마을', engTitle: 'Rumour Mill', purpose: '다양한 정보를 주고받으며 이야기의 배경과 사건을 입체적으로 탐색', category: '역할/상상탐구', grade: '중·고학년', duration: '15~20분', materials: '정보 카드(선택)', bg: 'blush', scene: 'rumour', pill: '소문의 마을', sel: ['사회적 인식', '관계기술'], ib: ['소통하는 사람', '탐구하는 사람'], description: '학생들이 마을 주민이 되어 교실을 돌아다니며 서로 알고 있는 소문이나 단서를 주고받고, 사건의 전말을 추리하는 활동입니다.', steps: ['학생들에게 서로 다른 짧은 단서(또는 소문) 카드를 나누어 줍니다.', '교실을 자유롭게 걸어 다니다가 눈이 마주친 친구와 인사를 나누고 소문을 교환합니다.', '3~5분간 여러 친구와 소문을 나눈 뒤 자리에 모여 들은 내용을 정리합니다.', '가장 신빙성 있는 단서를 모아 사건의 진실을 함께 추리합니다.'], tips: '소문이 퍼지며 내용이 과장되거나 변형되는 과정을 이야기 나누면 미디어 리터러시 교육으로도 훌륭하게 이어집니다.', examples: ['[사회] 역사적 사건 직전 백성들의 다양한 반응 체험하기', '[국어] 추리 소설의 단서를 모아 범인 찾기'], tags: ['#소문의마을', '#정보교환', '#추리활동'] },
+            { id: 'tech-11', title: '소리 풍경 (사운드스케이프)', engTitle: 'Soundscape', purpose: '목소리와 신체 타악기로 이야기의 공간과 분위기를 생생하게 창조', category: '공간/신체표현', grade: '전학년', duration: '15분', materials: '없음', bg: 'mint', scene: 'sound', pill: '소리 풍경', sel: ['자기관리', '관계기술'], ib: ['균형 잡힌 사람', '소통하는 사람'], description: '특정 장소(비 오는 숲, 조선 시대 장터, 우주 정거장 등)에서 들릴 법한 소리를 학생들이 목소리와 손뼉, 발소리 등으로 합주하듯 만들어내는 기법입니다.', steps: ['표현할 장소나 이야기 배경을 정합니다.', '각자 그 공간에서 들릴 법한 소리(바람, 새소리, 상인 외침 등)를 하나씩 정합니다.', '교사가 지휘자가 되어 손을 올리면 크게, 내리면 작게 소리를 조절합니다.', '눈을 감고 우리 반이 만든 생생한 소리 풍경을 감상합니다.'], tips: '한 번에 모든 소리가 터지지 않도록 교사가 모둠별로 차례차례 소리를 쌓아 올리면 훨씬 웅장한 느낌이 살아납니다.', examples: ['[국어] 이야기 속 폭풍우 치는 밤바다 분위기 만들기', '[음악] 다양한 셈여림과 리듬으로 교실 사운드 아트 만들기'], tags: ['#소리풍경', '#사운드스케이프', '#청각상상력'] },
+            { id: 'tech-12', title: '1분 즉흥극', engTitle: 'One-Minute Improv', purpose: '짧은 시간 안에 핵심 갈등과 해결을 순발력 있게 구성해 표현', category: '역할/상상탐구', grade: '중·고학년', duration: '20분', materials: '타이머', bg: 'peach', scene: 'improv', pill: '1분 즉흥극', sel: ['자기관리', '관계기술'], ib: ['도전하는 사람', '사고하는 사람'], description: '모둠별로 주어진 주제나 상황을 딱 1분짜리 짧은 연극으로 빠르게 구상해 발표하는 활동으로, 핵심 내용 요약과 순발력을 기릅니다.', steps: ['모둠별로 상황 카드(장소·인물·사건)를 뽑습니다.', '5분간 시작-갈등-해결의 흐름을 간단히 의논합니다.', '타이머를 1분에 맞추고 모둠별로 군더더기 없이 발표합니다.', '다른 모둠의 재치 있는 아이디어를 칭찬하며 마무리합니다.'], tips: '대사를 길게 외우려 하지 말고 핵심 대사 2~3마디와 큰 동작 위주로 구성하도록 안내하면 훨씬 생동감 있습니다.', examples: ['[국어] 긴 이야기를 1분 요약극으로 압축해 발표하기', '[영어] 배운 핵심 표현 2문장을 넣어 1분 상황극 만들기'], tags: ['#1분즉흥극', '#순발력', '#핵심요약'] }
+        ];
+
+        const EXTRA_SPECS = [
+            ['pdf-1', '건너가세요', 'Cross the Circle', '공통점을 발견하며 어색함을 풀고 교실 안전감 형성', '몸풀기/관계형성', '전학년', 'cream', 'cross', ['관계기술', '자기인식'], ['열린 마음을 지닌 사람', '소통하는 사람']],
+            ['pdf-2', '빈방 있어요', 'Empty Chair Game', '민첩한 관찰력과 협력으로 술래를 막아내는 자리 이동 놀이', '몸풀기/관계형성', '전학년', 'blush', 'chair', ['관계기술', '자기관리'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['pdf-3', '연기 꽃이 피었습니다', 'Drama Freeze Tag', '무궁화 꽃이 피었습니다에 감정·역할 정지 포즈를 결합', '공간/신체표현', '저학년', 'mint', 'flower', ['자기관리', '자기인식'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['pdf-4', '집중 박수', 'Focus Clap', '시선 맞춤과 박수 전달로 학급 전체의 집중 에너지 모으기', '몸풀기/관계형성', '전학년', 'peach', 'clap', ['자기관리', '관계기술'], ['균형 잡힌 사람', '소통하는 사람']],
+            ['pdf-5', '자석 놀이', 'Magnet Walk', '교실 공간을 탐색하며 신체 부위를 자석처럼 맞춰 협력하기', '공간/신체표현', '전학년', 'sky', 'magnet', ['관계기술', '사회적 인식'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['pdf-6', '얼음-땡-액션', 'Freeze-Unfreeze-Action', '정지와 즉흥 움직임을 오가며 순발력과 신체 조절력 향상', '공간/신체표현', '전학년', 'sky', 'freeze', ['자기관리', '사회적 인식'], ['도전하는 사람', '균형 잡힌 사람']],
+            ['pdf-7', '눈감아주세요', 'Close Your Eyes', '시각을 닫고 청각과 감각에 집중하며 내면의 고요함 경험', '성찰/갈등해결', '전학년', 'lavender', 'eyes', ['자기인식', '자기관리'], ['성찰하는 사람', '균형 잡힌 사람']],
+            ['pdf-8', '일어나 놀이', 'Stand Up Together', '말없이 눈치와 호흡을 맞춰 동시에 일어나며 팀워크 형성', '몸풀기/관계형성', '전학년', 'cream', 'standup', ['관계기술', '자기관리'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['pdf-9', "'헐' 소리 게임", 'Tone of Voice Game', '같은 감탄사를 다양한 감정과 억양으로 표현하며 목소리 탐색', '공간/신체표현', '전학년', 'peach', 'huh', ['자기인식', '사회적 인식'], ['소통하는 사람', '도전하는 사람']],
+            ['blog-1', '빈 의자 기법', 'Empty Chair', '빈 의자에 상대를 떠올리며 전하지 못한 속마음 대화하기', '성찰/갈등해결', '중·고학년', 'sky', 'hotseat', ['자기인식', '책임 있는 의사결정'], ['성찰하는 사람', '배려하는 사람']],
+            ['blog-2', '상상 마임 공놀이', 'Invisible Ball Toss', '보이지 않는 공의 크기·무게를 상상하며 눈맞춤과 리액션 연습', '몸풀기/관계형성', '전학년', 'sky', 'ball', ['관계기술', '자기관리'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['blog-3', '꾸며주는 말 몸짓', 'Adverb Action', '부사와 형용사에 따라 같은 행동을 다르게 표현하는 국어 연계 놀이', '공간/신체표현', '전학년', 'cream', 'tableau', ['자기인식', '사회적 인식'], ['지식이 풍부한 사람', '소통하는 사람']],
+            ['blog-4', '패싱 더 기분 휴지', 'Passing the Mood Tissue', '가벼운 휴지가 바닥에 떨어지기 전까지 감정을 담아 표정 연기하기', '몸풀기/관계형성', '전학년', 'blush', 'ball', ['자기인식', '자기관리'], ['도전하는 사람', '균형 잡힌 사람']],
+            ['ext-1', '집 잽 쭙', 'Zip Zap Zop', '리듬감 있게 에너지를 주고받으며 순간 집중력과 순발력 깨우기', '몸풀기/관계형성', '전학년', 'peach', 'clap', ['자기관리', '관계기술'], ['균형 잡힌 사람', '소통하는 사람']],
+            ['ext-2', '눈치 숫자 세기', 'Counting to 20', '겹치지 않게 1부터 차례로 숫자를 외치며 학급 호흡 맞추기', '몸풀기/관계형성', '전학년', 'mint', 'standup', ['자기관리', '관계기술'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['ext-3', '0~5 속도로 걷기', 'Speed Walking 0-5', '속도 단계에 맞춰 교실을 걸으며 공간 감각과 자기 조절 익히기', '공간/신체표현', '전학년', 'sky', 'spectrum', ['자기관리'], ['균형 잡힌 사람', '원칙을 지키는 사람']],
+            ['ext-4', '지휘자를 찾아라', 'Find the Leader', '원 안에서 모두를 이끄는 숨은 지휘자를 추리하는 관찰 놀이', '몸풀기/관계형성', '전학년', 'lavender', 'clap', ['사회적 인식', '관계기술'], ['탐구하는 사람', '사고하는 사람']],
+            ['ext-5', '10초 사물 만들기', '10-Second Objects', '10초 안에 모둠원 몸으로 시계·자전거 같은 사물을 즉석 조형', '공간/신체표현', '전학년', 'cream', 'clay', ['관계기술', '자기관리'], ['도전하는 사람', '사고하는 사람']],
+            ['ext-6', '인간 기계', 'Human Machine', '반복 동작과 소리를 연결해 하나의 거대한 상상 기계 완성하기', '공간/신체표현', '전학년', 'mint', 'sound', ['관계기술', '사회적 인식'], ['사고하는 사람', '소통하는 사람']],
+            ['ext-7', '지금 뭐 해?', 'What Are You Doing?', '상대의 말과 다른 동작을 즉흥으로 이어가는 창의적 순발력 게임', '역할/상상탐구', '중·고학년', 'peach', 'improv', ['자기관리', '관계기술'], ['도전하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-8', '그래, 그리고!', 'Yes, And!', '상대의 제안을 긍정하고 덧붙이며 협력적 이야기 만들기', '역할/상상탐구', '전학년', 'blush', 'story', ['관계기술', '사회적 인식'], ['열린 마음을 지닌 사람', '소통하는 사람']],
+            ['ext-9', '얼음 태그', 'Freeze Improv', '연기 중인 친구를 "얼음!"으로 멈추고 자세를 이어 새 장면 창조', '역할/상상탐구', '중·고학년', 'sky', 'freeze', ['자기관리', '관계기술'], ['도전하는 사람', '사고하는 사람']],
+            ['ext-10', '한 단어 이야기', 'One-Word Story', '돌아가며 한 단어씩 이어 하나의 유쾌한 이야기 완성하기', '역할/상상탐구', '전학년', 'cream', 'rumour', ['관계기술', '자기관리'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-11', '마법의 상자', 'Magic Box', '보이지 않는 상자에서 상상 물건을 꺼내 마임으로 표현하기', '역할/상상탐구', '저학년', 'lavender', 'ball', ['자기인식'], ['탐구하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-12', '포럼 연극', 'Forum Theatre', '갈등 장면에서 관객이 "멈춤!"을 외치고 직접 개입해 대안 탐색', '성찰/갈등해결', '고학년', 'mint', 'alley', ['책임 있는 의사결정', '사회적 인식'], ['원칙을 지키는 사람', '도전하는 사람']],
+            ['ext-13', '플래시백·포워드', 'Flashback & Flashforward', '장면의 과거 원인이나 미래 결과를 짧은 극으로 확장해 탐구', '역할/상상탐구', '중·고학년', 'lavender', 'improv', ['사회적 인식', '책임 있는 의사결정'], ['사고하는 사람', '탐구하는 사람']],
+            ['ext-14', '스포트라이트', 'Spotlight', '여러 모둠의 장면 중 교사가 비추는 한 모둠만 살아 움직이기', '공간/신체표현', '전학년', 'cream', 'tableau', ['자기관리', '관계기술'], ['균형 잡힌 사람', '소통하는 사람']],
+            ['ext-15', '순간 강조하기', 'Marking the Moment', '이야기에서 가장 뜻깊은 찰나를 느린 동작이나 정지로 부각하기', '성찰/갈등해결', '중·고학년', 'blush', 'thought', ['자기인식', '사회적 인식'], ['성찰하는 사람', '사고하는 사람']],
+            ['ext-16', '우쉬! 스토리텔링', 'Whoosh! Storytelling', '교사의 이야기 낭독에 맞춰 학생들이 즉석에서 장면을 연기하고 "우쉬!"로 전환', '역할/상상탐구', '전학년', 'peach', 'story', ['관계기술', '사회적 인식'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-17', '역할 속 글쓰기', 'Writing in Role', '이야기 속 인물이 되어 일기·편지·보고서를 작성하며 깊이 몰입', '성찰/갈등해결', '전학년', 'sage', 'wall', ['자기인식', '사회적 인식'], ['소통하는 사람', '성찰하는 사람']],
+            ['ext-18', '긴급 뉴스 속보', 'Breaking News', '이야기 속 사건을 앵커·기자·목격자 역할로 생생하게 보도하기', '역할/상상탐구', '중·고학년', 'sky', 'news', ['사회적 인식', '관계기술'], ['지식이 풍부한 사람', '소통하는 사람']],
+            ['ext-19', '의견 스펙트럼', 'Opinion Spectrum', '교실 양 끝을 찬성-반대로 두고 내 생각 위치에 서서 이유 나누기', '성찰/갈등해결', '전학년', 'mint', 'spectrum', ['책임 있는 의사결정', '자기인식'], ['원칙을 지키는 사람', '열린 마음을 지닌 사람']],
+            ['ext-20', '모의재판', 'Mock Trial', '판사·검사·변호사·배심원이 되어 인물의 행동을 공정하게 판단하기', '성찰/갈등해결', '고학년', 'lavender', 'justice', ['책임 있는 의사결정', '사회적 인식'], ['원칙을 지키는 사람', '사고하는 사람']],
+            ['ext-21', '천사와 악마', 'Angel and Devil', '주인공 양옆에서 서로 다른 유혹과 양심의 목소리를 속삭여보기', '성찰/갈등해결', '중·고학년', 'blush', 'alley', ['책임 있는 의사결정', '자기인식'], ['원칙을 지키는 사람', '성찰하는 사람']],
+            ['ext-22', '감정 온도계', 'Emotion Thermometer', '특정 상황에서 느끼는 감정의 크기를 0~100도 공간으로 표현하기', '성찰/갈등해결', '전학년', 'peach', 'spectrum', ['자기인식', '자기관리'], ['성찰하는 사람', '균형 잡힌 사람']],
+            ['ext-23', '감정 빵집', 'Emotion Bakery', '기쁨·설렘·위로 같은 감정을 맛있는 빵으로 구워 친구에게 선물하기', '역할/상상탐구', '저학년', 'cream', 'story', ['자기인식', '관계기술'], ['배려하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-24', '그림자 극장', 'Shadow Theatre', '손전등과 흰 천 뒤에서 그림자 실루엣으로 환상적인 이야기 연출', '공간/신체표현', '전학년', 'night', 'night', ['관계기술', '사회적 인식'], ['도전하는 사람', '소통하는 사람']],
+            ['ext-25', '박물관의 밤', 'Night at the Museum', '경비원이 안 볼 때만 움직이는 전시품이 되어 신체 조절력 기르기', '공간/신체표현', '저학년', 'night', 'flower', ['자기관리'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-26', '협력의 풍선 띄우기', 'Keep the Balloon Up', '풍선이 바닥에 닿지 않도록 모둠원이 몸을 맞춰 함께 지켜내기', '몸풀기/관계형성', '전학년', 'sky', 'ball', ['관계기술', '자기관리'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['ext-27', '비밀 우편함', 'Secret Mailbox', '익명 편지로 인물이나 친구에게 따뜻한 조언과 응원을 전하기', '성찰/갈등해결', '전학년', 'blush', 'thought', ['관계기술', '사회적 인식'], ['배려하는 사람', '소통하는 사람']],
+            ['ext-28', '소리 따라가기', 'Follow the Sound', '눈을 감고 짝이 내는 작은 소리에 의지해 걸으며 깊은 신뢰 쌓기', '몸풀기/관계형성', '중·고학년', 'mint', 'sound', ['관계기술', '자기관리'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['ext-29', '동상 갤러리', 'Statue Gallery', '모둠별 정지장면을 박물관 작품처럼 감상하고 도슨트가 해설하기', '공간/신체표현', '전학년', 'cream', 'clay', ['사회적 인식', '관계기술'], ['소통하는 사람', '사고하는 사람']],
+            ['ext-30', '인물 인터뷰 쇼', 'Character Talk Show', '진행자와 여러 인물이 토크쇼에 출연해 숨은 뒷이야기 나누기', '역할/상상탐구', '중·고학년', 'sky', 'hotseat', ['사회적 인식', '관계기술'], ['소통하는 사람', '탐구하는 사람']],
+            ['ext-31', '시간 멈춤 리모컨', 'Magic Remote Control', '리모컨 버튼(정지·되감기·배속)에 맞춰 장면을 유쾌하게 변주하기', '공간/신체표현', '전학년', 'peach', 'freeze', ['자기관리', '관계기술'], ['도전하는 사람', '균형 잡힌 사람']],
+            ['ext-32', '무성 영화', 'Silent Movie', '대사 없이 과장된 표정·몸짓과 자막 카드만으로 코믹극 만들기', '공간/신체표현', '전학년', 'lavender', 'improv', ['사회적 인식', '관계기술'], ['소통하는 사람', '도전하는 사람']],
+            ['ext-33', '더빙 극장', 'Live Dubbing', '앞사람은 몸짓만 하고 뒷사람이 즉흥으로 목소리를 입혀주는 놀이', '역할/상상탐구', '중·고학년', 'mint', 'huh', ['관계기술', '자기관리'], ['소통하는 사람', '도전하는 사람']],
+            ['ext-34', '동화 속 법정', 'Fairytale Court', '전래동화 속 악역의 사정을 변호하며 다양한 관점 탐구하기', '성찰/갈등해결', '중·고학년', 'lavender', 'justice', ['책임 있는 의사결정', '사회적 인식'], ['열린 마음을 지닌 사람', '원칙을 지키는 사람']],
+            ['ext-35', '마음의 지도', 'Mind Map Walk', '교실 바닥에 이야기 속 장소를 배치하고 걸어 다니며 사건 회상하기', '공간/신체표현', '전학년', 'sage', 'mantle', ['자기인식', '사회적 인식'], ['지식이 풍부한 사람', '사고하는 사람']],
+            ['ext-36', '감정 색깔 걷기', 'Color Mood Walk', '빨강(열정)·파랑(차분) 등 색깔이 주는 느낌으로 걸음걸이 표현하기', '몸풀기/관계형성', '전학년', 'blush', 'spectrum', ['자기인식', '자기관리'], ['균형 잡힌 사람', '열린 마음을 지닌 사람']],
+            ['ext-37', '동물원 탈출', 'Zoo Escape', '각자 동물의 특징적인 움직임과 표정을 흉내 내며 신체 해방하기', '몸풀기/관계형성', '저학년', 'mint', 'flower', ['자기인식', '자기관리'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-38', '마법의 지팡이', 'Magic Wand', '막대기 하나를 빗자루·망원경·바이올린 등 온갖 물건으로 변신시키기', '역할/상상탐구', '전학년', 'cream', 'ball', ['자기인식'], ['사고하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-39', '우리 반 타임캡슐', 'Class Time Capsule', '10년 뒤 우리 반의 모습을 상상해 짧은 장면과 메시지로 남기기', '성찰/갈등해결', '전학년', 'sky', 'story', ['자기인식', '관계기술'], ['성찰하는 사람', '배려하는 사람']],
+            ['ext-40', '갈등 되감기', 'Rewind the Conflict', '다툼 장면을 뒤로 되감아 더 나은 말과 행동으로 다시 연기하기', '성찰/갈등해결', '전학년', 'mint', 'alley', ['책임 있는 의사결정', '관계기술'], ['원칙을 지키는 사람', '배려하는 사람']],
+            ['ext-41', '칭찬 샤워 통로', 'Compliment Tunnel', '친구들이 만든 터널을 지나며 따뜻한 격려와 칭찬을 듬뿍 받기', '몸풀기/관계형성', '전학년', 'blush', 'alley', ['관계기술', '자기인식'], ['배려하는 사람', '소통하는 사람']],
+            ['ext-42', '소리 맞추기 짝꿍', 'Sound Match Partners', '눈을 감고 같은 동물·악기 소리를 내는 짝꿍을 찾아 만나는 놀이', '몸풀기/관계형성', '저학년', 'peach', 'sound', ['관계기술', '사회적 인식'], ['소통하는 사람', '배려하는 사람']],
+            ['ext-43', '보이지 않는 줄다리기', 'Invisible Tug of War', '가상의 밧줄을 힘껏 당기며 무게감과 호흡을 맞추는 마임 놀이', '공간/신체표현', '전학년', 'sky', 'cross', ['관계기술', '자기관리'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-44', '모둠 사진첩', 'Group Photo Album', '우리 반의 소중한 추억 3장을 연속 정지장면으로 찍어 발표하기', '공간/신체표현', '전학년', 'cream', 'tableau', ['관계기술', '자기인식'], ['성찰하는 사람', '소통하는 사람']],
+            ['ext-45', '수상한 가방', 'Mystery Suitcase', '가방 속 소품 3가지를 보고 주인이 어떤 인물인지 추리해 연기하기', '역할/상상탐구', '중·고학년', 'peach', 'mantle', ['사회적 인식'], ['탐구하는 사람', '사고하는 사람']],
+            ['ext-46', '이야기 라디오', 'Story Radio', '음향 효과와 내레이션만으로 생생한 라디오 드라마 녹음·발표하기', '역할/상상탐구', '중·고학년', 'mint', 'sound', ['관계기술', '자기관리'], ['소통하는 사람', '지식이 풍부한 사람']],
+            ['ext-47', '거인의 발걸음', 'Giant Steps', '거인·난쟁이·로봇 등 크기와 무게를 달리해 공간 이동 연습하기', '공간/신체표현', '저학년', 'sky', 'cross', ['자기관리'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-48', '감정 마스크', 'Emotion Masks', '손으로 얼굴을 가렸다 떼며 기쁨·놀람·슬픔 표정을 즉각 전환하기', '공간/신체표현', '저학년', 'blush', 'huh', ['자기인식', '사회적 인식'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-49', '교실 마을 회의', 'Town Hall Meeting', '모두가 마을 주민이 되어 공동체 문제를 토론하고 규칙 결정하기', '성찰/갈등해결', '중·고학년', 'sage', 'teacher', ['책임 있는 의사결정', '사회적 인식'], ['원칙을 지키는 사람', '소통하는 사람']],
+            ['ext-50', '역할 바꾸기', 'Role Reversal', '갈등 중인 두 인물의 역할을 서로 바꿔 연기하며 역지사지 경험', '성찰/갈등해결', '중·고학년', 'peach', 'mirror', ['사회적 인식', '관계기술'], ['배려하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-51', '인물에게 보내는 편지', 'Letter to a Character', '이야기 속 인물에게 위로와 조언을 담아 낭독하는 정서 공감 활동', '성찰/갈등해결', '전학년', 'blush', 'thought', ['사회적 인식', '자기인식'], ['배려하는 사람', '성찰하는 사람']],
+            ['ext-52', '꿈꾸는 방', 'Dream Sequence', '주인공이 꾸는 환상적인 꿈이나 두려움을 몸짓과 소리로 연출하기', '역할/상상탐구', '중·고학년', 'night', 'night', ['자기인식', '사회적 인식'], ['열린 마음을 지닌 사람', '사고하는 사람']],
+            ['ext-53', '기차 연결하기', 'Human Train', '앞사람의 리듬과 동작을 이어받아 학급 전체가 하나의 기차로 이동', '몸풀기/관계형성', '저학년', 'mint', 'standup', ['관계기술', '자기관리'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['ext-54', '그림책 속으로 풍덩', 'Step Into the Picture', '그림책의 한 장면을 교실에 그대로 재현하고 인물로 들어가 대화하기', '역할/상상탐구', '저학년', 'cream', 'tableau', ['사회적 인식', '관계기술'], ['탐구하는 사람', '소통하는 사람']],
+            ['ext-55', '3컷 만화 연극', '3-Panel Comic Drama', '시작-사건-결말을 딱 3개의 연속 정지장면과 대사 한 줄로 표현', '공간/신체표현', '전학년', 'sky', 'tableau', ['관계기술', '사회적 인식'], ['사고하는 사람', '소통하는 사람']],
+            ['ext-56', '마법의 거울 방', 'Magic Mirror Room', '모둠 전체가 리더 한 명의 움직임을 동시에 따라 하는 집단 미러링', '몸풀기/관계형성', '전학년', 'lavender', 'mirror', ['관계기술', '자기관리'], ['균형 잡힌 사람', '배려하는 사람']],
+            ['ext-57', '소원 나무', 'Wishing Tree', '교실 중앙의 나무에 나의 바람을 몸짓으로 걸고 함께 응원하기', '성찰/갈등해결', '전학년', 'mint', 'flower', ['자기인식', '관계기술'], ['성찰하는 사람', '배려하는 사람']],
+            ['ext-58', '역사 속 현장 리포터', 'History Reporter', '역사적 사건의 현장으로 타임머신을 타고 가 생생하게 인터뷰하기', '역할/상상탐구', '고학년', 'sky', 'news', ['사회적 인식'], ['지식이 풍부한 사람', '탐구하는 사람']],
+            ['ext-59', '사물의 비밀 일기', 'Secret Diary of an Object', '책상·지우개·운동화 등 교실 사물이 되어 주인에 대한 속마음 발표', '역할/상상탐구', '전학년', 'cream', 'thought', ['사회적 인식', '자기인식'], ['열린 마음을 지닌 사람', '사고하는 사람']],
+            ['ext-60', '박수 리듬 릴레이', 'Clap Rhythm Relay', '자신만의 리듬을 만들고 옆 친구에게 파도처럼 이어주는 협동 놀이', '몸풀기/관계형성', '전학년', 'peach', 'clap', ['자기관리', '관계기술'], ['균형 잡힌 사람', '소통하는 사람']],
+            ['ext-61', '우리 반 광고 만들기', 'Classroom Commercial', '학급 약속이나 책 내용을 30초짜리 재치 있는 CF로 제작·발표', '역할/상상탐구', '중·고학년', 'blush', 'news', ['관계기술', '책임 있는 의사결정'], ['소통하는 사람', '도전하는 사람']],
+            ['ext-62', '보물섬 지도 탐험', 'Treasure Island Quest', '가상의 장애물(강·동굴·늪)을 모둠이 협력해 건너는 모험극', '공간/신체표현', '저학년', 'mint', 'mantle', ['관계기술', '책임 있는 의사결정'], ['도전하는 사람', '배려하는 사람']],
+            ['ext-63', '한 줄 독백', 'One-Line Monologue', '인물의 심정을 담은 한 문장을 목소리 크기와 속도를 바꿔 낭독하기', '성찰/갈등해결', '중·고학년', 'lavender', 'hotseat', ['자기인식', '사회적 인식'], ['성찰하는 사람', '소통하는 사람']],
+            ['ext-64', '감정 날씨 예보', 'Emotion Weather Forecast', '오늘 내 마음 상태를 맑음·흐림·소나기 일기예보로 발표하기', '몸풀기/관계형성', '전학년', 'sky', 'news', ['자기인식', '자기관리'], ['성찰하는 사람', '균형 잡힌 사람']],
+            ['ext-65', '그림자 따라 걷기', 'Shadow Walking', '짝의 뒤를 따라 걸으며 걸음걸이와 기분을 고스란히 느껴보는 활동', '몸풀기/관계형성', '전학년', 'sage', 'mirror', ['사회적 인식', '관계기술'], ['배려하는 사람', '균형 잡힌 사람']],
+            ['ext-66', '만약에 극장', 'What If Theatre', '이야기의 결말을 "만약에 주인공이 다르게 선택했다면?"으로 바꿔 연출', '성찰/갈등해결', '중·고학년', 'peach', 'improv', ['책임 있는 의사결정', '사회적 인식'], ['사고하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-67', '침묵의 협동 줄서기', 'Silent Line-Up', '말없이 몸짓만으로 생일순·키순 등 조건에 맞춰 한 줄로 서기', '몸풀기/관계형성', '전학년', 'mint', 'spectrum', ['관계기술', '자기관리'], ['소통하는 사람', '배려하는 사람']],
+            ['ext-68', '소리 없는 대화', 'Silent Conversation', '표정과 손짓만으로 짝과 짧은 부탁·감사 상황을 주고받는 마임', '공간/신체표현', '전학년', 'blush', 'mirror', ['사회적 인식', '관계기술'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-69', '작은 영웅 시상식', 'Little Hero Awards', '이야기 속 숨은 조연이나 친구의 선행을 시상식 무대로 칭찬하기', '성찰/갈등해결', '전학년', 'cream', 'tableau', ['관계기술', '사회적 인식'], ['배려하는 사람', '원칙을 지키는 사람']],
+            ['ext-70', '마음의 문 두드리기', 'Knock on the Door', '닫힌 마음의 문 앞에서 따뜻한 한마디를 건네며 공감의 대화 열기', '성찰/갈등해결', '중·고학년', 'lavender', 'thought', ['사회적 인식', '관계기술'], ['배려하는 사람', '소통하는 사람']],
+            ['ext-71', '움직이는 조각 공원', 'Living Sculpture Park', '정지된 조각들이 음악이 흐르면 살아 움직였다가 멈추는 표현 활동', '공간/신체표현', '전학년', 'sky', 'clay', ['자기관리', '관계기술'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-72', '비밀 요원 임무', 'Secret Agent Mission', '교실 속 단서를 찾아 조용히 암호를 해독하는 협동 역할 놀이', '역할/상상탐구', '전학년', 'night', 'mantle', ['관계기술', '책임 있는 의사결정'], ['탐구하는 사람', '사고하는 사람']],
+            ['ext-73', '나만의 시그니처 인사', 'Signature Greeting', '이름과 함께 나만의 개성 있는 몸짓 인사를 만들어 서로 따라 하기', '몸풀기/관계형성', '전학년', 'blush', 'story', ['자기인식', '관계기술'], ['열린 마음을 지닌 사람', '소통하는 사람']],
+            ['ext-74', '풍경 속 한 점', 'Step Into the Landscape', '칠판 앞 빈 무대에 한 명씩 들어가 바다·시장 같은 풍경을 함께 완성', '공간/신체표현', '전학년', 'mint', 'tableau', ['관계기술', '사회적 인식'], ['소통하는 사람', '열린 마음을 지닌 사람']],
+            ['ext-75', '질문 폭탄 릴레이', 'Question Relay', '주제에 대한 호기심 질문을 꼬리에 꼬리를 물고 이어가는 탐구 놀이', '역할/상상탐구', '중·고학년', 'sky', 'hotseat', ['사회적 인식'], ['탐구하는 사람', '사고하는 사람']],
+            ['ext-76', '느린 동작 스포츠', 'Slow Motion Sports', '달리기·축구 같은 역동적 장면을 아주 느린 슬로모션으로 연기하기', '공간/신체표현', '전학년', 'peach', 'cross', ['자기관리', '관계기술'], ['균형 잡힌 사람', '도전하는 사람']],
+            ['ext-77', '감정 조각 맞추기', 'Emotion Puzzle', '같은 상황에서 각자 다르게 느끼는 감정을 모아 입체적으로 이해하기', '성찰/갈등해결', '중·고학년', 'lavender', 'wall', ['자기인식', '사회적 인식'], ['열린 마음을 지닌 사람', '성찰하는 사람']],
+            ['ext-78', '우주 무중력 산책', 'Zero Gravity Walk', '중력이 없는 우주 공간을 상상하며 천천히 떠다니듯 신체 조절하기', '공간/신체표현', '저학년', 'night', 'night', ['자기관리'], ['균형 잡힌 사람', '열린 마음을 지닌 사람']],
+            ['ext-79', '책 표지 살아나기', 'Living Book Cover', '책 표지 그림을 모둠 정지장면으로 재현하고 3초간 움직여 예고편 만들기', '역할/상상탐구', '전학년', 'cream', 'tableau', ['관계기술', '사회적 인식'], ['지식이 풍부한 사람', '소통하는 사람']],
+            ['ext-80', '오늘의 한 컷 성찰', 'One-Frame Reflection', '수업을 마친 소감을 몸짓 한 컷과 한 단어로 표현하며 마무리하기', '성찰/갈등해결', '전학년', 'sage', 'eyes', ['자기인식'], ['성찰하는 사람', '균형 잡힌 사람']],
+            ['ext-81', '우리 반 커튼콜', 'Class Curtain Call', '함께 참여한 친구들에게 감사 인사를 건네며 멋지게 무대 마무리하기', '몸풀기/관계형성', '전학년', 'blush', 'story', ['관계기술', '자기인식'], ['배려하는 사람', '성찰하는 사람']]
+        ];
+
+        const DEFAULT_TECHNIQUES = [
+            ...CORE_TECHNIQUES,
+            ...EXTRA_SPECS.map(([id, title, engTitle, purpose, category, grade, bg, scene, sel, ib]) => ({
+                id,
+                title,
+                engTitle,
+                purpose,
+                category,
+                grade,
+                duration: '15~20분',
+                materials: '교실 공간 (필요 시 활동지)',
+                bg,
+                scene,
+                pill: title.replace(/\s*\(.*?\)/g, '').slice(0, 10),
+                sel,
+                ib,
+                description: `${title}은(는) ${purpose}을(를) 목표로 초등 교실에서 부담 없이 활용할 수 있는 교육연극 기법입니다. 학생들의 몰입과 자발적 참여를 자연스럽게 이끌어냅니다.`,
+                steps: [
+                    `활동 목표(${purpose})와 안전한 교실 약속을 함께 확인합니다.`,
+                    '선생님의 짧은 시범과 함께 모둠 또는 짝을 지어 역할을 준비합니다.',
+                    '신호에 맞춰 활동에 몰입하며 몸짓·표정·대사로 생각을 표현합니다.',
+                    '활동 후 서로의 표현에서 인상 깊었던 점을 나누며 배움을 정리합니다.'
+                ],
+                tips: '잘하고 못하고를 평가하기보다 용기 내어 시도한 표현 자체를 구체적으로 칭찬해 주면 교실 분위기가 한층 따뜻해집니다.',
+                examples: [
+                    `[국어/도덕] 단원 주제와 연결해 '${title}' 방식으로 인물과 상황 탐구하기`,
+                    `[창체] 아침 활동이나 수업 도입·마무리 시간에 관계 형성 및 성찰로 활용하기`
+                ],
+                tags: [`#${title.replace(/\s+/g, '')}`, `#${category.split('/')[0]}`, '#초등교육연극']
+            }))
+        ];
+
+        const SCENE_RECIPES = {};
+        DEFAULT_TECHNIQUES.forEach(t => {
+            SCENE_RECIPES[t.id] = { bg: t.bg || 'blush', scene: t.scene || 'story', pill: t.pill || t.title.slice(0, 8) };
+        });
+
+        function buildStorybookSvg(id, customTitle) {
+            const recipe = SCENE_RECIPES[id] || { bg: 'blush', scene: 'story', pill: customTitle || '교육연극' };
+            return renderCottonScene(recipe.scene, customTitle || recipe.pill, recipe.bg);
+        }
+
+        // ==========================================
+        // 3. 앱 상태 관리 및 로컬스토리지 연동
+        // ==========================================
+        const STORAGE_KEY_CUSTOM = 'hb_drama_custom_v4';
+        const STORAGE_KEY_REFLECT = 'hb_drama_reflections_v4';
+        const STORAGE_KEY_CHECKS = 'hb_drama_step_checks_v4';
+
+        let allTechniques = [];
+        let filteredTechniques = [];
+        let activeCategory = '전체';
+        let activeGrade = '전체';
+        let activeSel = '전체';
+        let activeIb = '전체';
+        let videoOnly = false;
+        let blogOnly = false;
+        let searchQuery = '';
+        let currentDetailId = null;
+        let featuredId = 'tech-1';
+        let reflectionsMap = {};
+        let stepChecksMap = {};
+
+        const CAT_BADGE_STYLE = {
+            '몸풀기/관계형성': 'bg-[#FFF3DD] text-[#9A5B13] border border-[#FADAA0]',
+            '공간/신체표현':   'bg-[#E5F4FF] text-[#1D5E91] border border-[#B9DFFA]',
+            '역할/상상탐구':   'bg-[#F3EAFF] text-[#60399E] border border-[#D8C1FA]',
+            '성찰/갈등해결':   'bg-[#E4F9EF] text-[#1F6B4E] border border-[#B4E8D0]'
+        };
+
+        function loadSavedData() {
+            try {
+                const customRaw = localStorage.getItem(STORAGE_KEY_CUSTOM);
+                const customList = customRaw ? JSON.parse(customRaw) : [];
+                allTechniques = [...customList, ...DEFAULT_TECHNIQUES];
+            } catch (e) {
+                allTechniques = [...DEFAULT_TECHNIQUES];
+            }
+            try {
+                reflectionsMap = JSON.parse(localStorage.getItem(STORAGE_KEY_REFLECT) || '{}');
+            } catch (e) {
+                reflectionsMap = {};
+            }
+            try {
+                stepChecksMap = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKS) || '{}');
+            } catch (e) {
+                stepChecksMap = {};
+            }
+        }
+
+        function saveCustomTechniques(customList) {
+            try {
+                localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customList));
+            } catch (e) {
+                console.warn('localStorage save failed:', e);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toastMessage');
+            if (!toast || !text) return;
+            text.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // ==========================================
+        // 4. 필터링, 카드 렌더링 및 오늘의 추천 기법
+        // ==========================================
+        function matchesGrade(techGrade, filterGrade) {
+            if (filterGrade === '전체') return true;
+            if (techGrade === '전학년') return true;
+            if (filterGrade === '저학년') return techGrade.includes('저학년');
+            if (filterGrade === '중학년') return techGrade.includes('중학년') || techGrade.includes('중·고학년');
+            if (filterGrade === '고학년') return techGrade.includes('고학년');
+            return techGrade === filterGrade;
+        }
+
+        function getYoutubeInfo(tech) {
+            if (tech.youtubeUrl) {
+                return { title: `${tech.title} 시범 영상`, url: tech.youtubeUrl, thumb: 'https://placehold.co/640x360/FF8FAB/FFFFFF?text=YouTube+%EC%98%81%EC%83%81' };
+            }
+            return YOUTUBE_MAPPING[tech.id] || null;
+        }
+
+        function getBlogInfo(tech) {
+            if (tech.blogUrl) {
+                return { title: `${tech.title} 수업 기록`, url: tech.blogUrl };
+            }
+            return BLOG_MAPPING[tech.id] || null;
+        }
+
+        function applyFilters() {
+            const q = searchQuery.trim().toLowerCase();
+            filteredTechniques = allTechniques.filter(t => {
+                if (activeCategory !== '전체' && t.category !== activeCategory) return false;
+                if (!matchesGrade(t.grade, activeGrade)) return false;
+                if (activeSel !== '전체' && !(t.sel || []).includes(activeSel)) return false;
+                if (activeIb !== '전체' && !(t.ib || []).includes(activeIb)) return false;
+                if (videoOnly && !getYoutubeInfo(t)) return false;
+                if (blogOnly && !getBlogInfo(t)) return false;
+                if (q) {
+                    const haystack = [
+                        t.title, t.engTitle, t.purpose, t.category, t.description,
+                        ...(t.tags || []), ...(t.examples || []), ...(t.sel || []), ...(t.ib || [])
+                    ].join(' ').toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            renderCards();
+            updateFilterResetVisibility();
+        }
+
+        function updateFilterResetVisibility() {
+            const hasFilter = activeCategory !== '전체' || activeGrade !== '전체' || activeSel !== '전체' || activeIb !== '전체' || videoOnly || blogOnly || searchQuery.trim() !== '';
+            const resetLink = document.getElementById('resetFilterLink');
+            if (resetLink) resetLink.classList.toggle('hidden', !hasFilter);
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('cardsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countEl = document.getElementById('resultCount');
+            if (!grid || !countEl) return;
+
+            countEl.textContent = filteredTechniques.length;
+
+            if (filteredTechniques.length === 0) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+            if (emptyState) emptyState.classList.add('hidden');
+
+            grid.innerHTML = filteredTechniques.map(t => {
+                const svgKey = t.illustration || t.id;
+                const catStyle = CAT_BADGE_STYLE[t.category] || 'bg-pink-50 text-[#C85378]';
+                const hasVideo = !!getYoutubeInfo(t);
+                const hasBlog = !!getBlogInfo(t);
+                const isDone = !!reflectionsMap[t.id];
+                const pillLabel = t.isCustom ? t.title.slice(0, 9) : undefined;
+
+                return `
+                    <article onclick="openDetailModal('${t.id}')" class="card-hover rounded-3xl border border-pink-100/90 overflow-hidden flex flex-col cursor-pointer group">
+                        <div class="relative w-full aspect-[16/9] overflow-hidden bg-[#FFF2F5] border-b border-pink-100/70">
+                            <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                                ${buildStorybookSvg(svgKey, pillLabel)}
+                            </div>
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-[#57C99E] text-white' : 'bg-white/92 text-[#C85378] border border-pink-200/80'} shadow-2xs backdrop-blur-xs">
+                                    ${isDone ? '✅ 활동 완료' : '바로 활용'}
+                                </span>
+                            </div>
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                ${hasVideo ? '<span class="px-2.5 py-1 rounded-full bg-[#FF6B8B] text-white text-[11px] font-extrabold shadow-xs">▶ 시범 영상</span>' : ''}
+                                ${hasBlog ? '<span class="px-2.5 py-1 rounded-full bg-[#FFB347] text-white text-[11px] font-extrabold shadow-xs">📖 수업 기록</span>' : ''}
+                            </div>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-3.5">
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catStyle}">${t.category}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF7F9] text-cocoa-600 border border-pink-100">🎓 ${t.grade}</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-cocoa-800 group-hover:text-[#D95B82] transition-colors leading-snug">
+                                    ${t.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-cocoa-400 leading-relaxed line-clamp-2">
+                                    ${t.purpose}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-pink-100/70 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-cocoa-400 truncate">⏱ ${t.duration || '15~20분'}</span>
+                                <span class="inline-flex items-center gap-1 text-xs font-extrabold text-[#D95B82] group-hover:translate-x-0.5 transition-transform">
+                                    자세히 보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            safeCreateIcons();
+        }
+
+        function renderFeaturedBanner() {
+            const tech = allTechniques.find(t => t.id === featuredId) || allTechniques[0];
+            if (!tech) return;
+            featuredId = tech.id;
+            const titleEl = document.getElementById('featuredTitle');
+            const descEl = document.getElementById('featuredDesc');
+            const svgEl = document.getElementById('featuredSvg');
+            if (titleEl) titleEl.textContent = tech.title;
+            if (descEl) descEl.textContent = tech.description;
+            if (svgEl) svgEl.innerHTML = buildStorybookSvg(tech.illustration || tech.id, tech.isCustom ? tech.title.slice(0, 9) : undefined);
+        }
+
+        function pickRandomFeatured() {
+            if (allTechniques.length <= 1) return;
+            let next = featuredId;
+            while (next === featuredId) {
+                next = allTechniques[Math.floor(Math.random() * allTechniques.length)].id;
+            }
+            featuredId = next;
+            renderFeaturedBanner();
+            showToast('새로운 오늘의 추천 기법을 골랐어요! ✨');
+        }
+
+        function openFeaturedTechnique() {
+            if (featuredId) openDetailModal(featuredId);
+        }
+
+        // ==========================================
+        // 5. 상세 페이지 뷰, 체크리스트, 성찰 & 보물상자
+        // ==========================================
+        function openDetailModal(id) {
+            const tech = allTechniques.find(t => t.id === id);
+            if (!tech) return;
+            currentDetailId = id;
+
+            document.getElementById('mainListView').classList.add('hidden');
+            document.getElementById('detailPageView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.getElementById('detailHeroSvg').innerHTML = buildStorybookSvg(tech.illustration || tech.id, tech.isCustom ? tech.title.slice(0, 9) : undefined);
+            const catBadge = document.getElementById('modalCategoryBadge');
+            catBadge.textContent = tech.category;
+            catBadge.className = `px-3 py-1 rounded-full text-xs font-bold shadow-2xs backdrop-blur-xs ${CAT_BADGE_STYLE[tech.category] || 'bg-white text-cocoa-800'}`;
+            document.getElementById('modalGradeBadge').textContent = `추천 학년: ${tech.grade}`;
+            document.getElementById('modalCustomBadge').classList.toggle('hidden', !tech.isCustom);
+            document.getElementById('deleteCustomBtn').classList.toggle('hidden', !tech.isCustom);
+
+            document.getElementById('modalTitle').textContent = tech.title;
+            document.getElementById('modalEngTitle').textContent = tech.engTitle || '';
+            document.getElementById('modalDescription').textContent = tech.description;
+            document.getElementById('modalDuration').textContent = tech.duration || '15~20분';
+            document.getElementById('modalMaterials').textContent = tech.materials || '없음 (교실 공간)';
+            document.getElementById('modalTips').textContent = tech.tips || '아이들이 자유롭고 안전하게 표현할 수 있도록 격려해 주세요.';
+
+            const selList = tech.sel || ['관계기술'];
+            const ibList = tech.ib || ['소통하는 사람'];
+            document.getElementById('modalSelBadges').innerHTML = selList.map(s =>
+                `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#FFEBF1] text-[#C2416A] border border-pink-200/80">💗 ${s}</span>`
+            ).join('');
+            document.getElementById('modalIbBadges').innerHTML = ibList.map(b =>
+                `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F3EAFF] text-[#60399E] border border-purple-200/80">🌐 ${b}</span>`
+            ).join('');
+
+            document.getElementById('modalSelReason').textContent = `${selList.join(', ')} 역량을 기르는 데 효과적인 활동으로, 친구와 눈을 맞추고 감정을 안전하게 나누며 사회정서적 성장을 돕습니다.`;
+            document.getElementById('modalIbReason').textContent = `${ibList.join(', ')} 학습자상과 연결되어, 스스로 질문하고 다양한 관점을 존중하며 협력적으로 표현하는 힘을 키웁니다.`;
+
+            renderStepChecklist(tech);
+
+            document.getElementById('modalExamples').innerHTML = (tech.examples || []).map(ex =>
+                `<li class="flex items-start gap-2"><span class="text-[#2F9A70] font-bold">•</span><span>${ex}</span></li>`
+            ).join('');
+
+            const yt = getYoutubeInfo(tech);
+            const ytSec = document.getElementById('modalYoutubeSection');
+            if (yt) {
+                ytSec.classList.remove('hidden');
+                document.getElementById('modalYoutubeTitle').textContent = yt.title;
+                document.getElementById('modalYoutubeExternalLink').href = yt.url;
+                document.getElementById('modalYoutubeThumbLink').href = yt.url;
+                document.getElementById('modalYoutubeThumbImg').src = yt.thumb;
+            } else {
+                ytSec.classList.add('hidden');
+            }
+
+            const blog = getBlogInfo(tech);
+            const blogSec = document.getElementById('modalBlogSection');
+            if (blog) {
+                blogSec.classList.remove('hidden');
+                document.getElementById('modalBlogTitle').textContent = blog.title;
+                document.getElementById('modalBlogExternalLink').href = blog.url;
+                document.getElementById('modalBlogThumbLink').href = blog.url;
+                document.getElementById('modalBlogThumbSvg').innerHTML = buildStorybookSvg(tech.illustration || tech.id);
+            } else {
+                blogSec.classList.add('hidden');
+            }
+
+            document.getElementById('modalTags').innerHTML = (tech.tags || []).map(tag =>
+                `<span class="px-3 py-1 rounded-full bg-[#FFF5F8] text-[#C85378] border border-pink-200/80 text-xs font-semibold">${tag}</span>`
+            ).join('');
+
+            updateReflectionUI(id);
+            safeCreateIcons();
+        }
+
+        function renderStepChecklist(tech) {
+            const checkedArr = stepChecksMap[tech.id] || [];
+            document.getElementById('modalSteps').innerHTML = (tech.steps || []).map((step, idx) => {
+                const isChecked = checkedArr.includes(idx);
+                return `
+                    <li onclick="toggleStepCheck('${tech.id}', ${idx})" class="${isChecked ? 'step-checked' : 'bg-white border-pink-200/70'} flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer hover:border-pink-300">
+                        <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold ${isChecked ? 'bg-[#FF84A6] text-white' : 'bg-[#FFEBF1] text-[#C85378]'}">
+                            ${isChecked ? '✓' : idx + 1}
+                        </span>
+                        <span class="text-sm sm:text-base leading-relaxed ${isChecked ? 'line-through text-cocoa-400' : 'text-cocoa-800 font-medium'}">${step}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function toggleStepCheck(techId, stepIdx) {
+            const arr = stepChecksMap[techId] || [];
+            const pos = arr.indexOf(stepIdx);
+            if (pos >= 0) arr.splice(pos, 1);
+            else arr.push(stepIdx);
+            stepChecksMap[techId] = arr;
+            try { localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(stepChecksMap)); } catch (e) {}
+            const tech = allTechniques.find(t => t.id === techId);
+            if (tech) renderStepChecklist(tech);
+        }
+
+        function updateReflectionUI(id) {
+            const saved = reflectionsMap[id];
+            const banner = document.getElementById('reflectionFeedbackBanner');
+            const labels = {
+                joy: '😊 정말 즐거웠어요! 아이들의 웃음이 교실에 가득했겠네요.',
+                challenge: '🤔 도전적이었지만 한 뼘 더 성장한 멋진 수업이었어요!',
+                together: '🤝 함께해서 더 빛나는 협동 교육연극 시간이었어요!'
+            };
+            document.querySelectorAll('.reflect-btn').forEach(btn => {
+                const isSelected = btn.dataset.reflect === saved;
+                btn.classList.toggle('ring-4', isSelected);
+                btn.classList.toggle('ring-pink-300', isSelected);
+            });
+            if (saved && labels[saved]) {
+                banner.textContent = labels[saved];
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function recordReflection(type) {
+            if (!currentDetailId) return;
+            reflectionsMap[currentDetailId] = type;
+            try { localStorage.setItem(STORAGE_KEY_REFLECT, JSON.stringify(reflectionsMap)); } catch (e) {}
+            updateReflectionUI(currentDetailId);
+            updateTreasureHeader();
+            renderCards();
+            showToast('활동 성찰이 연극 보물상자에 기록되었습니다! 🏆');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailPageView').classList.add('hidden');
+            document.getElementById('mainListView').classList.remove('hidden');
+            currentDetailId = null;
+        }
+
+        function goHomeView() {
+            closeDetailModal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateTechnique(delta) {
+            const list = filteredTechniques.length > 0 ? filteredTechniques : allTechniques;
+            const idx = list.findIndex(t => t.id === currentDetailId);
+            if (idx < 0) return;
+            const nextIdx = (idx + delta + list.length) % list.length;
+            openDetailModal(list[nextIdx].id);
+        }
+
+        function deleteCurrentCustomTechnique() {
+            if (!currentDetailId) return;
+            const customList = allTechniques.filter(t => t.isCustom && t.id !== currentDetailId);
+            saveCustomTechniques(customList);
+            allTechniques = [...customList, ...DEFAULT_TECHNIQUES];
+            closeDetailModal();
+            applyFilters();
+            showToast('내가 추가한 기법이 삭제되었습니다.');
+        }
+
+        function getTreasureStats() {
+            const count = Object.keys(reflectionsMap).length;
+            const level = Math.floor(count / 3) + 1;
+            const titles = ['새싹 배우', '교실 탐험가', '표현의 달인', '협동의 왕', '교육연극 마스터'];
+            const rankTitle = titles[Math.min(level - 1, titles.length - 1)];
+            const pct = Math.min(100, Math.max(12, ((count % 3) / 3) * 100 || (count > 0 ? 100 : 12)));
+            return { count, level, rankTitle, pct };
+        }
+
+        function updateTreasureHeader() {
+            const { level } = getTreasureStats();
+            const badge = document.getElementById('headerLevelBadge');
+            if (badge) badge.textContent = `Lv.${level}`;
+        }
+
+        function openTreasureModal() {
+            const { count, level, rankTitle, pct } = getTreasureStats();
+            document.getElementById('treasureLevelText').textContent = `레벨 ${level} · ${rankTitle}`;
+            document.getElementById('treasureCount').textContent = count;
+            document.getElementById('treasureProgressBar').style.width = `${pct}%`;
+            document.getElementById('treasureNextMsg').textContent = count === 0
+                ? '활동 상세 페이지에서 ‘오늘 활동은 어땠나요?’를 기록하면 배지가 열립니다!'
+                : `지금까지 ${count}개의 교육연극 활동을 완료했어요! 다음 레벨까지 조금만 더 힘내요!`;
+
+            const badges = [
+                { icon: '🌱', name: '첫 무대', unlocked: count >= 1 },
+                { icon: '👑', name: '협동의 왕', unlocked: count >= 3 },
+                { icon: '🎭', name: '표현의 달인', unlocked: count >= 6 }
+            ];
+            document.getElementById('treasureBadgesGrid').innerHTML = badges.map(b => `
+                <div class="p-3 rounded-2xl border ${b.unlocked ? 'bg-[#FFF7DF] border-amber-200' : 'bg-pink-50/40 border-pink-100 opacity-50 grayscale'}">
+                    <div class="text-2xl mb-1">${b.icon}</div>
+                    <div class="text-xs font-extrabold text-cocoa-800">${b.name}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('treasureModal').classList.remove('hidden');
+            safeCreateIcons();
+        }
+
+        function closeTreasureModal() {
+            document.getElementById('treasureModal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 6. 새 기법 추가 모달 & 일러스트 선택기
+        // ==========================================
+        function openAddModal() {
+            document.getElementById('addModal').classList.remove('hidden');
+            renderIllustrationGallery();
+            selectIllustration(document.getElementById('inputIllustration').value || 'tech-1', '정지장면');
+            safeCreateIcons();
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.add('hidden');
+        }
+
+        function renderIllustrationGallery() {
+            const grid = document.getElementById('illustrationGalleryGrid');
+            if (!grid) return;
+            const presets = DEFAULT_TECHNIQUES.slice(0, 21);
+            grid.innerHTML = presets.map(t => `
+                <button type="button" onclick="selectIllustration('${t.id}', '${t.pill}')" class="rounded-xl overflow-hidden border-2 border-pink-100 hover:border-[#FF84A6] bg-white transition-all cursor-pointer text-left">
+                    <div class="aspect-[16/9]">${buildStorybookSvg(t.id)}</div>
+                    <div class="px-1.5 py-1 text-[10px] font-bold text-cocoa-600 truncate text-center">${t.pill}</div>
+                </button>
+            `).join('');
+        }
+
+        function selectIllustration(key, label) {
+            document.getElementById('inputIllustration').value = key;
+            document.getElementById('selectedIllustrationLabel').textContent = label || '선택됨';
+            document.getElementById('illustrationLivePreview').innerHTML = buildStorybookSvg(key);
+        }
+
+        function handleAddTechnique(e) {
+            e.preventDefault();
+            const selChecked = Array.from(document.querySelectorAll('input[name="inputSel"]:checked')).map(el => el.value);
+            const ibChecked = Array.from(document.querySelectorAll('input[name="inputIb"]:checked')).map(el => el.value);
+            const stepsRaw = document.getElementById('inputSteps').value.split('\n').map(s => s.trim()).filter(Boolean);
+            const examplesRaw = document.getElementById('inputExamples').value.split('\n').map(s => s.trim()).filter(Boolean);
+            const tagsRaw = document.getElementById('inputTags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            const newTech = {
+                id: 'custom-' + Date.now(),
+                isCustom: true,
+                title: document.getElementById('inputTitle').value.trim(),
+                engTitle: document.getElementById('inputEngTitle').value.trim(),
+                purpose: document.getElementById('inputPurpose').value.trim(),
+                category: document.getElementById('inputCategory').value,
+                grade: document.getElementById('inputGrade').value,
+                illustration: document.getElementById('inputIllustration').value || 'tech-1',
+                duration: document.getElementById('inputDuration').value.trim() || '15~20분',
+                materials: document.getElementById('inputMaterials').value.trim() || '없음 (교실 공간)',
+                description: document.getElementById('inputDescription').value.trim(),
+                steps: stepsRaw.length ? stepsRaw : ['활동 목표를 안내하고 안전하게 표현합니다.'],
+                tips: document.getElementById('inputTips').value.trim() || '학생들의 자유로운 상상을 격려해 주세요.',
+                examples: examplesRaw.length ? examplesRaw : ['[창체] 학급 공동체 놀이 및 교과 연계 활동'],
+                youtubeUrl: document.getElementById('inputYoutubeUrl').value.trim(),
+                blogUrl: document.getElementById('inputBlogUrl').value.trim(),
+                tags: tagsRaw.length ? tagsRaw : ['#나의교육연극'],
+                sel: selChecked.length ? selChecked : ['관계기술'],
+                ib: ibChecked.length ? ibChecked : ['소통하는 사람']
+            };
+
+            const customList = [newTech, ...allTechniques.filter(t => t.isCustom)];
+            saveCustomTechniques(customList);
+            allTechniques = [...customList, ...DEFAULT_TECHNIQUES];
+
+            document.getElementById('addTechniqueForm').reset();
+            closeAddModal();
+            applyFilters();
+            showToast(`'${newTech.title}' 기법이 라이브러리에 저장되었습니다!`);
+        }
+
+        // ==========================================
+        // 7. 필터 이벤트 바인딩 및 초기화
+        // ==========================================
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            applyFilters();
+        }
+
+        function toggleVideoFilter() {
+            videoOnly = !videoOnly;
+            const btn = document.getElementById('videoOnlyBtn');
+            btn.classList.toggle('bg-[#FF6B8B]', videoOnly);
+            btn.classList.toggle('text-white', videoOnly);
+            btn.classList.toggle('bg-[#FFEBF1]', !videoOnly);
+            btn.classList.toggle('text-[#C8436B]', !videoOnly);
+            applyFilters();
+        }
+
+        function toggleBlogFilter() {
+            blogOnly = !blogOnly;
+            const btn = document.getElementById('blogOnlyBtn');
+            btn.classList.toggle('bg-[#FFB347]', blogOnly);
+            btn.classList.toggle('text-white', blogOnly);
+            btn.classList.toggle('bg-[#FFF5DF]', !blogOnly);
+            btn.classList.toggle('text-[#9E6012]', !blogOnly);
+            applyFilters();
+        }
+
+        function toggleAdvancedFilters() {
+            const box = document.getElementById('advancedFiltersBox');
+            const chevron = document.getElementById('advancedFilterChevron');
+            if (!box) return;
+            const isHidden = box.classList.toggle('hidden');
+            if (chevron) chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function resetFilters() {
+            activeCategory = '전체';
+            activeGrade = '전체';
+            activeSel = '전체';
+            activeIb = '전체';
+            videoOnly = false;
+            blogOnly = false;
+            searchQuery = '';
+
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+
+            document.getElementById('videoOnlyBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFEBF1] text-[#C8436B] hover:bg-[#FFD9E5] border border-[#F9C2D3] transition-all cursor-pointer';
+            document.getElementById('blogOnlyBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#FFF5DF] text-[#9E6012] hover:bg-[#FFEAC0] border border-[#F7D794] transition-all cursor-pointer';
+
+            syncFilterButtons();
+            applyFilters();
+        }
+
+        function syncFilterButtons() {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isAct = btn.dataset.category === activeCategory;
+                btn.classList.toggle('ring-2', isAct);
+                btn.classList.toggle('ring-pink-400', isAct);
+                btn.classList.toggle('font-extrabold', isAct);
+            });
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                const isAct = btn.dataset.grade === activeGrade;
+                btn.classList.toggle('bg-cocoa-800', isAct);
+                btn.classList.toggle('text-white', isAct);
+                btn.classList.toggle('bg-[#FFF7F9]', !isAct);
+                btn.classList.toggle('text-cocoa-600', !isAct);
+            });
+            document.querySelectorAll('.sel-btn').forEach(btn => {
+                const isAct = btn.dataset.sel === activeSel;
+                btn.classList.toggle('ring-2', isAct);
+                btn.classList.toggle('ring-pink-400', isAct);
+            });
+            document.querySelectorAll('.ib-btn').forEach(btn => {
+                const isAct = btn.dataset.ib === activeIb;
+                btn.classList.toggle('ring-2', isAct);
+                btn.classList.toggle('ring-purple-400', isAct);
+            });
+        }
+
+        function bindEvents() {
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) {
+                searchEl.addEventListener('input', e => {
+                    searchQuery = e.target.value;
+                    document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+                    applyFilters();
+                });
+            }
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.category;
+                    syncFilterButtons();
+                    applyFilters();
+                });
+            });
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeGrade = btn.dataset.grade;
+                    syncFilterButtons();
+                    applyFilters();
+                });
+            });
+            document.querySelectorAll('.sel-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeSel = btn.dataset.sel;
+                    syncFilterButtons();
+                    applyFilters();
+                });
+            });
+            document.querySelectorAll('.ib-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeIb = btn.dataset.ib;
+                    syncFilterButtons();
+                    applyFilters();
+                });
+            });
+        }
+
+        function initApp() {
+            loadSavedData();
+            bindEvents();
+            syncFilterButtons();
+            updateTreasureHeader();
+            renderFeaturedBanner();
+            applyFilters();
+            safeCreateIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
